@@ -1,9 +1,9 @@
 ---
-Title: Bar chart
+Title: Bar chart (preview)
 Reference: https://developer.blackbaud.com/skyux/components/chart-bar
 ---
 
-# Bar chart
+# Bar chart (preview)
 
 Bar charts provide a simple, declarative way to visualize categorical data. They visually compare discrete categories or groups of data and provide a clear representation of differences in magnitude across categories. To render a bar chart from a category axis, a value axis, and one or more series, wrap the `sky-chart-bar` component in a `sky-chart` component and then supply a `sky-chart-axis-category`, `sky-chart-axis-value`, and `sky-chart-bar-series` component for each series to plot.
 
@@ -212,6 +212,10 @@ Display a chart heading when:
 
 Hide a chart heading with `headingHidden` when the heading is redundant because the chart exists in a context where another label, such as a container heading, tab label, or section heading, communicates the purpose. For example, hide the heading when a single chart appears in a box or tile that already provides a heading, but still define `headingText` for accessibility and document structure.
 
+### Help inline button
+
+When you need to supplement a chart heading with additional information but don't require persistent inline help, you can place a [help inline button](./help-inline.md) beside the heading to invoke contextual user assistance.
+
 ### Subheading
 
 To provide additional context about a chart when the purpose is not obvious from the heading, use a subheading.
@@ -222,11 +226,15 @@ When the chart isn't rendered in real-time, use the subheading to denote the upd
 
 In many cases, category and measure labels are sufficient to clearly indicate the units and categories that a chart illustrates. When those labels aren't sufficient, supplement them with X and Y axis labels.
 
+### Legend
+
+You can display a legend with a bar chart to identify the data series and complement the heading and subheading.
+
 ## Content
 
 ### Label lengths
 
-Horizontal and vertical space is often at a premium, so strive to keep labels short in both horizontal and vertical bar charts. Short labels prevent unwanted data visualization behavior. If you need to abbreviate dates or times, avoid abbreviations that require interpretation and follow the [abbreviation guidelines](../design/guidelines/content/dates-times.md#abbreviations).
+Horizontal and vertical space is often at a premium, so strive to keep labels short. Short labels prevent unwanted data visualization behavior. If you need to abbreviate dates or times, avoid abbreviations that require interpretation and follow the [abbreviation guidelines](../design/guidelines/content/dates-times.md#abbreviations).
 
 ### Category count recommendations
 
@@ -273,6 +281,12 @@ Category and measure labels clearly identify data in charts. Avoid abbreviations
 ### Chart menu
 
 The chart menu provides access to export controls and a screen-reader accessible data table.
+
+## Related information
+
+### Components
+
+- [Line chart](./chart-line.md)
 
 ## Installation
 
@@ -342,7 +356,7 @@ Type: Component Preview
 
 Selector: `sky-chart-axis-category`
 
-Defines the category axis of a chart. Its categories are shared by every series plotted against it, and each series' values align to them by index.
+Defines the category axis of a chart. Its categories are shared by every series plotted against it, and each series' values align to them by index. Categories are spaced evenly. To space dates by the time between them, use `sky-chart-axis-category-time`.
 
 ### Inputs
 
@@ -857,7 +871,7 @@ Clicks the data point, which emits the chart's `dataPointClick` event.
 
 #### `getCategory(): Promise<string>`
 
-Gets the category the data point is plotted against.
+Gets the category the data point is plotted against. On a time axis, the category is the formatted date as the data table shows it, such as `"Jan 17, 2026"`.
 
 #### Returns
 
@@ -898,7 +912,7 @@ A set of criteria for filtering `SkyChartDataPointHarness` instances.
 
 #### `category?: string | RegExp`
 
-Only find instances whose category matches the given value.
+Only find instances whose category matches the given value. On a time axis, match the formatted date as the data table shows it, such as `"Jan 17, 2026"`.
 
 #### `seriesLabelText?: string | RegExp`
 
@@ -991,7 +1005,7 @@ Closes the data table modal.
 
 #### `getCategories(): Promise<string[]>`
 
-Gets the categories, shown as the table's row headers.
+Gets the categories, shown as the table's row headers. On a time axis, each category is the formatted date, such as `"Jan 17, 2026"`.
 
 #### Returns
 
@@ -1004,6 +1018,14 @@ Gets the category axis label, shown as the table's corner header.
 #### Returns
 
 `Promise<string>`
+
+#### `getEmphasizedSeriesLabels(): Promise<string[]>`
+
+Gets the labels of the emphasized line series, whose values are shown in bold. Only line chart series can be emphasized.
+
+#### Returns
+
+`Promise<string[]>`
 
 #### `getSeriesLabels(): Promise<string[]>`
 

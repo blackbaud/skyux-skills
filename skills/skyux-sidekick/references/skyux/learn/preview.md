@@ -23,6 +23,12 @@ This component is in preview and will be officially supported in an upcoming min
 
 ## October 2026
 
+### New line chart component
+
+To provide a way to visualize continuous changes over time and to compare trends across one or more data series, we added a [new line chart component](../components/chart-line.md). This new component renders one or more line series on a category axis and a value axis. It includes support for single- and multi-series charts and for stacked layouts.
+
+This new component is currently in preview and not yet fully implemented and documented. We plan to officially release it in SKY UX v15, and we are also working on components for other types of charts.
+
 ### New button component
 
 The [button component](../components/button-component.md) reduces the amount of code needed to display a button using SKY UX styles.

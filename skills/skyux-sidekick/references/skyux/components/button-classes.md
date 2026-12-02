@@ -319,12 +319,12 @@ Icon only
 
 Block
 
-<button
+    <button
       type="button"
       class="sky-btn sky-btn-primary sky-btn-block"
     >
-Block button
-</button>
+      Block button
+    </button>
 
 ## Secondary buttons
 
