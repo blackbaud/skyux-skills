@@ -11,6 +11,7 @@
 | `npx ng g @skyux/packages:convert-page-summary-to-page-header`             | Convert <sky-page-summary> components to <sky-page-header> components.                     | `npx ng build` |
 | `npx ng g @skyux/packages:convert-progress-indicator-wizard-to-tab-wizard` | Convert <sky-progress-indicator> components using wizard to use <sky-tabset> components.   | `npx ng build` |
 | `npx ng g @skyux/packages:convert-stache-blockquote-to-blockquote`         | Convert Stache's <stache-blockquote> component to SKY UX's <sky-blockquote> component.     | `npx ng build` |
+| `npx ng g @skyux/packages:convert-stache-code-block-to-code-block`         | Convert Stache's SkyCodeBlockModule to SKY UX's SkyCodeBlock component.                    | `npx ng build` |
 | `npx ng g @skyux/packages:convert-stache-code-to-code`                     | Convert Stache's SkyCodeModule to SKY UX's SkyCode component.                              | `npx ng build` |
 | `npx ng g @skyux/packages:migrate-karma-to-vitest`                         | Install the @skyux-sdk/vitest matchers, replacing the @skyux-sdk/testing Jasmine matchers. | `npx ng build` |
 | `npx ng g @skyux/packages:remove-compat-stylesheets`                       | Remove SKY UX compatibility stylesheets.                                                   | `npx ng build` |

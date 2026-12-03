@@ -33,6 +33,7 @@ In addition to harnesses (`Sky*Harness`), this list includes the other testing u
 - `SkyChartHarness`
 - `SkyChartLegendItemHarness`
 - `SkyChartLineHarness`
+- `SkyChartPieHarness`
 - `SkyChartTableModalHarness`
 
 ## `@skyux/code/testing`
