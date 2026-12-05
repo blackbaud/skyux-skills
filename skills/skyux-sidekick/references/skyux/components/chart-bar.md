@@ -574,7 +574,7 @@ Harness for interacting with a bar chart component in tests.
 
 #### `getDataPoint(filters: SkyChartDataPointHarnessFilters): Promise<SkyChartDataPointHarness>`
 
-Gets the harness for the data point that meets the given criteria.
+Gets the harness for the data point that meets the given criteria. A pie chart's data points are its slices, and a slice's category is its label text.
 
 #### Parameters
 
@@ -586,7 +586,7 @@ Gets the harness for the data point that meets the given criteria.
 
 #### `getDataPoints(filters?: SkyChartDataPointHarnessFilters): Promise<SkyChartDataPointHarness[]>`
 
-Gets the harnesses for the data points that meet the given criteria. Data points of hidden series are excluded.
+Gets the harnesses for the data points that meet the given criteria. Data points of hidden series and hidden pie slices are excluded.
 
 #### Parameters
 
@@ -598,7 +598,7 @@ Gets the harnesses for the data points that meet the given criteria. Data points
 
 #### `getLegendItem(filters: SkyChartLegendItemHarnessFilters): Promise<SkyChartLegendItemHarness>`
 
-Gets the harness for the legend item that meets the given criteria. The legend renders only when the chart has multiple series.
+Gets the harness for the legend item that meets the given criteria. A bar or line chart renders its legend only when it has multiple series; a pie chart's legend lists one item per slice.
 
 #### Parameters
 
@@ -610,7 +610,7 @@ Gets the harness for the legend item that meets the given criteria. The legend r
 
 #### `getLegendItems(filters?: SkyChartLegendItemHarnessFilters): Promise<SkyChartLegendItemHarness[]>`
 
-Gets the harnesses for the legend items that meet the given criteria. The legend renders only when the chart has multiple series.
+Gets the harnesses for the legend items that meet the given criteria. A bar or line chart renders its legend only when it has multiple series; a pie chart's legend lists one item per slice.
 
 #### Parameters
 
@@ -622,7 +622,7 @@ Gets the harnesses for the legend items that meet the given criteria. The legend
 
 #### `isChartRendered(): Promise<boolean>`
 
-Whether the bar chart has rendered its plot. The plot renders once the chart is given a category axis, a value axis, and at least one series.
+Whether the chart has rendered its plot. A bar or line chart renders once it is given a category axis, a value axis, and at least one series; a pie chart renders once it is given at least one slice.
 
 #### Returns
 

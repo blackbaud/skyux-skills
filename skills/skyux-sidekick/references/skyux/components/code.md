@@ -25,7 +25,7 @@ Do use code components for code snippets within a body of text.
 
 ### Don't use when
 
-Don't use code components when code spans multiple lines. Display multiline code in code blocks instead.
+Don't use code components when code spans multiple lines. Display multiline code in [code blocks](./code-block.md) instead.
 
 ![undefined](https://sky.blackbaudcdn.net/skyuxapps/skyux/assets/img/guidelines/code/code-usage-2.7c93a1a1.png)
 
@@ -46,6 +46,10 @@ Code text
 Only place code inside code components. Don't include punctuation or surrounding words, such as "input" and "component."
 
 ## Related information
+
+### Components
+
+- [Code block](./code-block.md)
 
 ### Styles
 
