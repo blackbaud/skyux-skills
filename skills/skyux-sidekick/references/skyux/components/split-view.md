@@ -736,8 +736,8 @@ Returns a child test element or null if not found.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkySummaryActionBarModule } from '@skyux/action-bars';
 import { SkyInputBoxModule } from '@skyux/forms';
 import { SkyDescriptionListModule } from '@skyux/layout';
@@ -749,11 +749,6 @@ import { Subject } from 'rxjs';
 
 import { Record } from './record';
 
-interface DemoForm {
-  approvedAmount: FormControl<number>;
-  comments: FormControl<string>;
-}
-
 /**
  * @title Split view with basic setup
  * @docsDemoHidden
@@ -761,9 +756,7 @@ interface DemoForm {
 @Component({
   selector: 'app-split-view-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    FormsModule,
     ReactiveFormsModule,
     SkyDescriptionListModule,
     SkyInputBoxModule,
@@ -773,17 +766,7 @@ interface DemoForm {
   ],
 })
 export class SplitViewBasicExampleComponent {
-  protected set activeIndex(value: number) {
-    this.#_activeIndex = value;
-    this.activeRecord = this.items[this.#_activeIndex];
-    this.#loadFormGroup(this.activeRecord);
-  }
-
-  protected get activeIndex(): number {
-    return this.#_activeIndex;
-  }
-
-  protected items = [
+  protected readonly items = signal<Record[]>([
     {
       id: 1,
       amount: 73.19,
@@ -820,34 +803,28 @@ export class SplitViewBasicExampleComponent {
       approvedAmount: 1500,
       comments: '',
     },
-  ];
+  ]);
 
-  protected activeRecord: Record;
-  protected splitViewDemoForm: FormGroup<DemoForm>;
+  // Start with the first item selected.
+  protected readonly activeIndex = signal(0);
+  protected readonly activeRecord = computed(() => this.items()[this.activeIndex()]);
+
+  protected readonly splitViewDemoForm = new FormGroup({
+    approvedAmount: new FormControl(this.activeRecord().approvedAmount, {
+      nonNullable: true,
+    }),
+    comments: new FormControl(this.activeRecord().comments, {
+      nonNullable: true,
+    }),
+  });
+
   protected splitViewStream = new Subject<SkySplitViewMessage>();
-
-  #_activeIndex = 0;
 
   readonly #confirmSvc = inject(SkyConfirmService);
 
-  constructor() {
-    // Start with the first item selected.
-    this.activeIndex = 0;
-    this.activeRecord = this.items[this.activeIndex];
-
-    this.splitViewDemoForm = new FormGroup({
-      approvedAmount: new FormControl(this.activeRecord.approvedAmount, {
-        nonNullable: true,
-      }),
-      comments: new FormControl(this.activeRecord.comments, {
-        nonNullable: true,
-      }),
-    });
-  }
-
   protected onItemClick(index: number): void {
     // Prevent workspace from loading new data if the current workspace form is dirty.
-    if (this.splitViewDemoForm.dirty && index !== this.activeIndex) {
+    if (this.splitViewDemoForm.dirty && index !== this.activeIndex()) {
       this.#openConfirmModal(index);
     } else {
       this.#loadWorkspace(index);
@@ -863,17 +840,9 @@ export class SplitViewBasicExampleComponent {
     console.log('Denied clicked!');
   }
 
-  #loadFormGroup(record: Record): void {
-    this.splitViewDemoForm = new FormGroup({
-      approvedAmount: new FormControl(record.approvedAmount, {
-        nonNullable: true,
-      }),
-      comments: new FormControl(record.comments, { nonNullable: true }),
-    });
-  }
-
   #loadWorkspace(index: number): void {
-    this.activeIndex = index;
+    this.activeIndex.set(index);
+    this.splitViewDemoForm.reset(this.activeRecord());
     this.#setFocusInWorkspace();
   }
 
@@ -905,10 +874,22 @@ export class SplitViewBasicExampleComponent {
   }
 
   #saveForm(): void {
-    this.activeRecord.approvedAmount = this.splitViewDemoForm.value.approvedAmount ?? 0;
-    this.activeRecord.comments = this.splitViewDemoForm.value.comments ?? '';
+    const { approvedAmount, comments } = this.splitViewDemoForm.value;
+    const { id } = this.activeRecord();
 
-    this.splitViewDemoForm.reset(this.splitViewDemoForm.value);
+    this.items.update((items) =>
+      items.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              approvedAmount: parseFloat(`${approvedAmount ?? 0}`),
+              comments: comments ?? '',
+            }
+          : item,
+      ),
+    );
+
+    this.splitViewDemoForm.reset(this.activeRecord());
   }
 
   #setFocusInWorkspace(): void {
@@ -925,8 +906,8 @@ export class SplitViewBasicExampleComponent {
 ```html
 <sky-split-view [messageStream]="splitViewStream">
   <sky-split-view-drawer [ariaLabel]="'Transaction list'">
-    <sky-repeater [activeIndex]="activeIndex">
-      @for (item of items; track item; let i = $index) {
+    <sky-repeater [activeIndex]="activeIndex()">
+      @for (item of items(); track item.id; let i = $index) {
       <sky-repeater-item (click)="onItemClick(i)" (keyup.enter)="onItemClick(i)">
         <sky-repeater-item-content>
           {{ item.amount }} <br />
@@ -944,22 +925,22 @@ export class SplitViewBasicExampleComponent {
         <sky-description-list labelWidth="150px">
           <sky-description-list-content>
             <sky-description-list-term> Receipt amount </sky-description-list-term>
-            <sky-description-list-description> {{ activeRecord.amount }} </sky-description-list-description>
+            <sky-description-list-description> {{ activeRecord().amount }} </sky-description-list-description>
           </sky-description-list-content>
           <sky-description-list-content>
             <sky-description-list-term> Date </sky-description-list-term>
-            <sky-description-list-description> {{ activeRecord.date }} </sky-description-list-description>
+            <sky-description-list-description> {{ activeRecord().date }} </sky-description-list-description>
           </sky-description-list-content>
           <sky-description-list-content>
             <sky-description-list-term> Vendor </sky-description-list-term>
-            <sky-description-list-description> {{ activeRecord.vendor }} </sky-description-list-description>
+            <sky-description-list-description> {{ activeRecord().vendor }} </sky-description-list-description>
           </sky-description-list-content>
           <sky-description-list-content>
             <sky-description-list-term> Receipt image </sky-description-list-term>
-            <sky-description-list-description> {{ activeRecord.receiptImage }} </sky-description-list-description>
+            <sky-description-list-description> {{ activeRecord().receiptImage }} </sky-description-list-description>
           </sky-description-list-content>
         </sky-description-list>
-        <sky-input-box labelText="Approved amount" stacked="true">
+        <sky-input-box data-sky-id="approved-amount" labelText="Approved amount" stacked="true">
           <input formControlName="approvedAmount" type="text" />
         </sky-input-box>
         <sky-input-box labelText="Comments">
@@ -985,6 +966,112 @@ export class SplitViewBasicExampleComponent {
 </sky-split-view>
 ```
 
+#### example.component.spec.ts
+
+```typescript
+import { HarnessLoader, TestElement } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideNoopSkyAnimations } from '@skyux/core';
+import { provideSkyMediaQueryTesting } from '@skyux/core/testing';
+import { SkyInputBoxHarness } from '@skyux/forms/testing';
+import { SkyDescriptionListHarness } from '@skyux/layout/testing';
+import { SkyRepeaterItemHarness } from '@skyux/lists/testing';
+import { SkyConfirmHarness } from '@skyux/modals/testing';
+import { SkySplitViewHarness } from '@skyux/split-view/testing';
+
+import { SplitViewBasicExampleComponent } from './example.component';
+
+describe('Basic split view example', () => {
+  async function setupTest(): Promise<{
+    approvedAmountInput: TestElement;
+    drawerItems: SkyRepeaterItemHarness[];
+    fixture: ComponentFixture<SplitViewBasicExampleComponent>;
+    loader: HarnessLoader;
+  }> {
+    await TestBed.configureTestingModule({
+      imports: [SplitViewBasicExampleComponent],
+      providers: [provideNoopSkyAnimations(), provideSkyMediaQueryTesting()],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(SplitViewBasicExampleComponent);
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+
+    const splitViewHarness = await loader.getHarness(SkySplitViewHarness);
+    const drawerHarness = await splitViewHarness.getDrawer();
+    const drawerItems = await drawerHarness.queryHarnesses(SkyRepeaterItemHarness);
+
+    const approvedAmountInput = await (
+      await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'approved-amount' }))
+    ).querySelector('input');
+
+    return { approvedAmountInput, drawerItems, fixture, loader };
+  }
+
+  async function getVendorText(loader: HarnessLoader): Promise<string> {
+    const content = await (await loader.getHarness(SkyDescriptionListHarness)).getContent();
+
+    return await content[2].getDescriptionText();
+  }
+
+  async function clickConfirmButton(
+    fixture: ComponentFixture<SplitViewBasicExampleComponent>,
+    text: string,
+  ): Promise<void> {
+    await (
+      await TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(SkyConfirmHarness)
+    ).clickCustomButton({ text });
+  }
+
+  it('should show the first record in the workspace', async () => {
+    const { approvedAmountInput, drawerItems, loader } = await setupTest();
+
+    expect(drawerItems.length).toBe(4);
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('amazon.com');
+    await expectAsync(approvedAmountInput.getProperty('value')).toBeResolvedTo('73.19');
+  });
+
+  it('should load the clicked record into the workspace', async () => {
+    const { approvedAmountInput, drawerItems, loader } = await setupTest();
+
+    await drawerItems[1].click();
+
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('Office Max');
+    await expectAsync(approvedAmountInput.getProperty('value')).toBeResolvedTo('214.12');
+  });
+
+  it('should save changes before switching records when the user confirms', async () => {
+    const { approvedAmountInput, drawerItems, fixture, loader } = await setupTest();
+
+    await approvedAmountInput.clear();
+    await approvedAmountInput.sendKeys('70');
+
+    await drawerItems[1].click();
+    await clickConfirmButton(fixture, 'Yes');
+
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('Office Max');
+
+    await drawerItems[0].click();
+    await expectAsync(approvedAmountInput.getProperty('value')).toBeResolvedTo('70');
+  });
+
+  it('should discard changes before switching records when the user declines', async () => {
+    const { approvedAmountInput, drawerItems, fixture, loader } = await setupTest();
+
+    await approvedAmountInput.clear();
+    await approvedAmountInput.sendKeys('70');
+
+    await drawerItems[1].click();
+    await clickConfirmButton(fixture, 'Discard changes');
+
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('Office Max');
+
+    await drawerItems[0].click();
+    await expectAsync(approvedAmountInput.getProperty('value')).toBeResolvedTo('73.19');
+  });
+});
+```
+
 #### record.ts
 
 ```typescript
@@ -1004,8 +1091,8 @@ export interface Record {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkySummaryActionBarModule } from '@skyux/action-bars';
 import { SkyInputBoxModule } from '@skyux/forms';
 import { SkyAlertModule } from '@skyux/indicators';
@@ -1019,11 +1106,6 @@ import { Subject } from 'rxjs';
 
 import { Record } from './record';
 
-interface DemoForm {
-  approvedAmount: FormControl<number>;
-  comments: FormControl<string>;
-}
-
 /**
  * @title Page bound split view in a page component with fit layout
  * @docsDemoHidden
@@ -1032,9 +1114,7 @@ interface DemoForm {
   selector: 'app-split-view-page-bound-example',
   templateUrl: './example.component.html',
   styleUrls: ['./example.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    FormsModule,
     ReactiveFormsModule,
     SkyAlertModule,
     SkyDescriptionListModule,
@@ -1047,17 +1127,7 @@ interface DemoForm {
   ],
 })
 export class SplitViewPageBoundExampleComponent {
-  protected set activeIndex(value: number) {
-    this.#_activeIndex = value;
-    this.activeRecord = this.items[this.#_activeIndex];
-    this.#loadFormGroup(this.activeRecord);
-  }
-
-  protected get activeIndex(): number {
-    return this.#_activeIndex;
-  }
-
-  protected items: Record[] = [
+  protected readonly items = signal<Record[]>([
     {
       id: 1,
       amount: 73.19,
@@ -1139,35 +1209,31 @@ export class SplitViewPageBoundExampleComponent {
       approvedAmount: 38.29,
       comments: '',
     },
-  ];
+  ]);
 
-  protected activeRecord: Record;
-  protected splitViewDemoForm: FormGroup<DemoForm>;
+  // Start with the first item selected.
+  protected readonly activeIndex = signal(0);
+  protected readonly activeRecord = computed(() => this.items()[this.activeIndex()]);
+
+  protected readonly splitViewDemoForm = new FormGroup({
+    approvedAmount: new FormControl(this.activeRecord().approvedAmount, {
+      nonNullable: true,
+    }),
+    comments: new FormControl(this.activeRecord().comments, {
+      nonNullable: true,
+    }),
+  });
+
   protected splitViewStream = new Subject<SkySplitViewMessage>();
-  protected unapprovedTransaction = true;
-
-  #_activeIndex = 0;
+  protected readonly unapprovedTransaction = computed(() =>
+    this.items().some((item) => item.amount !== item.approvedAmount),
+  );
 
   readonly #confirmSvc = inject(SkyConfirmService);
 
-  constructor() {
-    // Start with the first item selected.
-    this.activeIndex = 0;
-    this.activeRecord = this.items[this.activeIndex];
-
-    this.splitViewDemoForm = new FormGroup({
-      approvedAmount: new FormControl(this.activeRecord.approvedAmount, {
-        nonNullable: true,
-      }),
-      comments: new FormControl(this.activeRecord.comments, {
-        nonNullable: true,
-      }),
-    });
-  }
-
   protected onItemClick(index: number): void {
     // Prevent workspace from loading new data if the current workspace form is dirty.
-    if (this.splitViewDemoForm.dirty && index !== this.activeIndex) {
+    if (this.splitViewDemoForm.dirty && index !== this.activeIndex()) {
       this.#openConfirmModal(index);
     } else {
       this.#loadWorkspace(index);
@@ -1183,17 +1249,9 @@ export class SplitViewPageBoundExampleComponent {
     console.log('Denied clicked!');
   }
 
-  #loadFormGroup(record: Record): void {
-    this.splitViewDemoForm = new FormGroup({
-      approvedAmount: new FormControl(record.approvedAmount, {
-        nonNullable: true,
-      }),
-      comments: new FormControl(record.comments, { nonNullable: true }),
-    });
-  }
-
   #loadWorkspace(index: number): void {
-    this.activeIndex = index;
+    this.activeIndex.set(index);
+    this.splitViewDemoForm.reset(this.activeRecord());
     this.#setFocusInWorkspace();
   }
 
@@ -1225,13 +1283,22 @@ export class SplitViewPageBoundExampleComponent {
   }
 
   #saveForm(): void {
-    this.activeRecord.approvedAmount = parseFloat(`${this.splitViewDemoForm.value.approvedAmount ?? 0}`);
+    const { approvedAmount, comments } = this.splitViewDemoForm.value;
+    const { id } = this.activeRecord();
 
-    this.activeRecord.comments = this.splitViewDemoForm.value.comments ?? '';
+    this.items.update((items) =>
+      items.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              approvedAmount: parseFloat(`${approvedAmount ?? 0}`),
+              comments: comments ?? '',
+            }
+          : item,
+      ),
+    );
 
-    this.unapprovedTransaction = this.items.findIndex((item) => item.amount !== item.approvedAmount) >= 0;
-
-    this.splitViewDemoForm.reset(this.splitViewDemoForm.value);
+    this.splitViewDemoForm.reset(this.activeRecord());
   }
 
   #setFocusInWorkspace(): void {
@@ -1251,7 +1318,7 @@ export class SplitViewPageBoundExampleComponent {
   <div class="page-flex">
     <div class="page-flex-header">
       <sky-page-summary>
-        @if (unapprovedTransaction) {
+        @if (unapprovedTransaction()) {
         <sky-page-summary-alert>
           <sky-alert alertType="info">There is an unapproved transaction.</sky-alert>
         </sky-page-summary-alert>
@@ -1267,8 +1334,8 @@ export class SplitViewPageBoundExampleComponent {
     <div class="page-flex-main">
       <sky-split-view dock="fill" [messageStream]="splitViewStream">
         <sky-split-view-drawer [ariaLabel]="'Transaction list'">
-          <sky-repeater [activeIndex]="activeIndex">
-            @for (item of items; track item; let i = $index) {
+          <sky-repeater [activeIndex]="activeIndex()">
+            @for (item of items(); track item.id; let i = $index) {
             <sky-repeater-item (click)="onItemClick(i)" (keyup.enter)="onItemClick(i)">
               <sky-repeater-item-content>
                 {{ item.amount }} <br />
@@ -1286,22 +1353,24 @@ export class SplitViewPageBoundExampleComponent {
               <sky-description-list labelWidth="150px">
                 <sky-description-list-content>
                   <sky-description-list-term> Receipt amount </sky-description-list-term>
-                  <sky-description-list-description> {{ activeRecord.amount }} </sky-description-list-description>
+                  <sky-description-list-description> {{ activeRecord().amount }} </sky-description-list-description>
                 </sky-description-list-content>
                 <sky-description-list-content>
                   <sky-description-list-term> Date </sky-description-list-term>
-                  <sky-description-list-description> {{ activeRecord.date }} </sky-description-list-description>
+                  <sky-description-list-description> {{ activeRecord().date }} </sky-description-list-description>
                 </sky-description-list-content>
                 <sky-description-list-content>
                   <sky-description-list-term> Vendor </sky-description-list-term>
-                  <sky-description-list-description> {{ activeRecord.vendor }} </sky-description-list-description>
+                  <sky-description-list-description> {{ activeRecord().vendor }} </sky-description-list-description>
                 </sky-description-list-content>
                 <sky-description-list-content>
                   <sky-description-list-term> Receipt image </sky-description-list-term>
-                  <sky-description-list-description> {{ activeRecord.receiptImage }} </sky-description-list-description>
+                  <sky-description-list-description>
+                    {{ activeRecord().receiptImage }}
+                  </sky-description-list-description>
                 </sky-description-list-content>
               </sky-description-list>
-              <sky-input-box labelText="Approved amount" stacked="true">
+              <sky-input-box data-sky-id="approved-amount" labelText="Approved amount" stacked="true">
                 <input formControlName="approvedAmount" type="text" />
               </sky-input-box>
               <sky-input-box labelText="Comments">
@@ -1358,13 +1427,16 @@ export class SplitViewPageBoundExampleComponent {
 #### example.component.spec.ts
 
 ```typescript
-import { HarnessLoader } from '@angular/cdk/testing';
+import { HarnessLoader, TestElement } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
 import { SkyMediaQueryTestingController, provideSkyMediaQueryTesting } from '@skyux/core/testing';
 import { SkyInputBoxHarness } from '@skyux/forms/testing';
+import { SkyAlertHarness } from '@skyux/indicators/testing';
+import { SkyDescriptionListHarness } from '@skyux/layout/testing';
 import { SkyRepeaterItemHarness } from '@skyux/lists/testing';
+import { SkyConfirmHarness } from '@skyux/modals/testing';
 import { SkySplitViewHarness } from '@skyux/split-view/testing';
 
 import { SplitViewPageBoundExampleComponent } from './example.component';
@@ -1391,6 +1463,24 @@ describe('Split view example', () => {
       : await loader.getHarness(SkySplitViewHarness);
 
     return { splitViewHarness, mediaQueryController, fixture, loader };
+  }
+
+  async function getDrawerItems(splitViewHarness: SkySplitViewHarness): Promise<SkyRepeaterItemHarness[]> {
+    const drawerHarness = await splitViewHarness.getDrawer();
+
+    return await drawerHarness.queryHarnesses(SkyRepeaterItemHarness);
+  }
+
+  async function getApprovedAmountInput(loader: HarnessLoader): Promise<TestElement> {
+    return await (
+      await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'approved-amount' }))
+    ).querySelector('input');
+  }
+
+  async function getVendorText(loader: HarnessLoader): Promise<string> {
+    const content = await (await loader.getHarness(SkyDescriptionListHarness)).getContent();
+
+    return await content[2].getDescriptionText();
   }
 
   it('should set up split view component and children', async () => {
@@ -1451,6 +1541,62 @@ describe('Split view example', () => {
 
     await expectAsync(splitViewHarness.getDrawerIsVisible()).toBeResolvedTo(false);
     await expectAsync(splitViewHarness.getWorkspaceIsVisible()).toBeResolvedTo(true);
+  });
+
+  it('should load the clicked record into the workspace', async () => {
+    const { splitViewHarness, loader } = await setupTest();
+
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('amazon.com');
+
+    await (await getDrawerItems(splitViewHarness))[3].click();
+
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('Fresh Catering, LLC');
+    await expectAsync((await getApprovedAmountInput(loader)).getProperty('value')).toBeResolvedTo('1500');
+  });
+
+  it('should save changes before switching records when the user confirms', async () => {
+    const { splitViewHarness, fixture, loader } = await setupTest();
+    const drawerItems = await getDrawerItems(splitViewHarness);
+
+    await expectAsync(loader.hasHarness(SkyAlertHarness)).toBeResolvedTo(true);
+
+    // Approve the full amount of the only unapproved transaction.
+    await drawerItems[7].click();
+    const approvedAmountInput = await getApprovedAmountInput(loader);
+    await approvedAmountInput.clear();
+    await approvedAmountInput.sendKeys('92.55');
+
+    await drawerItems[0].click();
+    await (
+      await TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(SkyConfirmHarness)
+    ).clickCustomButton({ text: 'Yes' });
+
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('amazon.com');
+    await expectAsync(loader.hasHarness(SkyAlertHarness)).toBeResolvedTo(false);
+
+    await drawerItems[7].click();
+    await expectAsync(approvedAmountInput.getProperty('value')).toBeResolvedTo('92.55');
+  });
+
+  it('should discard changes before switching records when the user declines', async () => {
+    const { splitViewHarness, fixture, loader } = await setupTest();
+    const drawerItems = await getDrawerItems(splitViewHarness);
+
+    await drawerItems[7].click();
+    const approvedAmountInput = await getApprovedAmountInput(loader);
+    await approvedAmountInput.clear();
+    await approvedAmountInput.sendKeys('92.55');
+
+    await drawerItems[0].click();
+    await (
+      await TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(SkyConfirmHarness)
+    ).clickCustomButton({ text: 'Discard changes' });
+
+    await expectAsync(getVendorText(loader)).toBeResolvedTo('amazon.com');
+    await expectAsync(loader.hasHarness(SkyAlertHarness)).toBeResolvedTo(true);
+
+    await drawerItems[7].click();
+    await expectAsync(approvedAmountInput.getProperty('value')).toBeResolvedTo('0');
   });
 });
 ```

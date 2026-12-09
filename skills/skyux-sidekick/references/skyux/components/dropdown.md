@@ -628,7 +628,7 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyDropdownModule } from '@skyux/popovers';
 
 interface DropdownItem {
@@ -642,7 +642,6 @@ interface DropdownItem {
 @Component({
   selector: 'app-popovers-dropdown-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyDropdownModule],
 })
 export class PopoversDropdownBasicExampleComponent {
@@ -654,7 +653,7 @@ export class PopoversDropdownBasicExampleComponent {
     { name: 'Option 5', disabled: false },
   ];
 
-  public actionClicked(action: string): void {
+  protected actionClicked(action: string): void {
     alert(`You selected ${action}.`);
   }
 }
@@ -753,7 +752,7 @@ describe('Basic dropdown', () => {
   it('should click the correct dropdown menu item', async () => {
     const { dropdownHarness, fixture } = await setupTest();
 
-    const clickSpy = spyOn(fixture.componentInstance, 'actionClicked');
+    const alertSpy = spyOn(window, 'alert');
     fixture.detectChanges();
     await dropdownHarness.clickDropdownButton();
     fixture.detectChanges();
@@ -763,7 +762,7 @@ describe('Basic dropdown', () => {
 
     await dropdownMenuItem?.click();
 
-    expect(clickSpy).toHaveBeenCalledWith('Option 1');
+    expect(alertSpy).toHaveBeenCalledWith('You selected Option 1.');
   });
 });
 ```

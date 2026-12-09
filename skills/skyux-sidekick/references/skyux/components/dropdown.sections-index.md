@@ -37,4 +37,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 21  | SkyDropdownItemHarnessFilters  | testing     | 436–461 | `Read file_path=./dropdown.md offset=436 limit=26`  |
 | 22  | SkyDropdownMenuHarness         | testing     | 462–607 | `Read file_path=./dropdown.md offset=462 limit=146` |
 | 23  | SkyDropdownMenuHarnessFilters  | testing     | 608–623 | `Read file_path=./dropdown.md offset=608 limit=16`  |
-| 24  | Code Examples                  | examples    | 624–770 | `Read file_path=./dropdown.md offset=624 limit=147` |
+| 24  | Code Examples                  | examples    | 624–769 | `Read file_path=./dropdown.md offset=624 limit=146` |

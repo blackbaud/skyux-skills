@@ -112,6 +112,7 @@ In addition to harnesses (`Sky*Harness`), this list includes the other testing u
 - `SkyCheckboxGroupHarness`
 - `SkyCheckboxHarness`
 - `SkyCheckboxLabelHarness`
+- `SkyCopyToClipboardHarness`
 - `SkyFieldGroupHarness`
 - `SkyFileAttachmentHarness`
 - `SkyFileDropHarness`

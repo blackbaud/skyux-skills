@@ -24,7 +24,7 @@
 | checkbox                     | 3        | [checkbox.examples-index.md](./checkbox.examples-index.md)                                         |
 | code                         | 1        | [code.examples-index.md](./code.examples-index.md)                                                 |
 | code-block                   | 1        | [code-block.examples-index.md](./code-block.examples-index.md)                                     |
-| colorpicker                  | 3        | [colorpicker.examples-index.md](./colorpicker.examples-index.md)                                   |
+| colorpicker                  | 4        | [colorpicker.examples-index.md](./colorpicker.examples-index.md)                                   |
 | confirm                      | 2        | [confirm.examples-index.md](./confirm.examples-index.md)                                           |
 | country-field                | 1        | [country-field.examples-index.md](./country-field.examples-index.md)                               |
 | data-entry-grid              | 4        | [data-entry-grid.examples-index.md](./data-entry-grid.examples-index.md)                           |

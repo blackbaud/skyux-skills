@@ -823,7 +823,7 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkySelectionModalSearchResult, SkySelectionModalService } from '@skyux/lookup';
 
@@ -837,15 +837,14 @@ import { Person } from './person';
  */
 @Component({
   selector: 'app-lookup-selection-modal-basic-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './example.component.html',
   imports: [SkyButton],
 })
 export class LookupSelectionModalBasicExampleComponent {
-  protected selectedPeople: Person[] | undefined;
-
   readonly #searchSvc = inject(ExampleService);
   readonly #selectionModalSvc = inject(SkySelectionModalService);
+
+  protected readonly selectedPeople = signal<Person[]>([]);
 
   protected showSelectionModal(): void {
     const instance = this.#selectionModalSvc.open({
@@ -867,7 +866,7 @@ export class LookupSelectionModalBasicExampleComponent {
 
     instance.closed.subscribe((args) => {
       if (args.reason === 'save') {
-        this.selectedPeople = args.selectedItems as Person[];
+        this.selectedPeople.set(args.selectedItems as Person[]);
       }
     });
   }
@@ -886,11 +885,11 @@ export class LookupSelectionModalBasicExampleComponent {
   />
 </div>
 
-@if (selectedPeople?.length) {
+@if (selectedPeople().length) {
 <div>
   Selected people:
   <ul class="selection-modal-example-selected">
-    @for (selectedPerson of selectedPeople; track selectedPerson) {
+    @for (selectedPerson of selectedPeople(); track selectedPerson.id) {
     <li>{{ selectedPerson.name }}</li>
     }
   </ul>
@@ -1174,7 +1173,7 @@ export class LookupSelectionModalAddItemExampleComponent {
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SkyButton, SkyInputBoxModule } from '@skyux/forms';
 import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
 
@@ -1186,16 +1185,12 @@ let nextId = 21;
   imports: [ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyModalModule],
 })
 export class AddItemModalComponent {
-  protected readonly formGroup: FormGroup;
+  protected readonly formGroup = new FormGroup({
+    id: new FormControl(`${nextId++}`),
+    name: new FormControl('', Validators.required),
+  });
 
   readonly #modal = inject(SkyModalInstance);
-
-  constructor() {
-    this.formGroup = inject(FormBuilder).group({
-      id: [`${nextId++}`],
-      name: ['', Validators.required],
-    });
-  }
 
   protected close(): void {
     this.#modal.close();
@@ -1227,7 +1222,7 @@ export class AddItemModalComponent {
 <div>
   Selected people:
   <ul class="selection-modal-example-selected">
-    @for (selectedPerson of selectedPeople(); track selectedPerson) {
+    @for (selectedPerson of selectedPeople(); track selectedPerson.id) {
     <li>{{ selectedPerson.name }}</li>
     }
   </ul>

@@ -723,12 +723,16 @@ Sets the value of the input. The value will be set by simulating key presses tha
 #### example.component.ts (primary file)
 
 ```typescript
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { JsonPipe } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyIdModule } from '@skyux/core';
 import { SkyInputBoxModule } from '@skyux/forms';
 import { SkyAutocompleteModule } from '@skyux/lookup';
+
+interface Color {
+  name: string;
+}
 
 /**
  * @title Autocomplete with basic setup
@@ -736,11 +740,10 @@ import { SkyAutocompleteModule } from '@skyux/lookup';
 @Component({
   selector: 'app-lookup-autocomplete-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, SkyAutocompleteModule, SkyIdModule, SkyInputBoxModule],
+  imports: [JsonPipe, ReactiveFormsModule, SkyAutocompleteModule, SkyIdModule, SkyInputBoxModule],
 })
 export class LookupAutocompleteBasicExampleComponent {
-  public colors: { name: string }[] = [
+  protected readonly colors: Color[] = [
     { name: 'Red' },
     { name: 'Blue' },
     { name: 'Green' },
@@ -754,8 +757,8 @@ export class LookupAutocompleteBasicExampleComponent {
     { name: 'Black' },
   ];
 
-  public formGroup = inject(FormBuilder).group({
-    favoriteColor: new FormControl<{ name: string } | undefined>(undefined),
+  protected readonly formGroup = new FormGroup({
+    favoriteColor: new FormControl<Color | undefined>(undefined),
   });
 }
 ```
@@ -778,16 +781,13 @@ export class LookupAutocompleteBasicExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyAutocompleteHarness } from '@skyux/lookup/testing';
 
 import { LookupAutocompleteBasicExampleComponent } from './example.component';
 
 describe('Basic autocomplete example', () => {
-  async function setupTest(options: { dataSkyId: string }): Promise<{
-    harness: SkyAutocompleteHarness;
-    fixture: ComponentFixture<LookupAutocompleteBasicExampleComponent>;
-  }> {
+  async function setupTest(options: { dataSkyId: string }): Promise<{ harness: SkyAutocompleteHarness }> {
     const fixture = TestBed.createComponent(LookupAutocompleteBasicExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
@@ -796,7 +796,7 @@ describe('Basic autocomplete example', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    return { harness, fixture };
+    return { harness };
   }
 
   beforeEach(() => {
@@ -806,27 +806,30 @@ describe('Basic autocomplete example', () => {
   });
 
   it('should set up favorite color autocomplete input', async () => {
-    const { harness, fixture } = await setupTest({
+    const { harness } = await setupTest({
       dataSkyId: 'favorite-color',
     });
 
-    await harness.focus();
-    await harness.enterText('b');
+    const ctrl = await harness.getControl();
+
+    await ctrl.focus();
+    await ctrl.setValue('b');
 
     const searchResultsText = await harness.getSearchResultsText();
 
     expect(searchResultsText.length).toBe(3);
 
-    await harness.clear();
-    await harness.enterText('blu');
+    await ctrl.clear();
+    await ctrl.setValue('blu');
 
     const searchResults = await harness.getSearchResults();
     await expectAsync(searchResults[0].getDescriptorValue()).toBeResolvedTo('Blue');
+
     await expectAsync(searchResults[0].getText()).toBeResolvedTo('Blue');
 
     await searchResults[0].select();
-    const value = fixture.componentInstance.formGroup.get('favoriteColor')?.value;
-    expect(value?.name).toBe('Blue');
+
+    await expectAsync(ctrl.getValue()).toBeResolvedTo('Blue');
   });
 });
 ```
@@ -836,9 +839,9 @@ describe('Basic autocomplete example', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { JsonPipe } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyInputBoxModule } from '@skyux/forms';
 import {
   SkyAutocompleteModule,
@@ -854,12 +857,12 @@ import { Planet } from './planet';
 @Component({
   selector: 'app-lookup-autocomplete-advanced-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, SkyAutocompleteModule, SkyInputBoxModule],
+  imports: [JsonPipe, ReactiveFormsModule, SkyAutocompleteModule, SkyInputBoxModule],
 })
 export class LookupAutocompleteAdvancedExampleComponent {
-  protected farthestPlanet: FormControl;
-  protected formGroup: FormGroup;
+  protected readonly formGroup = new FormGroup({
+    farthestPlanet: new FormControl<Planet | undefined>(undefined),
+  });
 
   protected planets: Planet[] = [
     {
@@ -886,15 +889,6 @@ export class LookupAutocompleteAdvancedExampleComponent {
       return item.name !== 'Red';
     },
   ];
-
-  readonly #formBuilder = inject(FormBuilder);
-
-  constructor() {
-    this.farthestPlanet = this.#formBuilder.control({});
-    this.formGroup = this.#formBuilder.group({
-      farthestPlanet: this.farthestPlanet,
-    });
-  }
 
   protected onPlanetSelection(args: SkyAutocompleteSelectionChange): void {
     alert(`You selected ${(args.selectedItem as Planet).name}`);
@@ -956,9 +950,9 @@ export interface Planet {
 #### example.component.ts (primary file)
 
 ```typescript
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { JsonPipe } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyInputBoxModule } from '@skyux/forms';
 import { SkyIconModule } from '@skyux/icon';
 import {
@@ -975,12 +969,12 @@ import { Ocean } from './ocean';
 @Component({
   selector: 'app-lookup-autocomplete-custom-search-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, SkyAutocompleteModule, SkyIconModule, SkyInputBoxModule],
+  imports: [JsonPipe, ReactiveFormsModule, SkyAutocompleteModule, SkyIconModule, SkyInputBoxModule],
 })
 export class LookupAutocompleteCustomSearchExampleComponent {
-  protected formGroup: FormGroup;
-  protected largestOcean: FormControl;
+  protected readonly formGroup = new FormGroup({
+    largestOcean: new FormControl<Ocean>({ title: 'Arctic', id: 1 }),
+  });
 
   protected oceans: Ocean[] = [
     { title: 'Arctic', id: 1 },
@@ -988,15 +982,6 @@ export class LookupAutocompleteCustomSearchExampleComponent {
     { title: 'Indian', id: 3 },
     { title: 'Pacific', id: 4 },
   ];
-
-  readonly #formBuilder = inject(FormBuilder);
-
-  constructor() {
-    this.largestOcean = this.#formBuilder.control({ title: 'Arctic', id: 1 });
-    this.formGroup = this.#formBuilder.group({
-      largestOcean: this.largestOcean,
-    });
-  }
 
   protected getOceanSearchFunction(): SkyAutocompleteSearchFunction {
     const searchFunction = (searchText: string, oceans: Ocean[]): SkyAutocompleteSearchFunctionResponse => {
@@ -1064,11 +1049,15 @@ export interface Ocean {
 #### example.component.ts (primary file)
 
 ```typescript
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { JsonPipe } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyInputBoxModule } from '@skyux/forms';
 import { SkyAutocompleteModule, SkyAutocompleteSearchFunctionFilter } from '@skyux/lookup';
+
+interface Color {
+  name: string;
+}
 
 /**
  * @title Autocomplete with search filters
@@ -1076,11 +1065,10 @@ import { SkyAutocompleteModule, SkyAutocompleteSearchFunctionFilter } from '@sky
 @Component({
   selector: 'app-lookup-autocomplete-search-filters-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, SkyAutocompleteModule, SkyInputBoxModule],
+  imports: [JsonPipe, ReactiveFormsModule, SkyAutocompleteModule, SkyInputBoxModule],
 })
 export class LookupAutocompleteSearchFiltersExampleComponent {
-  protected colors: { name: string }[] = [
+  protected colors: Color[] = [
     { name: 'Red' },
     { name: 'Blue' },
     { name: 'Green' },
@@ -1094,19 +1082,15 @@ export class LookupAutocompleteSearchFiltersExampleComponent {
     { name: 'Black' },
   ];
 
-  protected formGroup: FormGroup;
+  protected readonly formGroup = new FormGroup({
+    favoriteColor: new FormControl<Color | undefined>(undefined),
+  });
 
   protected searchFilters: SkyAutocompleteSearchFunctionFilter[] = [
-    (searchText: string, item: { name: string }): boolean => {
+    (searchText: string, item: Color): boolean => {
       return item.name !== 'Red';
     },
   ];
-
-  constructor() {
-    this.formGroup = inject(FormBuilder).group({
-      favoriteColor: undefined,
-    });
-  }
 }
 ```
 
@@ -1132,8 +1116,8 @@ export class LookupAutocompleteSearchFiltersExampleComponent {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyInputBoxModule } from '@skyux/forms';
 import { SkyAutocompleteModule, SkyAutocompleteSearchAsyncArgs } from '@skyux/lookup';
 
@@ -1148,15 +1132,14 @@ import { LookupAutocompleteAnyValueExampleService } from './example.service';
 @Component({
   selector: 'app-lookup-autocomplete-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [FormsModule, ReactiveFormsModule, SkyAutocompleteModule, SkyInputBoxModule],
+  imports: [ReactiveFormsModule, SkyAutocompleteModule, SkyInputBoxModule],
 })
 export class LookupAutocompleteAnyValueExampleComponent {
   readonly #svc = inject(LookupAutocompleteAnyValueExampleService);
 
   protected readonly favoriteColor = new FormControl<ColorOption | undefined>(undefined);
 
-  public readonly formGroup = inject(FormBuilder).group({
+  protected readonly formGroup = new FormGroup({
     favoriteColor: this.favoriteColor,
   });
 
@@ -1200,7 +1183,7 @@ export interface ColorOption {
     </sky-autocomplete>
   </sky-input-box>
 
-  <span class="selected-color">{{ formGroup.get('favoriteColor')?.value?.name }}</span>
+  <span class="selected-color">{{ favoriteColor.value?.name }}</span>
 </form>
 ```
 

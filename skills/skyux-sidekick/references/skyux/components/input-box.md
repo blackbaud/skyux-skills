@@ -1514,23 +1514,17 @@ describe('Input box with custom form errors example', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import {
   AbstractControl,
-  FormBuilder,
   FormControl,
   FormGroup,
-  FormsModule,
   ReactiveFormsModule,
   ValidationErrors,
   Validators,
 } from '@angular/forms';
 import { SkyInputBoxModule } from '@skyux/forms';
 import { SkyCountryFieldCountry, SkyCountryFieldModule } from '@skyux/lookup';
-
-interface DemoForm {
-  country: FormControl<SkyCountryFieldCountry | undefined>;
-}
 
 function validateCountry(control: AbstractControl<SkyCountryFieldCountry | undefined>): ValidationErrors | null {
   return control.value?.name === 'Mexico' ? { invalidCountry: true } : null;
@@ -1542,34 +1536,23 @@ function validateCountry(control: AbstractControl<SkyCountryFieldCountry | undef
 @Component({
   selector: 'app-lookup-country-field-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [FormsModule, ReactiveFormsModule, SkyCountryFieldModule, SkyInputBoxModule],
+  imports: [ReactiveFormsModule, SkyCountryFieldModule, SkyInputBoxModule],
 })
 export class LookupCountryFieldBasicExampleComponent {
-  protected countryControl: FormControl<SkyCountryFieldCountry | undefined>;
-  public countryForm: FormGroup<DemoForm>;
+  protected readonly countryControl = new FormControl<SkyCountryFieldCountry | undefined>(
+    {
+      name: 'Australia',
+      iso2: 'au',
+    },
+    {
+      nonNullable: true,
+      validators: [validateCountry, Validators.required],
+    },
+  );
 
-  protected helpPopoverContent =
-    'We use the country to validate your passport within 10 business days. You can update it at any time.';
-
-  #formBuilder = inject(FormBuilder);
-
-  constructor() {
-    this.countryControl = new FormControl(
-      {
-        name: 'Australia',
-        iso2: 'au',
-      },
-      {
-        nonNullable: true,
-        validators: [validateCountry, Validators.required],
-      },
-    );
-
-    this.countryForm = this.#formBuilder.group({
-      country: this.countryControl,
-    });
-  }
+  protected readonly countryForm = new FormGroup({
+    country: this.countryControl,
+  });
 }
 ```
 
@@ -1579,9 +1562,9 @@ export class LookupCountryFieldBasicExampleComponent {
 <form [formGroup]="countryForm">
   <sky-input-box
     data-sky-id="country-field"
+    helpPopoverContent="We use the country to validate your passport within 10 business days. You can update it at any time."
     hintText="If you have multiple countries, choose your primary country."
     labelText="Country"
-    [helpPopoverContent]="helpPopoverContent"
   >
     <sky-country-field formControlName="country" />
     @if (countryControl.errors?.['invalidCountry']) {
@@ -1598,7 +1581,7 @@ export class LookupCountryFieldBasicExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyInputBoxHarness } from '@skyux/forms/testing';
 import { SkyCountryFieldHarness } from '@skyux/lookup/testing';
 
@@ -1606,20 +1589,20 @@ import { LookupCountryFieldBasicExampleComponent } from './example.component';
 
 describe('Basic country field example', () => {
   async function setupTest(options: { dataSkyId: string }): Promise<{
-    harness: SkyCountryFieldHarness;
-    fixture: ComponentFixture<LookupCountryFieldBasicExampleComponent>;
+    countryFieldHarness: SkyCountryFieldHarness;
+    inputBoxHarness: SkyInputBoxHarness;
   }> {
     const fixture = TestBed.createComponent(LookupCountryFieldBasicExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
-    const harness = await (
-      await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: options.dataSkyId }))
-    ).queryHarness(SkyCountryFieldHarness);
+    const inputBoxHarness = await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: options.dataSkyId }));
+
+    const countryFieldHarness = await inputBoxHarness.queryHarness(SkyCountryFieldHarness);
 
     fixture.detectChanges();
     await fixture.whenStable();
 
-    return { harness, fixture };
+    return { countryFieldHarness, inputBoxHarness };
   }
 
   beforeEach(() => {
@@ -1629,26 +1612,44 @@ describe('Basic country field example', () => {
   });
 
   it('should set up country field input', async () => {
-    const { harness, fixture } = await setupTest({
+    const { countryFieldHarness } = await setupTest({
       dataSkyId: 'country-field',
     });
 
-    await harness.focus();
-    await harness.enterText('ger');
+    const ctrl = await countryFieldHarness.getControl();
 
-    const searchResultsText = await harness.getSearchResultsText();
+    await expectAsync(ctrl.getValue()).toBeResolvedTo('Australia');
+
+    await ctrl.focus();
+    await ctrl.setValue('ger');
+
+    const searchResultsText = await countryFieldHarness.getSearchResultsText();
 
     expect(searchResultsText.length).toBe(4);
 
-    await harness.clear();
-    await harness.enterText('can');
+    await ctrl.clear();
+    await ctrl.setValue('can');
 
-    const searchResults = await harness.getSearchResults();
+    const searchResults = await countryFieldHarness.getSearchResults();
     await expectAsync(searchResults[1].getText()).toBeResolvedTo('Canada');
 
     await searchResults[1].select();
-    const value = fixture.componentInstance.countryForm.get('country')?.value;
-    expect(value?.name).toBe('Canada');
+
+    await expectAsync(ctrl.getValue()).toBeResolvedTo('Canada');
+  });
+
+  it('should show an error when an unavailable country is selected', async () => {
+    const { countryFieldHarness, inputBoxHarness } = await setupTest({
+      dataSkyId: 'country-field',
+    });
+
+    const ctrl = await countryFieldHarness.getControl();
+
+    await ctrl.focus();
+    await ctrl.setValue('mex');
+    await countryFieldHarness.selectSearchResult({ text: 'Mexico' });
+
+    await expectAsync(inputBoxHarness.hasCustomFormError('invalidCountry')).toBeResolvedTo(true);
   });
 });
 ```
@@ -1822,14 +1823,7 @@ describe('Basic datepicker example', () => {
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {
-  AbstractControl,
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  ValidationErrors,
-} from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
 import { SkyButton, SkyFormErrorModule, SkyInputBoxModule } from '@skyux/forms';
 import { SkyWaitService } from '@skyux/indicators';
 import {
@@ -1853,21 +1847,11 @@ import { Person } from './person';
   imports: [JsonPipe, ReactiveFormsModule, SkyButton, SkyFormErrorModule, SkyInputBoxModule, SkyLookupModule],
 })
 export class LookupSingleSelectExampleComponent {
-  public favoritesForm: FormGroup<{
-    favoriteName: FormControl<Person[] | null>;
-  }>;
-
-  public showMoreConfig: SkyLookupShowMoreConfig = {
-    nativePickerConfig: {
-      selectionDescriptor: 'names',
-    },
-  };
-
   readonly #svc = inject(DemoService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  constructor() {
-    const name = new FormControl<Person[]>([{ name: 'Shirley' }], {
+  protected readonly favoritesForm = new FormGroup({
+    favoriteName: new FormControl<Person[]>([{ name: 'Shirley' }], {
       validators: [
         (control: AbstractControl<Person[] | null>): ValidationErrors => {
           if (control.value?.some((person) => /e/i.exec(person.name) === null)) {
@@ -1877,12 +1861,16 @@ export class LookupSingleSelectExampleComponent {
           return {};
         },
       ],
-    });
+    }),
+  });
 
-    this.favoritesForm = inject(FormBuilder).group({
-      favoriteName: name,
-    });
+  protected readonly showMoreConfig: SkyLookupShowMoreConfig = {
+    nativePickerConfig: {
+      selectionDescriptor: 'names',
+    },
+  };
 
+  constructor() {
     // If you need to execute some logic after the lookup values change,
     // subscribe to Angular's built-in value changes observable.
     this.favoritesForm.valueChanges.pipe(takeUntilDestroyed()).subscribe((changes) => {
@@ -1961,11 +1949,11 @@ export class LookupSingleSelectExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyInputBoxHarness } from '@skyux/forms/testing';
 import { SkyLookupHarness } from '@skyux/lookup/testing';
 
-import { of } from 'rxjs';
+import { delay, of } from 'rxjs';
 
 import { LookupSingleSelectExampleComponent } from './example.component';
 import { DemoService } from './example.service';
@@ -1974,23 +1962,22 @@ describe('Lookup single-select example', () => {
   let mockSvc!: jasmine.SpyObj<DemoService>;
 
   async function setupTest(): Promise<{
+    inputBoxHarness: SkyInputBoxHarness;
     lookupHarness: SkyLookupHarness;
-    fixture: ComponentFixture<LookupSingleSelectExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(LookupSingleSelectExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
-    const lookupHarness = await (
-      await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'favorite-names-field' }))
-    ).queryHarness(SkyLookupHarness);
+    const inputBoxHarness = await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'favorite-names-field' }));
+    const lookupHarness = await inputBoxHarness.queryHarness(SkyLookupHarness);
 
-    return { lookupHarness, fixture };
+    return { inputBoxHarness, lookupHarness };
   }
 
   beforeEach(() => {
     // Create a mock search service. In a real-world application, the search
     // service would make a web request which should be avoided in unit tests.
-    mockSvc = jasmine.createSpyObj<DemoService>('DemoService', ['search']);
+    mockSvc = jasmine.createSpyObj<DemoService>('DemoService', ['addPerson', 'search']);
 
     TestBed.configureTestingModule({
       imports: [LookupSingleSelectExampleComponent],
@@ -2006,11 +1993,11 @@ describe('Lookup single-select example', () => {
   it('should set the expected initial value', async () => {
     const { lookupHarness } = await setupTest();
 
-    await expectAsync(lookupHarness.getValue()).toBeResolvedTo('Shirley');
+    await expectAsync((await lookupHarness.getControl()).getValue()).toBeResolvedTo('Shirley');
   });
 
   it('should update the form control when a favorite name is selected', async () => {
-    const { lookupHarness, fixture } = await setupTest();
+    const { lookupHarness } = await setupTest();
 
     mockSvc.search.and.callFake((searchText) =>
       of({
@@ -2027,12 +2014,14 @@ describe('Lookup single-select example', () => {
       }),
     );
 
-    await lookupHarness.enterText('b');
+    const ctrl = await lookupHarness.getControl();
+
+    await ctrl.setValue('b');
     await lookupHarness.selectSearchResult({
       text: 'Bernard',
     });
 
-    expect(fixture.componentInstance.favoritesForm.value.favoriteName).toEqual([{ name: 'Bernard' }]);
+    await expectAsync(ctrl.getValue()).toBeResolvedTo('Bernard');
   });
 
   it('should respect the selection descriptor', async () => {
@@ -2057,6 +2046,35 @@ describe('Lookup single-select example', () => {
 
     await expectAsync(picker.getSearchAriaLabel()).toBeResolvedTo('Search names');
     await expectAsync(picker.getSaveButtonAriaLabel()).toBeResolvedTo('Select names');
+  });
+
+  it('should select a newly added name', async () => {
+    const { lookupHarness } = await setupTest();
+
+    mockSvc.search.and.returnValue(of({ hasMore: false, people: [], totalCount: 0 }));
+    // Respond asynchronously, like a web request.
+    mockSvc.addPerson.and.returnValue(of(1).pipe(delay(10)));
+
+    // The add button is displayed in the lookup's search results dropdown.
+    const ctrl = await lookupHarness.getControl();
+
+    await ctrl.setValue('n');
+    await lookupHarness.clickAddButton();
+
+    await expectAsync(ctrl.getValue()).toBeResolvedTo('Newman');
+  });
+
+  it('should show an error when a name without the letter E is selected', async () => {
+    const { inputBoxHarness, lookupHarness } = await setupTest();
+
+    mockSvc.search.and.returnValue(of({ hasMore: false, people: [{ name: 'Troy' }], totalCount: 1 }));
+
+    await expectAsync(inputBoxHarness.hasCustomFormError('letterE')).toBeResolvedTo(false);
+
+    await (await lookupHarness.getControl()).setValue('t');
+    await lookupHarness.selectSearchResult({ text: 'Troy' });
+
+    await expectAsync(inputBoxHarness.hasCustomFormError('letterE')).toBeResolvedTo(true);
   });
 });
 ```

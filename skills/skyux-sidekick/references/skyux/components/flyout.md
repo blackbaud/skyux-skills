@@ -696,7 +696,7 @@ Returns a child test element or null if not found.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SkyFlyoutInstance, SkyFlyoutService } from '@skyux/flyout';
 import { SkyButton } from '@skyux/forms';
 
@@ -707,7 +707,6 @@ import { FlyoutComponent } from './flyout.component';
  */
 @Component({
   selector: 'app-flyout-basic-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './example.component.html',
   imports: [SkyButton],
 })
@@ -724,7 +723,7 @@ export class FlyoutBasicExampleComponent {
     this.#flyout = undefined;
   }
 
-  public openFlyoutWithCustomWidth(): void {
+  protected openFlyoutWithCustomWidth(): void {
     this.#flyout = this.#flyoutSvc.open(FlyoutComponent, {
       ariaLabelledBy: 'flyout-title',
       defaultWidth: 350,
@@ -762,6 +761,7 @@ export class FlyoutBasicExampleComponent {
 <sky-button
   ariaHasPopup="dialog"
   class="sky-theme-margin-right-s"
+  data-sky-id="custom-width-flyout-button"
   labelText="Open flyout with custom width"
   (buttonClick)="openFlyoutWithCustomWidth()"
 />
@@ -776,6 +776,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
 import { SkyFlyoutHarness } from '@skyux/flyout/testing';
+import { SkyButtonHarness } from '@skyux/forms/testing';
 
 import { FlyoutBasicExampleComponent } from './example.component';
 
@@ -792,7 +793,10 @@ describe('Basic flyout example', () => {
     const fixture = TestBed.createComponent(FlyoutBasicExampleComponent);
     const loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
 
-    fixture.componentInstance.openFlyoutWithCustomWidth();
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(
+      SkyButtonHarness.with({ dataSkyId: 'custom-width-flyout-button' }),
+    );
+    await openButton.click();
 
     const flyoutHarness: SkyFlyoutHarness = await loader.getHarness(SkyFlyoutHarness);
 
@@ -815,11 +819,10 @@ describe('Basic flyout example', () => {
 #### flyout.component.ts
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-flyout',
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="sky-theme-padding-inset-balanced-xl">
       <h2>Sample flyout</h2>
@@ -840,7 +843,7 @@ export class FlyoutComponent {}
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SkyFlyoutInstance, SkyFlyoutService } from '@skyux/flyout';
 import { SkyButton } from '@skyux/forms';
 
@@ -851,21 +854,17 @@ import { FlyoutComponent } from './flyout.component';
  */
 @Component({
   selector: 'app-flyout-custom-headers-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './example.component.html',
   imports: [SkyButton],
 })
 export class FlyoutCustomHeadersExampleComponent {
-  public recordNumber = 0;
-  public primaryActionCallback(): void {
-    alert('Primary action clicked!');
-  }
+  #recordNumber = 0;
 
   #flyout: SkyFlyoutInstance<FlyoutComponent> | undefined;
 
   readonly #flyoutSvc = inject(SkyFlyoutService);
 
-  public openFlyoutWithIterators(): void {
+  protected openFlyoutWithIterators(): void {
     this.#flyout = this.#flyoutSvc.open(FlyoutComponent, {
       ariaLabelledBy: 'flyout-title',
       showIterator: true,
@@ -875,14 +874,14 @@ export class FlyoutCustomHeadersExampleComponent {
 
     this.#flyout.iteratorNextButtonClick.subscribe(() => {
       alert('Next iterator button clicked!');
-      this.recordNumber += 1;
+      this.#recordNumber += 1;
       this.#flyout!.iteratorNextButtonDisabled = this.#nextButtonDisabled();
       this.#flyout!.iteratorPreviousButtonDisabled = this.#previousButtonDisabled();
     });
 
     this.#flyout.iteratorPreviousButtonClick.subscribe(() => {
       alert('Previous iterator button clicked!');
-      this.recordNumber -= 1;
+      this.#recordNumber -= 1;
       this.#flyout!.iteratorNextButtonDisabled = this.#nextButtonDisabled();
       this.#flyout!.iteratorPreviousButtonDisabled = this.#previousButtonDisabled();
     });
@@ -892,19 +891,19 @@ export class FlyoutCustomHeadersExampleComponent {
     });
   }
 
-  public openFlyoutWithPrimaryAction(): void {
+  protected openFlyoutWithPrimaryAction(): void {
     this.#flyout = this.#flyoutSvc.open(FlyoutComponent, {
       ariaLabelledBy: 'flyout-title',
       primaryAction: {
         label: 'Save',
         callback: () => {
-          this.primaryActionCallback();
+          this.#primaryActionCallback();
         },
       },
     });
   }
 
-  public openFlyoutWithRoutePermalink(): void {
+  protected openFlyoutWithRoutePermalink(): void {
     this.#flyout = this.#flyoutSvc.open(FlyoutComponent, {
       ariaLabelledBy: 'flyout-title',
       permalink: {
@@ -926,7 +925,7 @@ export class FlyoutCustomHeadersExampleComponent {
     });
   }
 
-  public openFlyoutWithUrlPermalink(): void {
+  protected openFlyoutWithUrlPermalink(): void {
     this.#flyout = this.#flyoutSvc.open(FlyoutComponent, {
       ariaLabelledBy: 'flyout-title',
       permalink: {
@@ -941,11 +940,15 @@ export class FlyoutCustomHeadersExampleComponent {
   }
 
   #nextButtonDisabled(): boolean {
-    return this.recordNumber >= 3;
+    return this.#recordNumber >= 3;
   }
 
   #previousButtonDisabled(): boolean {
-    return this.recordNumber <= 0;
+    return this.#recordNumber <= 0;
+  }
+
+  #primaryActionCallback(): void {
+    alert('Primary action clicked!');
   }
 }
 ```
@@ -956,6 +959,7 @@ export class FlyoutCustomHeadersExampleComponent {
 <sky-button
   ariaHasPopup="dialog"
   class="sky-theme-margin-right-s"
+  data-sky-id="url-permalink-flyout-button"
   labelText="Open flyout with a URL permalink"
   (buttonClick)="openFlyoutWithUrlPermalink()"
 />
@@ -970,6 +974,7 @@ export class FlyoutCustomHeadersExampleComponent {
 <sky-button
   ariaHasPopup="dialog"
   class="sky-theme-margin-right-s"
+  data-sky-id="iterators-flyout-button"
   labelText="Open flyout with iterators"
   (buttonClick)="openFlyoutWithIterators()"
 />
@@ -977,6 +982,7 @@ export class FlyoutCustomHeadersExampleComponent {
 <sky-button
   ariaHasPopup="dialog"
   class="sky-theme-margin-right-s"
+  data-sky-id="primary-action-flyout-button"
   labelText="Open flyout with primary action"
   (buttonClick)="openFlyoutWithPrimaryAction()"
 />
@@ -986,73 +992,81 @@ export class FlyoutCustomHeadersExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
 import { SkyFlyoutHarness } from '@skyux/flyout/testing';
+import { SkyButtonHarness } from '@skyux/forms/testing';
 
 import { FlyoutCustomHeadersExampleComponent } from './example.component';
 
 describe('Custom headers flyout example', () => {
-  async function setupTest(option?: string): Promise<{
+  async function setupTest(openButtonDataSkyId: string): Promise<{
+    alertSpy: jasmine.Spy;
     flyoutHarness: SkyFlyoutHarness;
-    fixture: ComponentFixture<FlyoutCustomHeadersExampleComponent>;
   }> {
     await TestBed.configureTestingModule({
       imports: [FlyoutCustomHeadersExampleComponent],
       providers: [provideNoopSkyAnimations()],
     }).compileComponents();
 
+    const alertSpy = spyOn(window, 'alert');
     const fixture = TestBed.createComponent(FlyoutCustomHeadersExampleComponent);
-    const loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
 
-    switch (option) {
-      case 'url':
-        fixture.componentInstance.openFlyoutWithUrlPermalink();
-        break;
-      case 'action':
-        fixture.componentInstance.openFlyoutWithPrimaryAction();
-        break;
-      default:
-        fixture.componentInstance.openFlyoutWithIterators();
-        break;
-    }
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(
+      SkyButtonHarness.with({ dataSkyId: openButtonDataSkyId }),
+    );
+    await openButton.click();
 
-    const flyoutHarness: SkyFlyoutHarness = await loader.getHarness(SkyFlyoutHarness);
+    const flyoutHarness: SkyFlyoutHarness =
+      await TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(SkyFlyoutHarness);
 
-    return { flyoutHarness, fixture };
+    return { alertSpy, flyoutHarness };
   }
 
   it('should set up the flyout with iterators', async () => {
-    const { flyoutHarness, fixture } = await setupTest();
+    const { alertSpy, flyoutHarness } = await setupTest('iterators-flyout-button');
 
     await expectAsync(flyoutHarness.getAriaLabelledBy()).toBeResolvedTo('flyout-title');
 
-    expect(fixture.componentInstance.recordNumber).toBe(0);
-    await flyoutHarness.clickNextIteratorButton();
-    expect(fixture.componentInstance.recordNumber).toBe(1);
-    await flyoutHarness.clickPreviousIteratorButton();
-    expect(fixture.componentInstance.recordNumber).toBe(0);
-    // previous button is disabled
+    // The previous button is disabled on the first record.
     await expectAsync(flyoutHarness.clickPreviousIteratorButton()).toBeRejectedWithError(
       'Could not click the previous iterator because it is disabled.',
+    );
+
+    await flyoutHarness.clickNextIteratorButton();
+    expect(alertSpy).toHaveBeenCalledWith('Next iterator button clicked!');
+
+    await flyoutHarness.clickPreviousIteratorButton();
+    expect(alertSpy).toHaveBeenCalledWith('Previous iterator button clicked!');
+
+    await expectAsync(flyoutHarness.clickPreviousIteratorButton()).toBeRejectedWithError(
+      'Could not click the previous iterator because it is disabled.',
+    );
+
+    // The next button is disabled on the last record.
+    await flyoutHarness.clickNextIteratorButton();
+    await flyoutHarness.clickNextIteratorButton();
+    await flyoutHarness.clickNextIteratorButton();
+
+    await expectAsync(flyoutHarness.clickNextIteratorButton()).toBeRejectedWithError(
+      'Could not click the next iterator because it is disabled.',
     );
   });
 
   it('should set up the flyout with permalink', async () => {
-    const { flyoutHarness } = await setupTest('url');
+    const { flyoutHarness } = await setupTest('url-permalink-flyout-button');
 
     await expectAsync(flyoutHarness.getPermalinkButtonLabel()).toBeResolvedTo('Visit blackbaud.com');
     await expectAsync(flyoutHarness.getPermalinkButtonRoute()).toBeResolvedTo('http://www.blackbaud.com');
   });
 
   it('should set up the flyout with primary action', async () => {
-    const { flyoutHarness, fixture } = await setupTest('action');
+    const { alertSpy, flyoutHarness } = await setupTest('primary-action-flyout-button');
 
     await expectAsync(flyoutHarness.getPrimaryActionButtonLabel()).toBeResolvedTo('Save');
 
-    const actionSpy = spyOn(fixture.componentInstance, 'primaryActionCallback');
     await flyoutHarness.clickPrimaryActionButton();
-    expect(actionSpy).toHaveBeenCalledTimes(1);
+    expect(alertSpy).toHaveBeenCalledOnceWith('Primary action clicked!');
   });
 });
 ```
@@ -1060,11 +1074,10 @@ describe('Custom headers flyout example', () => {
 #### flyout.component.ts
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-flyout',
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="sky-theme-padding-inset-balanced-xl">
       <h2>Sample flyout</h2>

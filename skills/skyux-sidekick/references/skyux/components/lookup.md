@@ -1605,14 +1605,7 @@ Sets the value of the input. The value will be set by simulating key presses tha
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {
-  AbstractControl,
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  ValidationErrors,
-} from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
 import { SkyButton, SkyFormErrorModule, SkyInputBoxModule } from '@skyux/forms';
 import { SkyWaitService } from '@skyux/indicators';
 import {
@@ -1636,21 +1629,11 @@ import { Person } from './person';
   imports: [JsonPipe, ReactiveFormsModule, SkyButton, SkyFormErrorModule, SkyInputBoxModule, SkyLookupModule],
 })
 export class LookupSingleSelectExampleComponent {
-  public favoritesForm: FormGroup<{
-    favoriteName: FormControl<Person[] | null>;
-  }>;
-
-  public showMoreConfig: SkyLookupShowMoreConfig = {
-    nativePickerConfig: {
-      selectionDescriptor: 'names',
-    },
-  };
-
   readonly #svc = inject(DemoService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  constructor() {
-    const name = new FormControl<Person[]>([{ name: 'Shirley' }], {
+  protected readonly favoritesForm = new FormGroup({
+    favoriteName: new FormControl<Person[]>([{ name: 'Shirley' }], {
       validators: [
         (control: AbstractControl<Person[] | null>): ValidationErrors => {
           if (control.value?.some((person) => /e/i.exec(person.name) === null)) {
@@ -1660,12 +1643,16 @@ export class LookupSingleSelectExampleComponent {
           return {};
         },
       ],
-    });
+    }),
+  });
 
-    this.favoritesForm = inject(FormBuilder).group({
-      favoriteName: name,
-    });
+  protected readonly showMoreConfig: SkyLookupShowMoreConfig = {
+    nativePickerConfig: {
+      selectionDescriptor: 'names',
+    },
+  };
 
+  constructor() {
     // If you need to execute some logic after the lookup values change,
     // subscribe to Angular's built-in value changes observable.
     this.favoritesForm.valueChanges.pipe(takeUntilDestroyed()).subscribe((changes) => {
@@ -1744,11 +1731,11 @@ export class LookupSingleSelectExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyInputBoxHarness } from '@skyux/forms/testing';
 import { SkyLookupHarness } from '@skyux/lookup/testing';
 
-import { of } from 'rxjs';
+import { delay, of } from 'rxjs';
 
 import { LookupSingleSelectExampleComponent } from './example.component';
 import { DemoService } from './example.service';
@@ -1757,23 +1744,22 @@ describe('Lookup single-select example', () => {
   let mockSvc!: jasmine.SpyObj<DemoService>;
 
   async function setupTest(): Promise<{
+    inputBoxHarness: SkyInputBoxHarness;
     lookupHarness: SkyLookupHarness;
-    fixture: ComponentFixture<LookupSingleSelectExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(LookupSingleSelectExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
-    const lookupHarness = await (
-      await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'favorite-names-field' }))
-    ).queryHarness(SkyLookupHarness);
+    const inputBoxHarness = await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'favorite-names-field' }));
+    const lookupHarness = await inputBoxHarness.queryHarness(SkyLookupHarness);
 
-    return { lookupHarness, fixture };
+    return { inputBoxHarness, lookupHarness };
   }
 
   beforeEach(() => {
     // Create a mock search service. In a real-world application, the search
     // service would make a web request which should be avoided in unit tests.
-    mockSvc = jasmine.createSpyObj<DemoService>('DemoService', ['search']);
+    mockSvc = jasmine.createSpyObj<DemoService>('DemoService', ['addPerson', 'search']);
 
     TestBed.configureTestingModule({
       imports: [LookupSingleSelectExampleComponent],
@@ -1789,11 +1775,11 @@ describe('Lookup single-select example', () => {
   it('should set the expected initial value', async () => {
     const { lookupHarness } = await setupTest();
 
-    await expectAsync(lookupHarness.getValue()).toBeResolvedTo('Shirley');
+    await expectAsync((await lookupHarness.getControl()).getValue()).toBeResolvedTo('Shirley');
   });
 
   it('should update the form control when a favorite name is selected', async () => {
-    const { lookupHarness, fixture } = await setupTest();
+    const { lookupHarness } = await setupTest();
 
     mockSvc.search.and.callFake((searchText) =>
       of({
@@ -1810,12 +1796,14 @@ describe('Lookup single-select example', () => {
       }),
     );
 
-    await lookupHarness.enterText('b');
+    const ctrl = await lookupHarness.getControl();
+
+    await ctrl.setValue('b');
     await lookupHarness.selectSearchResult({
       text: 'Bernard',
     });
 
-    expect(fixture.componentInstance.favoritesForm.value.favoriteName).toEqual([{ name: 'Bernard' }]);
+    await expectAsync(ctrl.getValue()).toBeResolvedTo('Bernard');
   });
 
   it('should respect the selection descriptor', async () => {
@@ -1840,6 +1828,35 @@ describe('Lookup single-select example', () => {
 
     await expectAsync(picker.getSearchAriaLabel()).toBeResolvedTo('Search names');
     await expectAsync(picker.getSaveButtonAriaLabel()).toBeResolvedTo('Select names');
+  });
+
+  it('should select a newly added name', async () => {
+    const { lookupHarness } = await setupTest();
+
+    mockSvc.search.and.returnValue(of({ hasMore: false, people: [], totalCount: 0 }));
+    // Respond asynchronously, like a web request.
+    mockSvc.addPerson.and.returnValue(of(1).pipe(delay(10)));
+
+    // The add button is displayed in the lookup's search results dropdown.
+    const ctrl = await lookupHarness.getControl();
+
+    await ctrl.setValue('n');
+    await lookupHarness.clickAddButton();
+
+    await expectAsync(ctrl.getValue()).toBeResolvedTo('Newman');
+  });
+
+  it('should show an error when a name without the letter E is selected', async () => {
+    const { inputBoxHarness, lookupHarness } = await setupTest();
+
+    mockSvc.search.and.returnValue(of({ hasMore: false, people: [{ name: 'Troy' }], totalCount: 1 }));
+
+    await expectAsync(inputBoxHarness.hasCustomFormError('letterE')).toBeResolvedTo(false);
+
+    await (await lookupHarness.getControl()).setValue('t');
+    await lookupHarness.selectSearchResult({ text: 'Troy' });
+
+    await expectAsync(inputBoxHarness.hasCustomFormError('letterE')).toBeResolvedTo(true);
   });
 });
 ```
@@ -1936,14 +1953,7 @@ export interface LookupAsyncDemoSearchResults {
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {
-  AbstractControl,
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  ValidationErrors,
-} from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
 import { SkyButton, SkyFormErrorModule, SkyInputBoxModule } from '@skyux/forms';
 import { SkyWaitService } from '@skyux/indicators';
 import {
@@ -1967,21 +1977,11 @@ import { Person } from './person';
   imports: [JsonPipe, ReactiveFormsModule, SkyButton, SkyFormErrorModule, SkyInputBoxModule, SkyLookupModule],
 })
 export class LookupMultiSelectExampleComponent {
-  public favoritesForm: FormGroup<{
-    favoriteNames: FormControl<Person[] | null>;
-  }>;
-
-  public showMoreConfig: SkyLookupShowMoreConfig = {
-    nativePickerConfig: {
-      selectionDescriptor: 'names',
-    },
-  };
-
   readonly #svc = inject(DemoService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  constructor() {
-    const names = new FormControl<Person[]>([{ name: 'Shirley' }], {
+  protected readonly favoritesForm = new FormGroup({
+    favoriteNames: new FormControl<Person[]>([{ name: 'Shirley' }], {
       validators: [
         (control: AbstractControl<Person[] | null>): ValidationErrors => {
           if (control.value?.some((person) => /e/i.exec(person.name) === null)) {
@@ -1991,12 +1991,16 @@ export class LookupMultiSelectExampleComponent {
           return {};
         },
       ],
-    });
+    }),
+  });
 
-    this.favoritesForm = inject(FormBuilder).group({
-      favoriteNames: names,
-    });
+  protected readonly showMoreConfig: SkyLookupShowMoreConfig = {
+    nativePickerConfig: {
+      selectionDescriptor: 'names',
+    },
+  };
 
+  constructor() {
     // If you need to execute some logic after the lookup values change,
     // subscribe to Angular's built-in value changes observable.
     this.favoritesForm.valueChanges.pipe(takeUntilDestroyed()).subscribe((changes) => {
@@ -2074,7 +2078,7 @@ export class LookupMultiSelectExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyInputBoxHarness } from '@skyux/forms/testing';
 import { SkyLookupHarness } from '@skyux/lookup/testing';
 
@@ -2088,7 +2092,6 @@ describe('Lookup multi-select example', () => {
 
   async function setupTest(): Promise<{
     lookupHarness: SkyLookupHarness;
-    fixture: ComponentFixture<LookupMultiSelectExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(LookupMultiSelectExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
@@ -2097,7 +2100,7 @@ describe('Lookup multi-select example', () => {
       await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'favorite-names-field' }))
     ).queryHarness(SkyLookupHarness);
 
-    return { lookupHarness, fixture };
+    return { lookupHarness };
   }
 
   beforeEach(() => {
@@ -2123,7 +2126,7 @@ describe('Lookup multi-select example', () => {
   });
 
   it('should update the form control when a favorite name is selected', async () => {
-    const { lookupHarness, fixture } = await setupTest();
+    const { lookupHarness } = await setupTest();
 
     mockSvc.search.and.callFake((searchText) =>
       of({
@@ -2140,15 +2143,12 @@ describe('Lookup multi-select example', () => {
       }),
     );
 
-    await lookupHarness.enterText('b');
+    await (await lookupHarness.getControl()).setValue('b');
     await lookupHarness.selectSearchResult({
       text: 'Bernard',
     });
 
-    expect(fixture.componentInstance.favoritesForm.value.favoriteNames).toEqual([
-      { name: 'Shirley' },
-      { name: 'Bernard' },
-    ]);
+    await expectAsync(lookupHarness.getSelectionsText()).toBeResolvedTo(['Shirley', 'Bernard']);
   });
 
   it('should respect the selection descriptor', async () => {
@@ -2267,9 +2267,9 @@ export interface LookupAsyncDemoSearchResults {
 
 ```typescript
 import { JsonPipe } from '@angular/common';
-import { Component, TemplateRef, ViewChild, inject } from '@angular/core';
+import { Component, TemplateRef, computed, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyButton, SkyInputBoxModule } from '@skyux/forms';
 import { SkyWaitService } from '@skyux/indicators';
 import {
@@ -2293,40 +2293,28 @@ import { Person } from './person';
   imports: [JsonPipe, ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyLookupModule],
 })
 export class LookupResultTemplatesExampleComponent {
-  public favoritesForm: FormGroup<{
-    favoriteNames: FormControl<Person[] | null>;
-  }>;
-
-  protected showMoreConfig: SkyLookupShowMoreConfig = {
-    nativePickerConfig: {
-      selectionDescriptor: 'names',
-    },
-  };
-
-  @ViewChild('modalItemTemplate')
-  protected set modalItemTemplate(template: TemplateRef<unknown>) {
-    if (this.showMoreConfig.nativePickerConfig) {
-      this.showMoreConfig.nativePickerConfig.itemTemplate = template;
-    } else {
-      this.showMoreConfig.nativePickerConfig = { itemTemplate: template };
-    }
-  }
-
   readonly #svc = inject(DemoService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  constructor() {
-    const names = new FormControl<Person[]>([
+  protected readonly favoritesForm = new FormGroup({
+    favoriteNames: new FormControl<Person[]>([
       {
         name: 'Shirley',
         formal: 'Ms. Bennett',
       },
-    ]);
+    ]),
+  });
 
-    this.favoritesForm = inject(FormBuilder).group({
-      favoriteNames: names,
-    });
+  protected readonly modalItemTemplate = viewChild.required<TemplateRef<unknown>>('modalItemTemplate');
 
+  protected readonly showMoreConfig = computed<SkyLookupShowMoreConfig>(() => ({
+    nativePickerConfig: {
+      itemTemplate: this.modalItemTemplate(),
+      selectionDescriptor: 'names',
+    },
+  }));
+
+  constructor() {
     // If you need to execute some logic after the lookup values change,
     // subscribe to Angular's built-in value changes observable.
     this.favoritesForm.valueChanges.pipe(takeUntilDestroyed()).subscribe((changes) => {
@@ -2384,7 +2372,7 @@ export class LookupResultTemplatesExampleComponent {
       [enableShowMore]="true"
       [searchResultTemplate]="dropdownItemTemplate"
       [showAddButton]="true"
-      [showMoreConfig]="showMoreConfig"
+      [showMoreConfig]="showMoreConfig()"
       (addClick)="addClick($event)"
       (searchAsync)="searchAsync($event)"
     />
@@ -2416,7 +2404,7 @@ export class LookupResultTemplatesExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyInputBoxHarness } from '@skyux/forms/testing';
 import { SkyLookupHarness } from '@skyux/lookup/testing';
 
@@ -2431,7 +2419,6 @@ describe('Lookup result templates example', () => {
 
   async function setupTest(): Promise<{
     lookupHarness: SkyLookupHarness;
-    fixture: ComponentFixture<LookupResultTemplatesExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(LookupResultTemplatesExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
@@ -2440,7 +2427,7 @@ describe('Lookup result templates example', () => {
       await loader.getHarness(SkyInputBoxHarness.with({ dataSkyId: 'favorite-names-field' }))
     ).queryHarness(SkyLookupHarness);
 
-    return { lookupHarness, fixture };
+    return { lookupHarness };
   }
 
   beforeEach(() => {
@@ -2481,7 +2468,7 @@ describe('Lookup result templates example', () => {
       }),
     );
 
-    await lookupHarness.enterText('be');
+    await (await lookupHarness.getControl()).setValue('be');
 
     const results = await lookupHarness.getSearchResults();
     const templateItemHarness = results && (await results[0].queryHarness(ItemHarness));
@@ -2519,7 +2506,7 @@ describe('Lookup result templates example', () => {
   });
 
   it('should update the form control when a favorite name is selected', async () => {
-    const { lookupHarness, fixture } = await setupTest();
+    const { lookupHarness } = await setupTest();
 
     mockSvc.search.and.callFake(() =>
       of({
@@ -2534,16 +2521,13 @@ describe('Lookup result templates example', () => {
       }),
     );
 
-    await lookupHarness.enterText('be');
+    await (await lookupHarness.getControl()).setValue('be');
 
     const allResultHarnesses = await lookupHarness.getSearchResults();
     const firstResultHarness = allResultHarnesses[0];
     await firstResultHarness.select();
 
-    expect(fixture.componentInstance.favoritesForm.controls.favoriteNames.value).toEqual([
-      { name: 'Shirley', formal: 'Ms. Bennett' },
-      { name: 'Abed', formal: 'Mr. Nadir' },
-    ]);
+    await expectAsync(lookupHarness.getSelectionsText()).toBeResolvedTo(['Shirley', 'Abed']);
   });
 
   it('should respect the selection descriptor', async () => {
@@ -2753,7 +2737,7 @@ export interface LookupAsyncDemoSearchResults {
 import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyButton, SkyInputBoxModule } from '@skyux/forms';
 import { SkyWaitService } from '@skyux/indicators';
 import {
@@ -2780,50 +2764,42 @@ import { PickerModalComponent } from './picker-modal.component';
   imports: [JsonPipe, ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyLookupModule],
 })
 export class LookupCustomPickerExampleComponent {
-  public favoritesForm: FormGroup<{
-    favoriteNames: FormControl<Person[] | null>;
-  }>;
-
-  protected showMoreConfig: SkyLookupShowMoreConfig;
-
   readonly #modalSvc = inject(SkyModalService);
   readonly #svc = inject(DemoService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  constructor() {
-    const names = new FormControl<Person[]>([
+  protected readonly favoritesForm = new FormGroup({
+    favoriteNames: new FormControl<Person[]>([
       {
         name: 'Shirley',
         formal: 'Ms. Bennett',
       },
-    ]);
+    ]),
+  });
 
-    this.favoritesForm = inject(FormBuilder).group({
-      favoriteNames: names,
-    });
+  protected readonly showMoreConfig: SkyLookupShowMoreConfig = {
+    customPicker: {
+      open: (context): void => {
+        const instance = this.#modalSvc.open(PickerModalComponent, {
+          providers: [
+            {
+              provide: SkyLookupShowMoreCustomPickerContext,
+              useValue: context,
+            },
+          ],
+          size: 'large',
+        });
 
-    this.showMoreConfig = {
-      customPicker: {
-        open: (context): void => {
-          const instance = this.#modalSvc.open(PickerModalComponent, {
-            providers: [
-              {
-                provide: SkyLookupShowMoreCustomPickerContext,
-                useValue: context,
-              },
-            ],
-            size: 'large',
-          });
-
-          instance.closed.subscribe((closeArgs) => {
-            if (closeArgs.reason === 'save') {
-              this.favoritesForm.controls.favoriteNames.setValue(closeArgs.data as Person[]);
-            }
-          });
-        },
+        instance.closed.subscribe((closeArgs) => {
+          if (closeArgs.reason === 'save') {
+            this.favoritesForm.controls.favoriteNames.setValue(closeArgs.data as Person[]);
+          }
+        });
       },
-    };
+    },
+  };
 
+  constructor() {
     // If you need to execute some logic after the lookup values change,
     // subscribe to Angular's built-in value changes observable.
     this.favoritesForm.valueChanges.pipe(takeUntilDestroyed()).subscribe((changes) => {
@@ -2903,7 +2879,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SkyInputBoxHarness } from '@skyux/forms/testing';
 import { SkyLookupHarness } from '@skyux/lookup/testing';
 
-import { of } from 'rxjs';
+import { delay, of } from 'rxjs';
 
 import { LookupCustomPickerExampleComponent } from './example.component';
 import { DemoService } from './example.service';
@@ -3033,7 +3009,7 @@ describe('Lookup custom picker example', () => {
   });
 
   it('should update the form control when a favorite name is selected', async () => {
-    const { lookupHarness, fixture } = await setupTest();
+    const { lookupHarness } = await setupTest();
 
     mockSvc.search.and.callFake(() =>
       of({
@@ -3048,7 +3024,7 @@ describe('Lookup custom picker example', () => {
       }),
     );
 
-    await lookupHarness.enterText('Be');
+    await (await lookupHarness.getControl()).setValue('Be');
 
     const allResultHarnesses = await lookupHarness.getSearchResults();
     const firstResultHarness = allResultHarnesses[0];
@@ -3057,21 +3033,19 @@ describe('Lookup custom picker example', () => {
       await firstResultHarness.select();
     }
 
-    expect(fixture.componentInstance.favoritesForm.value.favoriteNames).toEqual([
-      { name: 'Shirley', formal: 'Ms. Bennett' },
-      { name: 'Abed', formal: 'Mr. Nadir' },
-    ]);
+    await expectAsync(lookupHarness.getSelectionsText()).toBeResolvedTo(['Shirley', 'Abed']);
   });
 
   it('should use a custom picker', async () => {
     const { lookupHarness, fixture } = await setupTest();
 
+    // Respond asynchronously, like a web request.
     mockSvc.search.and.callFake(() =>
       of({
         hasMore: false,
         people: people,
         totalCount: 20,
-      }),
+      }).pipe(delay(10)),
     );
 
     // Show the custom picker.
@@ -3088,10 +3062,7 @@ describe('Lookup custom picker example', () => {
 
     await customPickerHarness.save();
 
-    expect(fixture.componentInstance.favoritesForm.value.favoriteNames).toEqual([
-      { name: 'Ben', formal: 'Mr. Chang' },
-      { name: 'Garrett', formal: 'Mr. Lambert' },
-    ]);
+    await expectAsync(lookupHarness.getSelectionsText()).toBeResolvedTo(['Ben', 'Garrett']);
   });
 });
 ```
@@ -3263,15 +3234,20 @@ export class PickerHarness extends ComponentHarness {
 ```html
 <sky-modal class="lookup-custom-picker-modal" headingText="Names">
   <sky-modal-content>
-    @if (peopleForm) {
+    @if (peopleForm(); as peopleForm) {
     <form [formGroup]="peopleForm">
       <sky-selection-box-grid>
-        @for ( personControl of peopleForm.controls.people.controls; track personControl; let i = $index ) {
+        @for (person of people(); track person.name; let i = $index) {
         <sky-selection-box [control]="checkbox">
           <sky-icon iconName="person" />
-          <sky-selection-box-header> {{ people[i].name }} </sky-selection-box-header>
-          <sky-selection-box-description> {{ people[i].formal }} </sky-selection-box-description>
-          <sky-checkbox #checkbox labelHidden [formControl]="personControl" [labelText]="people[i].name" />
+          <sky-selection-box-header> {{ person.name }} </sky-selection-box-header>
+          <sky-selection-box-description> {{ person.formal }} </sky-selection-box-description>
+          <sky-checkbox
+            #checkbox
+            labelHidden
+            [formControl]="peopleForm.controls.people.at(i)"
+            [labelText]="person.name"
+          />
         </sky-selection-box>
         }
       </sky-selection-box-grid>
@@ -3299,15 +3275,16 @@ export class PickerHarness extends ComponentHarness {
 #### picker-modal.component.ts
 
 ```typescript
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormArray, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyButton, SkyCheckboxModule, SkySelectionBoxModule } from '@skyux/forms';
 import { SkyIconModule } from '@skyux/icon';
 import { SkyWaitModule } from '@skyux/indicators';
 import { SkyLookupShowMoreCustomPickerContext } from '@skyux/lookup';
 import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
 
-import { take } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 
 import { DemoService } from './example.service';
 import { Person } from './person';
@@ -3327,44 +3304,37 @@ import { Person } from './person';
   ],
 })
 export class PickerModalComponent {
-  protected peopleForm?: FormGroup<{
-    people: FormArray<FormControl<boolean>>;
-  }>;
-
-  protected people: Person[] = [];
-
   protected readonly context = inject(SkyLookupShowMoreCustomPickerContext);
-  readonly #changeDetector = inject(ChangeDetectorRef);
-  readonly #formBuilder = inject(FormBuilder);
   readonly #modalInstance = inject(SkyModalInstance);
   readonly #svc = inject(DemoService);
 
-  constructor() {
-    // This list of people will be rendered as selection boxes.
-    this.#svc
-      .search('')
-      .pipe(take(1))
-      .subscribe((results) => {
-        this.people = results.people;
+  // This list of people will be rendered as selection boxes.
+  protected readonly people = toSignal(this.#svc.search('').pipe(map((results) => results.people)));
 
-        // Create a control for each selection box.
-        this.peopleForm = this.#formBuilder.group({
-          people: this.#formBuilder.array(
-            this.people.map((item: Person) =>
-              this.#formBuilder.control(
-                (this.context.initialValue as Person[]).findIndex((initialItem) => initialItem.name === item.name) >= 0,
-                { nonNullable: true },
-              ),
+  // Create a control for each selection box once the people are loaded.
+  protected readonly peopleForm = computed(() => {
+    const people = this.people();
+
+    if (!people) {
+      return undefined;
+    }
+
+    return new FormGroup({
+      people: new FormArray(
+        people.map(
+          (item: Person) =>
+            new FormControl(
+              (this.context.initialValue as Person[]).some((initialItem) => initialItem.name === item.name),
+              { nonNullable: true },
             ),
-          ),
-        });
-        this.#changeDetector.markForCheck();
-      });
-  }
+        ),
+      ),
+    });
+  });
 
   protected save(): void {
     // Return a list of selected people to the lookup component.
-    const selectedPeople = this.people.filter((_, index) => this.peopleForm?.value.people?.[index]);
+    const selectedPeople = (this.people() ?? []).filter((_, index) => this.peopleForm()?.value.people?.[index]);
 
     this.#modalInstance.save(selectedPeople);
   }
@@ -3391,7 +3361,7 @@ export interface LookupAsyncDemoSearchResults {
 import { JsonPipe } from '@angular/common';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyIdModule } from '@skyux/core';
 import { SkyButton, SkyInputBoxModule } from '@skyux/forms';
 import { SkyWaitService } from '@skyux/indicators';
@@ -3418,11 +3388,11 @@ import { Person } from './person';
   imports: [JsonPipe, ReactiveFormsModule, SkyButton, SkyIdModule, SkyInputBoxModule, SkyLookupModule],
 })
 export class LookupAddItemExampleComponent {
-  public favoritesForm: FormGroup<{
-    favoriteNames: FormControl<Person[] | null>;
-  }>;
+  protected readonly favoritesForm = new FormGroup({
+    favoriteNames: new FormControl<Person[]>([{ id: '16', name: 'Shirley' }]),
+  });
 
-  public showMoreConfig: SkyLookupShowMoreConfig = {
+  protected readonly showMoreConfig: SkyLookupShowMoreConfig = {
     nativePickerConfig: {
       selectionDescriptor: 'names',
     },
@@ -3434,12 +3404,6 @@ export class LookupAddItemExampleComponent {
   readonly #waitSvc = inject(SkyWaitService);
 
   constructor() {
-    const names = new FormControl<Person[]>([{ id: '16', name: 'Shirley' }]);
-
-    this.favoritesForm = inject(FormBuilder).group({
-      favoriteNames: names,
-    });
-
     // If you need to execute some logic after the lookup values change,
     // subscribe to Angular's built-in value changes observable.
     this.favoritesForm.valueChanges.pipe(takeUntilDestroyed()).subscribe((changes) => {
@@ -3447,11 +3411,11 @@ export class LookupAddItemExampleComponent {
     });
   }
 
-  public onSubmit(): void {
+  protected onSubmit(): void {
     alert('Form submitted with: ' + JSON.stringify(this.favoritesForm.value));
   }
 
-  public searchAsync(args: SkyAutocompleteSearchAsyncArgs): void {
+  protected searchAsync(args: SkyAutocompleteSearchAsyncArgs): void {
     // In a real-world application the search service might return an Observable
     // created by calling HttpClient.get(). Assigning that Observable to the result
     // allows the lookup component to cancel the web request if it does not complete
@@ -3465,7 +3429,7 @@ export class LookupAddItemExampleComponent {
     );
   }
 
-  public addClick(args: SkyLookupAddClickEventArgs): void {
+  protected addClick(args: SkyLookupAddClickEventArgs): void {
     const modal = this.#modalSvc.open(AddItemModalComponent);
 
     modal.closed.pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((close) => {
@@ -3509,7 +3473,7 @@ export class LookupAddItemExampleComponent {
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SkyButton, SkyInputBoxModule } from '@skyux/forms';
 import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
 
@@ -3521,16 +3485,12 @@ let nextId = 21;
   imports: [ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyModalModule],
 })
 export class AddItemModalComponent {
-  protected readonly formGroup: FormGroup;
+  protected readonly formGroup = new FormGroup({
+    id: new FormControl(`${nextId++}`),
+    name: new FormControl('', Validators.required),
+  });
 
   readonly #modal = inject(SkyModalInstance);
-
-  constructor() {
-    this.formGroup = inject(FormBuilder).group({
-      id: [`${nextId++}`],
-      name: ['', Validators.required],
-    });
-  }
 
   protected close(): void {
     this.#modal.close();
@@ -3636,7 +3596,7 @@ describe('Lookup asynchronous search example', () => {
   });
 
   it('should update the form control when a favorite name is selected', async () => {
-    const { lookupHarness, fixture } = await setupTest();
+    const { lookupHarness } = await setupTest();
 
     mockSvc.search.and.callFake((searchText) =>
       of({
@@ -3654,15 +3614,12 @@ describe('Lookup asynchronous search example', () => {
       }),
     );
 
-    await lookupHarness.enterText('b');
+    await (await lookupHarness.getControl()).setValue('b');
     await lookupHarness.selectSearchResult({
       text: 'Bernard',
     });
 
-    expect(fixture.componentInstance.favoritesForm.value.favoriteNames).toEqual([
-      { id: '16', name: 'Shirley' },
-      { id: '21', name: 'Bernard' },
-    ]);
+    await expectAsync(lookupHarness.getSelectionsText()).toBeResolvedTo(['Shirley', 'Bernard']);
   });
 
   it('should respect the selection descriptor', async () => {
@@ -3699,7 +3656,7 @@ describe('Lookup asynchronous search example', () => {
       addButtonHarness: SkyButtonHarness;
     }> {
       // The add button is displayed in the lookup's search results dropdown.
-      await lookupHarness.enterText('n');
+      await (await lookupHarness.getControl()).setValue('n');
       await lookupHarness.clickAddButton();
 
       const rootLoader = TestbedHarnessEnvironment.documentRootLoader(fixture);

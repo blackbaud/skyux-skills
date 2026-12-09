@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T06:19:18Z",
+  "generated_at": "2026-12-09T06:19:48Z",
   "source": {
     "type": "website",
     "url": "https://developer.blackbaud.com/skyux"
@@ -10,5 +10,5 @@
     "section_indexes": 91,
     "example_indexes": 87
   },
-  "content_hash": "fd7f8fdd410b2dcb28ae98a6698d53e8c7ae426d6f200e521ebecf54f150810e"
+  "content_hash": "25451e4ad1556a6b20dbf76d9d011e6b1a632299cc282ed240ec2a8931a4f133"
 }

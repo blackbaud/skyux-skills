@@ -978,7 +978,7 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { SkyTileDashboardConfig, SkyTilesModule } from '@skyux/tiles';
 
 import { Tile1Component } from './tile1.component';
@@ -990,11 +990,10 @@ import { Tile2Component } from './tile2.component';
 @Component({
   selector: 'app-tiles-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyTilesModule],
 })
 export class TilesBasicExampleComponent {
-  protected dashboardConfig: SkyTileDashboardConfig = {
+  protected readonly dashboardConfig = signal<SkyTileDashboardConfig>({
     tiles: [
       {
         id: 'tile1',
@@ -1037,7 +1036,7 @@ export class TilesBasicExampleComponent {
         },
       ],
     },
-  };
+  });
 }
 ```
 
@@ -1051,8 +1050,7 @@ export class TilesBasicExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
+import { TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
 import { SkyMediaQueryTestingController, provideSkyMediaQueryTesting } from '@skyux/core/testing';
 import { SkyTileDashboardHarness } from '@skyux/tiles/testing';
@@ -1067,7 +1065,6 @@ describe('Tile dashboard example', () => {
   ): Promise<{
     tileDashboardHarness: SkyTileDashboardHarness;
     mediaQueryController: SkyMediaQueryTestingController;
-    fixture: ComponentFixture<TilesBasicExampleComponent>;
   }> {
     await TestBed.configureTestingModule({
       imports: [TilesBasicExampleComponent],
@@ -1087,11 +1084,11 @@ describe('Tile dashboard example', () => {
         )
       : await loader.getHarness(SkyTileDashboardHarness);
 
-    return { tileDashboardHarness, mediaQueryController, fixture };
+    return { tileDashboardHarness, mediaQueryController };
   }
 
   it('should set up the tile dashboard', async () => {
-    const { tileDashboardHarness, mediaQueryController, fixture } = await setupTest();
+    const { tileDashboardHarness, mediaQueryController } = await setupTest();
 
     mediaQueryController.setBreakpoint('lg');
 
@@ -1105,11 +1102,10 @@ describe('Tile dashboard example', () => {
     await tileHarness.expand();
     await expectAsync(tileHarness.isExpanded()).toBeResolvedTo(true);
 
-    const tile1Component = fixture.debugElement.query(By.css('div.tile1'));
-    const settingsSpy = spyOn(tile1Component.componentInstance, 'tileSettingsClick');
+    const alertSpy = spyOn(window, 'alert');
     await tileHarness.clickSettingsButton();
 
-    expect(settingsSpy).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('tile settings clicked');
 
     const tileContentHarness = await tileHarness.getContent();
 
@@ -1145,18 +1141,17 @@ describe('Tile dashboard example', () => {
 #### tile1.component.ts
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyTilesModule } from '@skyux/tiles';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'div.tile1',
   templateUrl: './tile1.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyTilesModule],
 })
 export class Tile1Component {
-  public tileSettingsClick(): void {
+  protected tileSettingsClick(): void {
     alert('tile settings clicked');
   }
 }
@@ -1178,14 +1173,13 @@ export class Tile1Component {
 #### tile2.component.ts
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyTilesModule } from '@skyux/tiles';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'div.tile2',
   templateUrl: './tile2.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyTilesModule],
 })
 export class Tile2Component {}

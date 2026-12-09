@@ -252,7 +252,7 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyToolbarModule } from '@skyux/layout';
 import { SkyRepeaterModule } from '@skyux/lists';
@@ -266,12 +266,9 @@ import { Item } from './item';
 @Component({
   selector: 'app-lookup-search-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton, SkyRepeaterModule, SkySearchModule, SkyToolbarModule],
 })
 export class LookupSearchBasicExampleComponent {
-  protected displayedItems: Item[];
-
   private items: Item[] = [
     {
       title: 'Call Robert Hernandez',
@@ -297,33 +294,32 @@ export class LookupSearchBasicExampleComponent {
 
   protected placeholderText = 'Search through reminders.';
   protected searchAriaLabel = 'Search reminders';
-  protected searchText = '';
+  protected readonly searchText = signal('');
 
-  constructor() {
-    this.displayedItems = this.items;
-  }
+  protected readonly displayedItems = computed(() => {
+    const searchText = this.searchText();
 
-  protected searchApplied(searchText: string): void {
-    let filteredItems = this.items;
-    this.searchText = searchText;
-
-    if (searchText) {
-      filteredItems = this.items.filter((item: Item) => {
-        let property: keyof typeof item;
-
-        for (property in item) {
-          if (Object.prototype.hasOwnProperty.call(item, property) && (property === 'title' || property === 'note')) {
-            if (item[property].includes(searchText)) {
-              return true;
-            }
-          }
-        }
-
-        return false;
-      });
+    if (!searchText) {
+      return this.items;
     }
 
-    this.displayedItems = filteredItems;
+    return this.items.filter((item: Item) => {
+      let property: keyof typeof item;
+
+      for (property in item) {
+        if (Object.prototype.hasOwnProperty.call(item, property) && (property === 'title' || property === 'note')) {
+          if (item[property].includes(searchText)) {
+            return true;
+          }
+        }
+      }
+
+      return false;
+    });
+  });
+
+  protected searchApplied(searchText: string): void {
+    this.searchText.set(searchText);
   }
 }
 ```
@@ -333,13 +329,17 @@ export class LookupSearchBasicExampleComponent {
 ```html
 <sky-toolbar>
   <sky-toolbar-item>
-    <sky-button labelText="Predefined search text" (buttonClick)="searchApplied('Robert')" />
+    <sky-button
+      data-sky-id="predefined-search-button"
+      labelText="Predefined search text"
+      (buttonClick)="searchApplied('Robert')"
+    />
   </sky-toolbar-item>
   <sky-toolbar-item>
     <sky-search
       data-sky-id="example-search"
       [ariaLabel]="searchAriaLabel"
-      [searchText]="searchText"
+      [searchText]="searchText()"
       [debounceTime]="250"
       [placeholderText]="placeholderText"
       (searchApply)="searchApplied($event)"
@@ -348,7 +348,7 @@ export class LookupSearchBasicExampleComponent {
   </sky-toolbar-item>
 </sky-toolbar>
 <sky-repeater expandMode="none">
-  @for (item of displayedItems; track item) {
+  @for (item of displayedItems(); track item.title) {
   <sky-repeater-item>
     <sky-repeater-item-title> {{ item.title }} </sky-repeater-item-title>
     <sky-repeater-item-content>
@@ -362,9 +362,12 @@ export class LookupSearchBasicExampleComponent {
 #### example.component.spec.ts
 
 ```typescript
+import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
+import { SkyButtonHarness } from '@skyux/forms/testing';
+import { SkyRepeaterHarness } from '@skyux/lists/testing';
 import { SkySearchHarness } from '@skyux/lookup/testing';
 
 import { LookupSearchBasicExampleComponent } from './example.component';
@@ -372,6 +375,7 @@ import { LookupSearchBasicExampleComponent } from './example.component';
 describe('Basic search example', () => {
   async function setupTest(options: { dataSkyId: string }): Promise<{
     harness: SkySearchHarness;
+    loader: HarnessLoader;
     fixture: ComponentFixture<LookupSearchBasicExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(LookupSearchBasicExampleComponent);
@@ -382,7 +386,13 @@ describe('Basic search example', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    return { harness, fixture };
+    return { harness, loader, fixture };
+  }
+
+  async function getDisplayedTitles(loader: HarnessLoader): Promise<string[]> {
+    const items = await (await loader.getHarness(SkyRepeaterHarness)).getRepeaterItems();
+
+    return await Promise.all(items.map((item) => item.getTitleText()));
   }
 
   beforeEach(() => {
@@ -411,6 +421,35 @@ describe('Basic search example', () => {
 
     await harness.clickClearButton();
     await expectAsync(harness.getValue()).toBeResolvedTo('');
+  });
+
+  it('should filter the reminders by the search text', async () => {
+    const { harness, loader } = await setupTest({
+      dataSkyId: 'example-search',
+    });
+
+    await expectAsync(getDisplayedTitles(loader)).toBeResolvedTo([
+      'Call Robert Hernandez',
+      'Send invitation to ball',
+      'Clean up desk',
+      'Investigate leads',
+      'Send thank you note',
+    ]);
+
+    await harness.enterText('Send');
+
+    await expectAsync(getDisplayedTitles(loader)).toBeResolvedTo(['Send invitation to ball', 'Send thank you note']);
+  });
+
+  it('should apply the predefined search text', async () => {
+    const { harness, loader } = await setupTest({
+      dataSkyId: 'example-search',
+    });
+
+    await (await loader.getHarness(SkyButtonHarness.with({ dataSkyId: 'predefined-search-button' }))).click();
+
+    await expectAsync(harness.getValue()).toBeResolvedTo('Robert');
+    await expectAsync(getDisplayedTitles(loader)).toBeResolvedTo(['Call Robert Hernandez']);
   });
 });
 ```

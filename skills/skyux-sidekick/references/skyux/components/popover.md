@@ -513,8 +513,8 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SkyPopoverAlignment, SkyPopoverModule, SkyPopoverPlacement } from '@skyux/popovers';
+import { Component } from '@angular/core';
+import { SkyPopoverModule } from '@skyux/popovers';
 
 /**
  * @title Popover with basic setup
@@ -522,14 +522,11 @@ import { SkyPopoverAlignment, SkyPopoverModule, SkyPopoverPlacement } from '@sky
 @Component({
   selector: 'app-popovers-popover-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyPopoverModule],
 })
 export class PopoversPopoverBasicExampleComponent {
-  public popoverAlignment: SkyPopoverAlignment | undefined;
-  public popoverBody = 'This is a popover.';
-  public popoverPlacement: SkyPopoverPlacement | undefined;
-  public popoverTitle: string | undefined = 'Did you know?';
+  protected readonly popoverBody = 'This is a popover.';
+  protected readonly popoverTitle = 'Did you know?';
 }
 ```
 
@@ -541,8 +538,6 @@ export class PopoversPopoverBasicExampleComponent {
   data-sky-id="popover-example"
   type="button"
   [skyPopover]="myPopover"
-  [skyPopoverAlignment]="popoverAlignment"
-  [skyPopoverPlacement]="popoverPlacement"
 >
   Open popover
 </button>
@@ -554,30 +549,18 @@ export class PopoversPopoverBasicExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
-import { SkyPopoverAlignment, SkyPopoverPlacement } from '@skyux/popovers';
 import { SkyPopoverHarness } from '@skyux/popovers/testing';
 
 import { PopoversPopoverBasicExampleComponent } from './example.component';
 
 describe('Basic popover', () => {
-  async function setupTest(options?: {
-    titleText?: string;
-    alignment?: SkyPopoverAlignment;
-    placement?: SkyPopoverPlacement;
-  }): Promise<{
+  async function setupTest(): Promise<{
     popoverHarness: SkyPopoverHarness;
-    fixture: ComponentFixture<PopoversPopoverBasicExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(PopoversPopoverBasicExampleComponent);
     const loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
-
-    if (options) {
-      fixture.componentInstance.popoverAlignment = options.alignment;
-      fixture.componentInstance.popoverPlacement = options.placement;
-      fixture.componentInstance.popoverTitle = options.titleText;
-    }
 
     fixture.detectChanges();
     await fixture.whenStable();
@@ -588,7 +571,7 @@ describe('Basic popover', () => {
       }),
     );
 
-    return { popoverHarness, fixture };
+    return { popoverHarness };
   }
 
   beforeEach(() => {
@@ -611,10 +594,7 @@ describe('Basic popover', () => {
   });
 
   it('should expose content properties when visible', async () => {
-    const { popoverHarness } = await setupTest({
-      titleText: 'Did you know?',
-      placement: 'right',
-    });
+    const { popoverHarness } = await setupTest();
 
     await popoverHarness.clickPopoverButton();
     const contentHarness = await popoverHarness.getPopoverContent();
@@ -622,7 +602,6 @@ describe('Basic popover', () => {
     await expectAsync(contentHarness.getTitleText()).toBeResolvedTo('Did you know?');
     await expectAsync(contentHarness.getBodyText()).toBeResolvedTo('This is a popover.');
     await expectAsync(contentHarness.getAlignment()).toBeResolvedTo('center');
-    await expectAsync(contentHarness.getPlacement()).toBeResolvedTo('right');
 
     await popoverHarness.clickPopoverButton();
     // Attempting to call this method when the popover is closed will result in an error.
@@ -638,7 +617,7 @@ describe('Basic popover', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyHelpInlineModule } from '@skyux/help-inline';
 import { SkyPopoverMessage, SkyPopoverMessageType, SkyPopoverModule } from '@skyux/popovers';
@@ -651,7 +630,6 @@ import { Subject } from 'rxjs';
 @Component({
   selector: 'app-popovers-popover-programmatic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton, SkyHelpInlineModule, SkyPopoverModule],
 })
 export class PopoversPopoverProgrammaticExampleComponent {

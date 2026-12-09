@@ -37,4 +37,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 21  | SkyAutocompleteSearchResultHarness        | testing     | 507–624  | `Read file_path=./autocomplete.md offset=507 limit=118` |
 | 22  | SkyAutocompleteSearchResultHarnessFilters | testing     | 625–640  | `Read file_path=./autocomplete.md offset=625 limit=16`  |
 | 23  | SkyAutocompleteInputHarness               | testing     | 641–718  | `Read file_path=./autocomplete.md offset=641 limit=78`  |
-| 24  | Code Examples                             | examples    | 719–1351 | `Read file_path=./autocomplete.md offset=719 limit=633` |
+| 24  | Code Examples                             | examples    | 719–1334 | `Read file_path=./autocomplete.md offset=719 limit=616` |

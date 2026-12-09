@@ -37,4 +37,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 21  | SkySplitViewWorkspaceHarness          | testing     | 462–567  | `Read file_path=./split-view.md offset=462 limit=106`  |
 | 22  | SkySplitViewWorkspaceContentHarness   | testing     | 568–649  | `Read file_path=./split-view.md offset=568 limit=82`   |
 | 23  | SkySplitViewWorkspaceFooterHarness    | testing     | 650–731  | `Read file_path=./split-view.md offset=650 limit=82`   |
-| 24  | Code Examples                         | examples    | 732–1997 | `Read file_path=./split-view.md offset=732 limit=1266` |
+| 24  | Code Examples                         | examples    | 732–2143 | `Read file_path=./split-view.md offset=732 limit=1412` |

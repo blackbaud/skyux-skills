@@ -1400,3 +1400,105 @@ describe('Basic colorpicker example', () => {
   });
 });
 ```
+
+### Initial color
+
+#### example.ts (primary file)
+
+```typescript
+import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { SkyColorpickerModule, SkyColorpickerOutput } from '@skyux/colorpicker';
+
+/**
+ * @title Initial color
+ */
+@Component({
+  selector: 'app-colorpicker-initial-color-example',
+  templateUrl: './example.html',
+  imports: [ReactiveFormsModule, SkyColorpickerModule],
+})
+export class ColorpickerInitialColorExample {
+  public readonly backgroundColor = new FormControl<SkyColorpickerOutput | null>(null);
+
+  protected readonly swatches = ['#BD4040', '#617FC2', '#60AC68', '#E87134'];
+}
+```
+
+#### example.html
+
+```html
+<sky-colorpicker
+  #colorPicker
+  data-sky-id="background-color"
+  labelText="Background color"
+  hintText="Select reset to return to the default color."
+>
+  <input
+    initialColor="#3486BA"
+    type="text"
+    [formControl]="backgroundColor"
+    [presetColors]="swatches"
+    [skyColorpickerInput]="colorPicker"
+  />
+</sky-colorpicker>
+```
+
+#### example.spec.ts
+
+```typescript
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SkyColorpickerHarness } from '@skyux/colorpicker/testing';
+import { provideNoopSkyAnimations } from '@skyux/core';
+
+import { ColorpickerInitialColorExample } from './example';
+
+describe('Colorpicker initial color example', () => {
+  async function setupTest(): Promise<{
+    fixture: ComponentFixture<ColorpickerInitialColorExample>;
+    harness: SkyColorpickerHarness;
+  }> {
+    const fixture = TestBed.createComponent(ColorpickerInitialColorExample);
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+
+    const harness = await loader.getHarness(SkyColorpickerHarness.with({ dataSkyId: 'background-color' }));
+
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    return { fixture, harness };
+  }
+
+  async function applyPresetColor(harness: SkyColorpickerHarness, swatchHex: string): Promise<void> {
+    await harness.clickColorpickerButton();
+    const dropdown = await harness.getColorpickerDropdown();
+    await dropdown.clickPresetColorSwatch(swatchHex);
+    await dropdown.clickApplyButton();
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [ColorpickerInitialColorExample],
+      providers: [provideNoopSkyAnimations()],
+    });
+  });
+
+  it('should apply the color the user selects', async () => {
+    const { fixture, harness } = await setupTest();
+
+    await applyPresetColor(harness, '#BD4040');
+
+    expect(fixture.componentInstance.backgroundColor.value?.hex).toBe('#bd4040');
+  });
+
+  it('should return to the initial color when the user resets the colorpicker', async () => {
+    const { fixture, harness } = await setupTest();
+
+    await applyPresetColor(harness, '#BD4040');
+    await harness.clickResetButton();
+
+    expect(fixture.componentInstance.backgroundColor.value?.hex).toBe('#3486ba');
+  });
+});
+```

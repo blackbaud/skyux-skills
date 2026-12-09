@@ -951,7 +951,7 @@ export class FormsRadioStandardExampleComponent {
   readonly #formBuilder = inject(FormBuilder);
 
   constructor() {
-    this.paymentMethod = this.#formBuilder.control(this.paymentOptions[0].name, {
+    this.paymentMethod = this.#formBuilder.control(this.paymentOptions[0].value, {
       validators: [validatePaymentMethod],
     });
 
@@ -1057,6 +1057,14 @@ describe('Basic radio group example', () => {
     await expectAsync(radioButtons[4].getHintText()).toBeResolvedTo('');
   });
 
+  it('should select cash by default', async () => {
+    const harness = await setupTest({ dataSkyId: 'radio-group' });
+
+    const radioButtons = await harness.getRadioButtons();
+
+    await expectAsync(radioButtons[0].isChecked()).toBeResolvedTo(true);
+  });
+
   it('should display an error message when there is a custom validation error', async () => {
     const harness = await setupTest({ dataSkyId: 'radio-group' });
 
@@ -1159,7 +1167,7 @@ export class FormsRadioHelpKeyExampleComponent {
   readonly #formBuilder = inject(FormBuilder);
 
   constructor() {
-    this.paymentMethod = this.#formBuilder.control(this.paymentOptions[0].name, {
+    this.paymentMethod = this.#formBuilder.control(this.paymentOptions[0].value, {
       validators: [validatePaymentMethod],
     });
 
@@ -1259,6 +1267,14 @@ describe('Basic radio group example', () => {
 
     await expectAsync(radioButtons[4].getLabelText()).toBeResolvedTo('Debit');
     await expectAsync(radioButtons[4].getHintText()).toBeResolvedTo('');
+  });
+
+  it('should select cash by default', async () => {
+    const { radioGroupHarness } = await setupTest({ dataSkyId: 'radio-group' });
+
+    const radioButtons = await radioGroupHarness.getRadioButtons();
+
+    await expectAsync(radioButtons[0].isChecked()).toBeResolvedTo(true);
   });
 
   it('should display an error message when there is a custom validation error', async () => {

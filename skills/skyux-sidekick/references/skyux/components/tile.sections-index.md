@@ -43,4 +43,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 27  | SkyTileContentSectionHarnessFilters | testing     | 812–827  | `Read file_path=./tile.md offset=812 limit=16`  |
 | 28  | SkyTileDashboardHarness             | testing     | 828–957  | `Read file_path=./tile.md offset=828 limit=130` |
 | 29  | SkyTileDashboardHarnessFilters      | testing     | 958–973  | `Read file_path=./tile.md offset=958 limit=16`  |
-| 30  | Code Examples                       | examples    | 974–1193 | `Read file_path=./tile.md offset=974 limit=220` |
+| 30  | Code Examples                       | examples    | 974–1187 | `Read file_path=./tile.md offset=974 limit=214` |
