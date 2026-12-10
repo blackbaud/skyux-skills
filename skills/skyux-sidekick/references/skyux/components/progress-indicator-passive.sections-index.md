@@ -27,16 +27,16 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 11  | SkyProgressIndicatorItemComponent              | development | 164–191 | `Read file_path=./progress-indicator-passive.md offset=164 limit=28` |
 | 12  | SkyProgressIndicatorNavButtonComponent         | development | 192–231 | `Read file_path=./progress-indicator-passive.md offset=192 limit=40` |
 | 13  | SkyProgressIndicatorResetButtonComponent       | development | 232–259 | `Read file_path=./progress-indicator-passive.md offset=232 limit=28` |
-| 14  | SkyProgressIndicatorActionClickArgs            | development | 260–280 | `Read file_path=./progress-indicator-passive.md offset=260 limit=21` |
-| 15  | SkyProgressIndicatorActionClickProgressHandler | development | 281–292 | `Read file_path=./progress-indicator-passive.md offset=281 limit=12` |
-| 16  | SkyProgressIndicatorChange                     | development | 293–316 | `Read file_path=./progress-indicator-passive.md offset=293 limit=24` |
-| 17  | SkyProgressIndicatorDisplayModeType            | development | 317–322 | `Read file_path=./progress-indicator-passive.md offset=317 limit=6`  |
-| 18  | SkyProgressIndicatorItemStatus                 | development | 323–351 | `Read file_path=./progress-indicator-passive.md offset=323 limit=29` |
-| 19  | SkyProgressIndicatorNavButtonType              | development | 352–359 | `Read file_path=./progress-indicator-passive.md offset=352 limit=8`  |
-| 20  | SkyProgressIndicatorMessage                    | development | 360–378 | `Read file_path=./progress-indicator-passive.md offset=360 limit=19` |
-| 21  | SkyProgressIndicatorMessageType                | development | 379–414 | `Read file_path=./progress-indicator-passive.md offset=379 limit=36` |
-| 22  | SkyProgressIndicatorHarness                    | testing     | 415–488 | `Read file_path=./progress-indicator-passive.md offset=415 limit=74` |
-| 23  | SkyProgressIndicatorFilters                    | testing     | 489–504 | `Read file_path=./progress-indicator-passive.md offset=489 limit=16` |
-| 24  | SkyProgressIndicatorItemHarness                | testing     | 505–566 | `Read file_path=./progress-indicator-passive.md offset=505 limit=62` |
-| 25  | SkyProgressIndicatorItemFilters                | testing     | 567–582 | `Read file_path=./progress-indicator-passive.md offset=567 limit=16` |
-| 26  | Code Examples                                  | examples    | 583–659 | `Read file_path=./progress-indicator-passive.md offset=583 limit=77` |
+| 14  | SkyProgressIndicatorActionClickArgs            | development | 260–282 | `Read file_path=./progress-indicator-passive.md offset=260 limit=23` |
+| 15  | SkyProgressIndicatorActionClickProgressHandler | development | 283–294 | `Read file_path=./progress-indicator-passive.md offset=283 limit=12` |
+| 16  | SkyProgressIndicatorChange                     | development | 295–320 | `Read file_path=./progress-indicator-passive.md offset=295 limit=26` |
+| 17  | SkyProgressIndicatorDisplayModeType            | development | 321–328 | `Read file_path=./progress-indicator-passive.md offset=321 limit=8`  |
+| 18  | SkyProgressIndicatorItemStatus                 | development | 329–359 | `Read file_path=./progress-indicator-passive.md offset=329 limit=31` |
+| 19  | SkyProgressIndicatorNavButtonType              | development | 360–369 | `Read file_path=./progress-indicator-passive.md offset=360 limit=10` |
+| 20  | SkyProgressIndicatorMessage                    | development | 370–390 | `Read file_path=./progress-indicator-passive.md offset=370 limit=21` |
+| 21  | SkyProgressIndicatorMessageType                | development | 391–428 | `Read file_path=./progress-indicator-passive.md offset=391 limit=38` |
+| 22  | SkyProgressIndicatorHarness                    | testing     | 429–502 | `Read file_path=./progress-indicator-passive.md offset=429 limit=74` |
+| 23  | SkyProgressIndicatorFilters                    | testing     | 503–520 | `Read file_path=./progress-indicator-passive.md offset=503 limit=18` |
+| 24  | SkyProgressIndicatorItemHarness                | testing     | 521–582 | `Read file_path=./progress-indicator-passive.md offset=521 limit=62` |
+| 25  | SkyProgressIndicatorItemFilters                | testing     | 583–600 | `Read file_path=./progress-indicator-passive.md offset=583 limit=18` |
+| 26  | Code Examples                                  | examples    | 601–677 | `Read file_path=./progress-indicator-passive.md offset=601 limit=77` |

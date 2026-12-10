@@ -24,16 +24,16 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 8   | SkyFileDropComponent            | development | 162–283  | `Read file_path=./file-drop.md offset=162 limit=122` |
 | 9   | SkyFileItemComponent            | development | 284–303  | `Read file_path=./file-drop.md offset=284 limit=20`  |
 | 10  | SkyFormErrorComponent           | development | 304–325  | `Read file_path=./file-drop.md offset=304 limit=22`  |
-| 11  | SkyFileDropChange               | development | 326–344  | `Read file_path=./file-drop.md offset=326 limit=19`  |
-| 12  | SkyFileLink                     | development | 345–358  | `Read file_path=./file-drop.md offset=345 limit=14`  |
-| 13  | SkyFileItem                     | development | 359–387  | `Read file_path=./file-drop.md offset=359 limit=29`  |
-| 14  | SkyFileItemErrorType            | development | 388–395  | `Read file_path=./file-drop.md offset=388 limit=8`   |
-| 15  | SkyFileValidateFn               | development | 396–405  | `Read file_path=./file-drop.md offset=396 limit=10`  |
-| 16  | SkyFileDropHarness              | testing     | 406–639  | `Read file_path=./file-drop.md offset=406 limit=234` |
-| 17  | SkyFileDropHarnessFilters       | testing     | 640–655  | `Read file_path=./file-drop.md offset=640 limit=16`  |
-| 18  | SkyFileItemHarness              | testing     | 656–701  | `Read file_path=./file-drop.md offset=656 limit=46`  |
-| 19  | SkyFileItemHarnessFilters       | testing     | 702–722  | `Read file_path=./file-drop.md offset=702 limit=21`  |
-| 20  | SkyFormErrorHarness             | testing     | 723–758  | `Read file_path=./file-drop.md offset=723 limit=36`  |
-| 21  | SkyFormErrorHarnessFilters      | testing     | 759–779  | `Read file_path=./file-drop.md offset=759 limit=21`  |
-| 22  | provideSkyFileAttachmentTesting | testing     | 780–791  | `Read file_path=./file-drop.md offset=780 limit=12`  |
-| 23  | Code Examples                   | examples    | 792–1106 | `Read file_path=./file-drop.md offset=792 limit=315` |
+| 11  | SkyFileDropChange               | development | 326–346  | `Read file_path=./file-drop.md offset=326 limit=21`  |
+| 12  | SkyFileLink                     | development | 347–362  | `Read file_path=./file-drop.md offset=347 limit=16`  |
+| 13  | SkyFileItem                     | development | 363–393  | `Read file_path=./file-drop.md offset=363 limit=31`  |
+| 14  | SkyFileItemErrorType            | development | 394–403  | `Read file_path=./file-drop.md offset=394 limit=10`  |
+| 15  | SkyFileValidateFn               | development | 404–415  | `Read file_path=./file-drop.md offset=404 limit=12`  |
+| 16  | SkyFileDropHarness              | testing     | 416–649  | `Read file_path=./file-drop.md offset=416 limit=234` |
+| 17  | SkyFileDropHarnessFilters       | testing     | 650–667  | `Read file_path=./file-drop.md offset=650 limit=18`  |
+| 18  | SkyFileItemHarness              | testing     | 668–713  | `Read file_path=./file-drop.md offset=668 limit=46`  |
+| 19  | SkyFileItemHarnessFilters       | testing     | 714–736  | `Read file_path=./file-drop.md offset=714 limit=23`  |
+| 20  | SkyFormErrorHarness             | testing     | 737–772  | `Read file_path=./file-drop.md offset=737 limit=36`  |
+| 21  | SkyFormErrorHarnessFilters      | testing     | 773–795  | `Read file_path=./file-drop.md offset=773 limit=23`  |
+| 22  | provideSkyFileAttachmentTesting | testing     | 796–811  | `Read file_path=./file-drop.md offset=796 limit=16`  |
+| 23  | Code Examples                   | examples    | 812–1126 | `Read file_path=./file-drop.md offset=812 limit=315` |

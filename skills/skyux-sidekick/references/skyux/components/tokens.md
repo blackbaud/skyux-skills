@@ -133,6 +133,8 @@ Fires when users place focus on the token by navigating to it with the `Tab` key
 
 Type: Interface
 
+SkyToken - TypeScript
+
     interface SkyToken {
       value: T;
     }
@@ -146,6 +148,8 @@ The token's value. The `sky-tokens` component uses its `displayWith` property to
 ## SkyTokenSelectedEventArgs
 
 Type: Interface
+
+SkyTokenSelectedEventArgs - TypeScript
 
     interface SkyTokenSelectedEventArgs {
       token?: SkyToken<T>;
@@ -161,6 +165,8 @@ The currently selected token.
 
 Type: Interface
 
+SkyTokensMessage - TypeScript
+
     interface SkyTokensMessage {
       type?: SkyTokensMessageType;
     }
@@ -174,6 +180,8 @@ The type of message.
 ## SkyTokensMessageType
 
 Type: Enumeration
+
+SkyTokensMessageType - TypeScript
 
     enum SkyTokensMessageType {
       FocusActiveToken = 1,
@@ -283,6 +291,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTokensHarness` instances.
 
+SkyTokensHarnessFilters - TypeScript
+
     interface SkyTokensHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -368,6 +378,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyTokenHarness` tha
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTokenHarness` instances.
+
+SkyTokenHarnessFilters - TypeScript
 
     interface SkyTokenHarnessFilters {
       text?: string | RegExp;

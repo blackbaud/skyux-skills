@@ -263,6 +263,8 @@ Type: Interface
 
 The arguments passed to the `actionClick` event handler.
 
+SkyProgressIndicatorActionClickArgs - TypeScript
+
     interface SkyProgressIndicatorActionClickArgs {
       event: MouseEvent;
       progressHandler: SkyProgressIndicatorActionClickProgressHandler;
@@ -294,6 +296,8 @@ Advances the progress indicator to the next step.
 
 Type: Interface
 
+SkyProgressIndicatorChange - TypeScript
+
     interface SkyProgressIndicatorChange {
       activeIndex?: number;
       isComplete?: boolean;
@@ -318,11 +322,15 @@ The array with the status of each item.
 
 Type: Type alias
 
+SkyProgressIndicatorDisplayModeType - TypeScript
+
     type SkyProgressIndicatorDisplayModeType = 0 | 1 | "vertical" | "horizontal"
 
 ## SkyProgressIndicatorItemStatus
 
 Type: Enumeration
+
+SkyProgressIndicatorItemStatus - TypeScript
 
     enum SkyProgressIndicatorItemStatus {
       Active = 0,
@@ -355,11 +363,15 @@ Type: Type alias
 
 The nav button type.
 
+SkyProgressIndicatorNavButtonType - TypeScript
+
     type SkyProgressIndicatorNavButtonType = "finish" | "next" | "previous" | "reset"
 
 ## SkyProgressIndicatorMessage
 
 Type: Interface
+
+SkyProgressIndicatorMessage - TypeScript
 
     interface SkyProgressIndicatorMessage {
       data?: { activeIndex?: number; [key: string]: any };
@@ -379,6 +391,8 @@ The type of state change for the progress indicator.
 ## SkyProgressIndicatorMessageType
 
 Type: Enumeration
+
+SkyProgressIndicatorMessageType - TypeScript
 
     enum SkyProgressIndicatorMessageType {
       Finish = 3,
@@ -492,6 +506,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyProgressIndicatorHarness` instances.
 
+SkyProgressIndicatorFilters - TypeScript
+
     interface SkyProgressIndicatorFilters {
       dataSkyId?: string | RegExp;
     }
@@ -569,6 +585,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyProgressIndicator
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyProgressIndicatorItemHarness` instances.
+
+SkyProgressIndicatorItemFilters - TypeScript
 
     interface SkyProgressIndicatorItemFilters {
       dataSkyId?: string | RegExp;

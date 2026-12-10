@@ -156,6 +156,8 @@ The size of the illustration.
 
 Type: Type alias
 
+SkyIllustrationSize - TypeScript
+
     type SkyIllustrationSize = "sm" | "md" | "lg" | "xl"
 
 ## SkyIllustrationResolverService
@@ -243,6 +245,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyIllustrationHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyIllustrationHarness` instances.
+
+SkyIllustrationHarnessFilters - TypeScript
 
     interface SkyIllustrationHarnessFilters {
       dataSkyId?: string | RegExp;

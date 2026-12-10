@@ -264,11 +264,15 @@ Displays buttons after the page title.
 
 ### Example
 
+SkyActionHubButtonsComponent example - HTML
+
     <a class="sky-btn sky-btn-default" href="path/to/new">New</a>
 
 ## SkyActionHubNeedsAttentionClickHandlerArgs
 
 Type: Interface
+
+SkyActionHubNeedsAttentionClickHandlerArgs - TypeScript
 
     interface SkyActionHubNeedsAttentionClickHandlerArgs {
       item: unknown;
@@ -284,6 +288,8 @@ The `SkyPageLink`, `SkyPageModalLink`, or `SkyRecentLink` that was clicked.
 
 Type: Type alias
 
+SkyActionHubNeedsAttentionClickHandler - TypeScript
+
     type SkyActionHubNeedsAttentionClickHandler = (_: SkyActionHubNeedsAttentionClickHandlerArgs) => void
 
 ## SkyActionHubNeedsAttentionInput
@@ -292,6 +298,8 @@ Type: Type alias
 
 A list of actions that users must perform based on business requirements or best practices.
 
+SkyActionHubNeedsAttentionInput - TypeScript
+
     type SkyActionHubNeedsAttentionInput = SkyActionHubNeedsAttention[] | "loading"
 
 ## SkyActionHubNeedsAttention
@@ -299,6 +307,8 @@ A list of actions that users must perform based on business requirements or best
 Type: Interface
 
 Specifies action items that require attention and directs users to pages where they can resolve them.
+
+SkyActionHubNeedsAttention - TypeScript
 
     interface SkyActionHubNeedsAttention {
       click?: SkyActionHubNeedsAttentionClickHandler;
@@ -333,6 +343,8 @@ Type: Interface
 
 Displays links to related information or recently accessed items.
 
+SkyPageLink - TypeScript
+
     interface SkyPageLink {
       label: string;
       permalink: { route?: { commands: any[]; extras?: NavigationExtras }; url?: string };
@@ -351,6 +363,8 @@ The link destination.
 ## SkyPageLinksInput
 
 Type: Type alias
+
+SkyPageLinksInput - TypeScript
 
     type SkyPageLinksInput = SkyPageLink[] | "loading" | undefined
 
@@ -377,6 +391,8 @@ Option to pass links as an array of `SkyPageModalLink` objects or `'loading'` to
 Type: Interface
 
 Displays links to related information or recently accessed items.
+
+SkyPageModalLink - TypeScript
 
     interface SkyPageModalLink {
       click?: SkyActionHubNeedsAttentionClickHandler;
@@ -407,11 +423,15 @@ The link destination.
 
 Type: Type alias
 
+SkyPageModalLinkClickHandler - TypeScript
+
     type SkyPageModalLinkClickHandler = SkyActionHubNeedsAttentionClickHandler
 
 ## SkyPageModalLinkClickHandlerArgs
 
 Type: Interface
+
+SkyPageModalLinkClickHandlerArgs - TypeScript
 
     interface SkyPageModalLinkClickHandlerArgs {
       item: unknown;
@@ -427,6 +447,8 @@ The `SkyPageLink`, `SkyPageModalLink`, or `SkyRecentLink` that was clicked.
 
 Type: Type alias
 
+SkyPageModalLinksInput - TypeScript
+
     type SkyPageModalLinksInput = SkyPageModalLink[] | "loading" | undefined
 
 ## SkyRecentLink
@@ -434,6 +456,8 @@ Type: Type alias
 Type: Interface
 
 Link that also has a date field to sort by.
+
+SkyRecentLink - TypeScript
 
     interface SkyRecentLink {
       label: string;
@@ -461,6 +485,8 @@ Type: Type alias
 
 Recently accessed links to display in a link list component.
 
+SkyRecentLinksInput - TypeScript
+
     type SkyRecentLinksInput = SkyRecentLink[] | "loading" | SkyRecentlyAccessedGetLinksArgs | undefined
 
 ## SkyRecentlyAccessedGetLinksArgs
@@ -468,6 +494,8 @@ Recently accessed links to display in a link list component.
 Type: Interface
 
 Parameters for retrieving a list of recently accessed links.
+
+SkyRecentlyAccessedGetLinksArgs - TypeScript
 
     interface SkyRecentlyAccessedGetLinksArgs {
       requestedRoutes: { app: string; route: string }[];
@@ -577,6 +605,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyActionHubHarness](./action-hub.md#class_sky-action-hub-harness) instances.
 
+SkyActionHubHarnessFilters - TypeScript
+
     interface SkyActionHubHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -639,6 +669,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyNeedsAttentionHarness](./action-hub.md#class_sky-needs-attention-harness) instances.
 
+SkyNeedsAttentionHarnessFilters - TypeScript
+
     interface SkyNeedsAttentionHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -692,6 +724,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyNeedsAttentionIte
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyNeedsAttentionItemHarness](./action-hub.md#class_sky-needs-attention-item-harness) instances.
+
+SkyNeedsAttentionItemHarnessFilters - TypeScript
 
     interface SkyNeedsAttentionItemHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -788,6 +822,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyLinkListHarness](./action-hub.md#class_sky-link-list-harness) instances.
 
+SkyLinkListHarnessFilters - TypeScript
+
     interface SkyLinkListHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -841,6 +877,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyLinkListItemHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyLinkListItemHarness](./action-hub.md#class_sky-link-list-item-harness) instances.
+
+SkyLinkListItemHarnessFilters - TypeScript
 
     interface SkyLinkListItemHarnessFilters {
       dataSkyId?: string | RegExp;

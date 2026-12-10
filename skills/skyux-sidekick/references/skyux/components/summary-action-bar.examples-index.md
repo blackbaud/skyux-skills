@@ -12,7 +12,7 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                        | Lines     | Read invocation                                                |
 | --- | ------------------------------ | --------- | -------------------------------------------------------------- |
-| 1   | Basic summary action bar       | 731–873   | `Read file_path=./summary-action-bar.md offset=731 limit=143`  |
-| 2   | Summary action bar with errors | 874–1051  | `Read file_path=./summary-action-bar.md offset=874 limit=178`  |
-| 3   | Modal with summary action bar  | 1052–1242 | `Read file_path=./summary-action-bar.md offset=1052 limit=191` |
-| 4   | Tab with summary action bar    | 1243–1396 | `Read file_path=./summary-action-bar.md offset=1243 limit=154` |
+| 1   | Basic summary action bar       | 745–887   | `Read file_path=./summary-action-bar.md offset=745 limit=143`  |
+| 2   | Summary action bar with errors | 888–1065  | `Read file_path=./summary-action-bar.md offset=888 limit=178`  |
+| 3   | Modal with summary action bar  | 1066–1256 | `Read file_path=./summary-action-bar.md offset=1066 limit=191` |
+| 4   | Tab with summary action bar    | 1257–1410 | `Read file_path=./summary-action-bar.md offset=1257 limit=154` |

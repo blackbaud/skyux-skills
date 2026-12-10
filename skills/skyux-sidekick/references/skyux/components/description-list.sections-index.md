@@ -27,8 +27,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 11  | SkyDescriptionListContentComponent     | development | 192–213 | `Read file_path=./description-list.md offset=192 limit=22`  |
 | 12  | SkyDescriptionListDescriptionComponent | development | 214–221 | `Read file_path=./description-list.md offset=214 limit=8`   |
 | 13  | SkyDescriptionListTermComponent        | development | 222–229 | `Read file_path=./description-list.md offset=222 limit=8`   |
-| 14  | SkyDescriptionListModeType             | development | 230–239 | `Read file_path=./description-list.md offset=230 limit=10`  |
-| 15  | SkyDescriptionListHarness              | testing     | 240–277 | `Read file_path=./description-list.md offset=240 limit=38`  |
-| 16  | SkyDescriptionListHarnessFilters       | testing     | 278–293 | `Read file_path=./description-list.md offset=278 limit=16`  |
-| 17  | SkyDescriptionListContentHarness       | testing     | 294–343 | `Read file_path=./description-list.md offset=294 limit=50`  |
-| 18  | Code Examples                          | examples    | 344–853 | `Read file_path=./description-list.md offset=344 limit=510` |
+| 14  | SkyDescriptionListModeType             | development | 230–241 | `Read file_path=./description-list.md offset=230 limit=12`  |
+| 15  | SkyDescriptionListHarness              | testing     | 242–279 | `Read file_path=./description-list.md offset=242 limit=38`  |
+| 16  | SkyDescriptionListHarnessFilters       | testing     | 280–297 | `Read file_path=./description-list.md offset=280 limit=18`  |
+| 17  | SkyDescriptionListContentHarness       | testing     | 298–347 | `Read file_path=./description-list.md offset=298 limit=50`  |
+| 18  | Code Examples                          | examples    | 348–857 | `Read file_path=./description-list.md offset=348 limit=510` |

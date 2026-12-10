@@ -157,6 +157,8 @@ Type: Interface
 
 Indicates whether the toggle switch is selected.
 
+SkyToggleSwitchChange - TypeScript
+
     interface SkyToggleSwitchChange {
       checked: boolean;
     }
@@ -290,6 +292,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyToggleSwitchHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyToggleSwitchHarness` instances.
+
+SkyToggleSwitchHarnessFilters - TypeScript
 
     interface SkyToggleSwitchHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -185,6 +185,8 @@ Type: Interface
 
 Represents the complete filter state containing both applied filters and selected filter IDs.
 
+SkyFilterBarFilterState - TypeScript
+
     interface SkyFilterBarFilterState {
       appliedFilters?: SkyFilterBarFilterItem<unknown>[];
       selectedFilterIds?: string[];
@@ -206,6 +208,8 @@ Type: Interface
 
 Represents a specific filter item and its selected value, if any.
 
+SkyFilterBarFilterItem - TypeScript
+
     interface SkyFilterBarFilterItem {
       filterId: string;
       filterValue?: SkyFilterBarFilterValue<TValue>;
@@ -226,6 +230,8 @@ The value of the filter item.
 Type: Interface
 
 Represents a value for a filter item.
+
+SkyFilterBarFilterValue - TypeScript
 
     interface SkyFilterBarFilterValue {
       displayValue?: string;
@@ -288,6 +294,8 @@ Type: Interface
 
 Arguments passed when an asynchronous search is executed from the selection modal opened by a filter item lookup component.
 
+SkyFilterItemLookupSearchAsyncArgs - TypeScript
+
     interface SkyFilterItemLookupSearchAsyncArgs {
       continuationData?: unknown;
       filterId: string;
@@ -323,6 +331,8 @@ The search text entered by the user.
 Type: Interface
 
 The result of searching for items to display in a filter item lookup selection modal.
+
+SkyFilterItemLookupSearchAsyncResult - TypeScript
 
     interface SkyFilterItemLookupSearchAsyncResult {
       continuationData?: unknown;
@@ -392,6 +402,8 @@ Fires when the user clicks the filter item. To pass additional context data to a
 Type: Interface
 
 A type marker for passing context object data types into the filter modal component.
+
+SkyFilterItemModal - TypeScript
 
     interface SkyFilterItemModal {
       modalInstance: SkyFilterItemModalInstance<TData, TValue>;
@@ -463,6 +475,8 @@ Type: Interface
 
 Arguments passed to a filter modal when it opens.
 
+SkyFilterItemModalOpenedArgs - TypeScript
+
     interface SkyFilterItemModalOpenedArgs {
       data?: Observable<TData>;
       filterId: string;
@@ -484,6 +498,8 @@ Type: Interface
 
 Arguments passed back from a filter modal when the user has saved.
 
+SkyFilterItemModalSavedArgs - TypeScript
+
     interface SkyFilterItemModalSavedArgs {
       filterValue: SkyFilterBarFilterValue<TValue> | undefined;
     }
@@ -497,6 +513,8 @@ The filter value.
 ## SkyFilterItemModalSizeType
 
 Type: Type alias
+
+SkyFilterItemModalSizeType - TypeScript
 
     type SkyFilterItemModalSizeType = "small" | "medium" | "large" | "fullScreen"
 
@@ -590,6 +608,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFilterBarHarness` instances.
 
+SkyFilterBarHarnessFilters - TypeScript
+
     interface SkyFilterBarHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -651,6 +671,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFilterBarItemHarn
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFilterItemHarness` instances.
+
+SkyFilterItemHarnessFilters - TypeScript
 
     interface SkyFilterItemHarnessFilters {
       filterId?: string;

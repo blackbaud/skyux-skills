@@ -241,11 +241,15 @@ Default: `'info'`
 
 Type: Type alias
 
+SkyLabelType - TypeScript
+
     type SkyLabelType = "danger" | "info" | "success" | "warning"
 
 ## SkyIndicatorDescriptionType
 
 Type: Type alias
+
+SkyIndicatorDescriptionType - TypeScript
 
     type SkyIndicatorDescriptionType = "attention" | "caution" | "completed" | "custom" | "danger" | "error" | "important-info" | "important-warning" | "none" | "success" | "warning"
 
@@ -310,6 +314,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyLookupHarness` th
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyLabelHarness` instances.
+
+SkyLabelHarnessFilters - TypeScript
 
     interface SkyLabelHarnessFilters {
       dataSkyId?: string | RegExp;

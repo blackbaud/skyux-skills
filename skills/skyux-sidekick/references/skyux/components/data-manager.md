@@ -447,6 +447,8 @@ Type: Interface
 
 The data view config contains settings that apply to the specific view, such as column picker options and the buttons to display in the toolbar. You do not need to provide a view config when the data manager sets `labelText`, because each `sky-data-view` builds its config from its inputs.
 
+SkyDataViewConfig - TypeScript
+
     interface SkyDataViewConfig {
       additionalOptions?: Record<string, unknown>;
       columnOptions?: SkyDataManagerColumnPickerOption[];
@@ -550,6 +552,8 @@ Whether to display the sort button in this view.
 
 Type: Interface
 
+SkyDataViewColumnWidths - TypeScript
+
     interface SkyDataViewColumnWidths {
       sm: Record<string, number>;
       xs: Record<string, number>;
@@ -611,6 +615,8 @@ Returns the `SkyDataViewStateOptions` for the current view.
 
 Type: Interface
 
+SkyDataViewStateOptions - TypeScript
+
     interface SkyDataViewStateOptions {
       additionalData?: any;
       columnIds?: string[];
@@ -647,6 +653,8 @@ Type: Interface
 
 The data manager config contains settings that apply to the data manager across all views, such as the sort and filter settings.
 
+SkyDataManagerConfig - TypeScript
+
     interface SkyDataManagerConfig {
       additionalOptions?: any;
       filterModalComponent?: any;
@@ -678,11 +686,15 @@ The sort options displayed in the sort dropdown. The same sort options are used 
 
 Type: Type alias
 
+SkyDataManagerDockType - TypeScript
+
     type SkyDataManagerDockType = "none" | "fill"
 
 ## SkyDataManagerFilterData
 
 Type: Interface
+
+SkyDataManagerFilterData - TypeScript
 
     interface SkyDataManagerFilterData {
       filters?: any;
@@ -702,6 +714,8 @@ Whether any filters are applied.
 ## SkyDataManagerInitArgs
 
 Type: Interface
+
+SkyDataManagerInitArgs - TypeScript
 
     interface SkyDataManagerInitArgs {
       activeViewId: string;
@@ -731,6 +745,8 @@ The unique key for the UI Config Service to retrieve stored settings from a data
 ## SkyDataManagerSortOption
 
 Type: Interface
+
+SkyDataManagerSortOption - TypeScript
 
     interface SkyDataManagerSortOption {
       descending: boolean;
@@ -841,6 +857,8 @@ The ID for the view.
 
 Type: Interface
 
+SkyDataManagerStateOptions - TypeScript
+
     interface SkyDataManagerStateOptions {
       activeSortOption?: SkyDataManagerSortOption;
       additionalData?: any;
@@ -887,6 +905,8 @@ Type: Interface
 
 Optional arguments to pass to `getDataStateUpdates`. Provide either a list of properties to filter on OR a custom comparator.
 
+SkyDataManagerStateUpdateFilterArgs - TypeScript
+
     interface SkyDataManagerStateUpdateFilterArgs {
       comparator?: (state1: SkyDataManagerState, state2: SkyDataManagerState) => boolean;
       properties?: string[];
@@ -907,6 +927,8 @@ A list of `SkyDataManagerState` properties to compare to test if the new `SkyDat
 Type: Interface
 
 The options to display in a view's column picker.
+
+SkyDataManagerColumnPickerOption - TypeScript
 
     interface SkyDataManagerColumnPickerOption {
       alwaysDisplayed?: boolean;
@@ -944,6 +966,8 @@ Type: Enumeration
 
 These options specify the sorting strategy applied to columns when `columnPickerEnabled` is enabled.
 
+SkyDataManagerColumnPickerSortStrategy - TypeScript
+
     enum SkyDataManagerColumnPickerSortStrategy {
       None = "none",
       SelectedThenAlphabetical = "selectedThenAlphabetical",
@@ -976,6 +1000,8 @@ Sets the state of the filters.
 Type: Interface
 
 Contains summary details of the data displayed within the data manager.
+
+SkyDataManagerSummary - TypeScript
 
     interface SkyDataManagerSummary {
       itemsMatching: number;
@@ -1069,6 +1095,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDataManagerHarnes
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataManagerHarness` instances.
+
+SkyDataManagerHarnessFilters - TypeScript
 
     interface SkyDataManagerHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -1286,6 +1314,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataManagerToolbarHarness` instances.
 
+SkyDataManagerToolbarHarnessFilters - TypeScript
+
     interface SkyDataManagerToolbarHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -1395,6 +1425,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDataManagerToolba
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataManagerToolbarSectionHarness` instances.
+
+SkyDataManagerToolbarSectionHarnessFilters - TypeScript
 
     interface SkyDataManagerToolbarSectionHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -1506,6 +1538,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataManagerToolbarPrimaryItemHarness` instances.
 
+SkyDataManagerToolbarPrimaryItemHarnessFilters - TypeScript
+
     interface SkyDataManagerToolbarPrimaryItemHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -1615,6 +1649,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDataManagerToolba
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataManagerToolbarLeftItemHarness` instances.
+
+SkyDataManagerToolbarLeftItemHarnessFilters - TypeScript
 
     interface SkyDataManagerToolbarLeftItemHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -1726,6 +1762,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataManagerToolbarRightItemHarness` instances.
 
+SkyDataManagerToolbarRightItemHarnessFilters - TypeScript
+
     interface SkyDataManagerToolbarRightItemHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -1835,6 +1873,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDataViewHarness` 
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataViewHarness` instances.
+
+SkyDataViewHarnessFilters - TypeScript
 
     interface SkyDataViewHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -2126,6 +2166,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDataManagerColumn
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDataManagerColumnPickerSearchResultHarness` instances.
+
+SkyDataManagerColumnPickerColumnHarnessFilters - TypeScript
 
     interface SkyDataManagerColumnPickerColumnHarnessFilters {
       contentText?: string | RegExp;

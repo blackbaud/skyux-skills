@@ -174,6 +174,8 @@ Type: Interface
 
 Information about the paged content to load.
 
+SkyPagingContentChangeArgs - TypeScript
+
     interface SkyPagingContentChangeArgs {
       currentPage: number;
       loadingComplete: () => void;
@@ -268,6 +270,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyPagingHarness` th
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyPagingHarness` instances.
+
+SkyPagingHarnessFilters - TypeScript
 
     interface SkyPagingHarnessFilters {
       dataSkyId?: string | RegExp;

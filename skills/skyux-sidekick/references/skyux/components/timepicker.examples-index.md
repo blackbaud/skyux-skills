@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                     | Lines   | Read invocation                                       |
 | --- | --------------------------- | ------- | ----------------------------------------------------- |
-| 1   | Timepicker with basic setup | 389–540 | `Read file_path=./timepicker.md offset=389 limit=152` |
+| 1   | Timepicker with basic setup | 395–546 | `Read file_path=./timepicker.md offset=395 limit=152` |

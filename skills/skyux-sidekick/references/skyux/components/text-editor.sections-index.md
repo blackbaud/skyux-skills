@@ -23,10 +23,10 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 7   | SkyTextEditorModule                | development | 146–151 | `Read file_path=./text-editor.md offset=146 limit=6`   |
 | 8   | SkyTextEditorComponent             | development | 152–245 | `Read file_path=./text-editor.md offset=152 limit=94`  |
 | 9   | SkyFormErrorComponent              | development | 246–267 | `Read file_path=./text-editor.md offset=246 limit=22`  |
-| 10  | SkyTextEditorFont                  | development | 268–286 | `Read file_path=./text-editor.md offset=268 limit=19`  |
-| 11  | SkyTextEditorLinkWindowOptionsType | development | 287–292 | `Read file_path=./text-editor.md offset=287 limit=6`   |
-| 12  | SkyTextEditorMenuType              | development | 293–298 | `Read file_path=./text-editor.md offset=293 limit=6`   |
-| 13  | SkyTextEditorStyleState            | development | 299–347 | `Read file_path=./text-editor.md offset=299 limit=49`  |
-| 14  | SkyTextEditorMergeField            | development | 348–371 | `Read file_path=./text-editor.md offset=348 limit=24`  |
-| 15  | SkyTextEditorToolbarActionType     | development | 372–377 | `Read file_path=./text-editor.md offset=372 limit=6`   |
-| 16  | Code Examples                      | examples    | 378–516 | `Read file_path=./text-editor.md offset=378 limit=139` |
+| 10  | SkyTextEditorFont                  | development | 268–288 | `Read file_path=./text-editor.md offset=268 limit=21`  |
+| 11  | SkyTextEditorLinkWindowOptionsType | development | 289–296 | `Read file_path=./text-editor.md offset=289 limit=8`   |
+| 12  | SkyTextEditorMenuType              | development | 297–304 | `Read file_path=./text-editor.md offset=297 limit=8`   |
+| 13  | SkyTextEditorStyleState            | development | 305–355 | `Read file_path=./text-editor.md offset=305 limit=51`  |
+| 14  | SkyTextEditorMergeField            | development | 356–381 | `Read file_path=./text-editor.md offset=356 limit=26`  |
+| 15  | SkyTextEditorToolbarActionType     | development | 382–389 | `Read file_path=./text-editor.md offset=382 limit=8`   |
+| 16  | Code Examples                      | examples    | 390–528 | `Read file_path=./text-editor.md offset=390 limit=139` |

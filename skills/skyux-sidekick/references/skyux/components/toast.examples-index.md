@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                             | Lines   | Read invocation                                  |
 | --- | ----------------------------------- | ------- | ------------------------------------------------ |
-| 1   | Toast with basic setup              | 375–475 | `Read file_path=./toast.md offset=375 limit=101` |
-| 2   | Toast with custom content component | 476–644 | `Read file_path=./toast.md offset=476 limit=169` |
+| 1   | Toast with basic setup              | 383–483 | `Read file_path=./toast.md offset=383 limit=101` |
+| 2   | Toast with custom content component | 484–652 | `Read file_path=./toast.md offset=484 limit=169` |

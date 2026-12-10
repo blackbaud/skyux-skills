@@ -223,11 +223,15 @@ Specifies the controls to display in upper right corner of the box. These button
 
 Type: Type alias
 
+SkyBoxHeadingLevel - TypeScript
+
     type SkyBoxHeadingLevel = 2 | 3 | 4 | 5
 
 ## SkyBoxHeadingStyle
 
 Type: Type alias
+
+SkyBoxHeadingStyle - TypeScript
 
     type SkyBoxHeadingStyle = 2 | 3 | 4 | 5
 
@@ -340,6 +344,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyBoxHarness` that 
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyBoxHarness` instances.
+
+SkyBoxHarnessFilters - TypeScript
 
     interface SkyBoxHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -256,6 +256,8 @@ The array of calculator IDs.
 
 Type: Interface
 
+SkyDateRange - TypeScript
+
     interface SkyDateRange {
       endDate?: Date | null;
       startDate?: Date | null;
@@ -276,6 +278,8 @@ The first date in the date range.
 Type: Interface
 
 Represents the returned value of a `SkyDateRangeCalculator`.
+
+SkyDateRangeCalculation - TypeScript
 
     interface SkyDateRangeCalculation {
       calculatorId: SkyDateRangeCalculatorId;
@@ -361,6 +365,8 @@ Type: Interface
 
 The configuration for a date range calculator.
 
+SkyDateRangeCalculatorConfig - TypeScript
+
     interface SkyDateRangeCalculatorConfig {
       getValue: SkyDateRangeCalculatorGetValueFunction;
       shortDescription: string;
@@ -391,6 +397,8 @@ A callback function that accepts user-selected start and end dates. Returning an
 Type: Enumeration
 
 `SkyDateRangeCalculatorId` values specify calculator objects that return two `Date` objects to represent date ranges. The values populate the options in the date range picker's dropdown. SKY UX uses `SkyDateRangeService` to create calculators and configures each one with a `validate` function to confirm that dates are compatible. For example, `validate` functions ensure that start dates are before end dates. SKY UX also configures calculators to call a `getValue` function after the `validate` function and return a range of two `Date` objects.
+
+SkyDateRangeCalculatorId - TypeScript
 
     enum SkyDateRangeCalculatorId {
       After = 2,
@@ -513,6 +521,8 @@ Type: Enumeration
 
 The types of calculations available for a date range calculator.
 
+SkyDateRangeCalculatorType - TypeScript
+
     enum SkyDateRangeCalculatorType {
       After = 0,
       Before = 1,
@@ -542,11 +552,15 @@ Does not accept any input but calculates a specific range based on the current d
 
 Type: Type alias
 
+SkyDateRangeCalculatorGetValueFunction - TypeScript
+
     type SkyDateRangeCalculatorGetValueFunction = (startDateInput?: Date | null, endDateInput?: Date | null) => SkyDateRange
 
 ## SkyDateRangeCalculatorValidateFunction
 
 Type: Type alias
+
+SkyDateRangeCalculatorValidateFunction - TypeScript
 
     type SkyDateRangeCalculatorValidateFunction = (value?: SkyDateRange) => ValidationErrors | null
 
@@ -754,6 +768,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDateRangePickerHarness` instances.
 
+SkyDateRangePickerFilters - TypeScript
+
     interface SkyDateRangePickerFilters {
       dataSkyId?: string | RegExp;
     }
@@ -805,6 +821,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFormErrorHarness`
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFormErrorHarness` instances.
+
+SkyFormErrorHarnessFilters - TypeScript
 
     interface SkyFormErrorHarnessFilters {
       dataSkyId?: string | RegExp;

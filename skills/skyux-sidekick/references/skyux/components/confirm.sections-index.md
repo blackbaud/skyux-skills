@@ -21,15 +21,15 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | Related information            | design      | 96–101  | `Read file_path=./confirm.md offset=96 limit=6`    |
 | 6   | Installation                   | development | 102–111 | `Read file_path=./confirm.md offset=102 limit=10`  |
 | 7   | SkyConfirmService              | development | 112–133 | `Read file_path=./confirm.md offset=112 limit=22`  |
-| 8   | SkyConfirmConfig               | development | 134–167 | `Read file_path=./confirm.md offset=134 limit=34`  |
-| 9   | SkyConfirmInstance             | development | 168–193 | `Read file_path=./confirm.md offset=168 limit=26`  |
-| 10  | SkyConfirmType                 | development | 194–226 | `Read file_path=./confirm.md offset=194 limit=33`  |
-| 11  | SkyConfirmButtonConfig         | development | 227–257 | `Read file_path=./confirm.md offset=227 limit=31`  |
-| 12  | SkyConfirmButtonStyleType      | development | 258–263 | `Read file_path=./confirm.md offset=258 limit=6`   |
-| 13  | SkyConfirmCloseEventArgs       | development | 264–279 | `Read file_path=./confirm.md offset=264 limit=16`  |
-| 14  | SkyConfirmHarness              | testing     | 280–369 | `Read file_path=./confirm.md offset=280 limit=90`  |
-| 15  | SkyConfirmButtonHarness        | testing     | 370–415 | `Read file_path=./confirm.md offset=370 limit=46`  |
-| 16  | SkyConfirmButtonHarnessFilters | testing     | 416–436 | `Read file_path=./confirm.md offset=416 limit=21`  |
-| 17  | SkyConfirmTestingModule        | testing     | 437–444 | `Read file_path=./confirm.md offset=437 limit=8`   |
-| 18  | SkyConfirmTestingController    | testing     | 445–500 | `Read file_path=./confirm.md offset=445 limit=56`  |
-| 19  | Code Examples                  | examples    | 501–820 | `Read file_path=./confirm.md offset=501 limit=320` |
+| 8   | SkyConfirmConfig               | development | 134–169 | `Read file_path=./confirm.md offset=134 limit=36`  |
+| 9   | SkyConfirmInstance             | development | 170–195 | `Read file_path=./confirm.md offset=170 limit=26`  |
+| 10  | SkyConfirmType                 | development | 196–230 | `Read file_path=./confirm.md offset=196 limit=35`  |
+| 11  | SkyConfirmButtonConfig         | development | 231–263 | `Read file_path=./confirm.md offset=231 limit=33`  |
+| 12  | SkyConfirmButtonStyleType      | development | 264–271 | `Read file_path=./confirm.md offset=264 limit=8`   |
+| 13  | SkyConfirmCloseEventArgs       | development | 272–289 | `Read file_path=./confirm.md offset=272 limit=18`  |
+| 14  | SkyConfirmHarness              | testing     | 290–379 | `Read file_path=./confirm.md offset=290 limit=90`  |
+| 15  | SkyConfirmButtonHarness        | testing     | 380–425 | `Read file_path=./confirm.md offset=380 limit=46`  |
+| 16  | SkyConfirmButtonHarnessFilters | testing     | 426–448 | `Read file_path=./confirm.md offset=426 limit=23`  |
+| 17  | SkyConfirmTestingModule        | testing     | 449–456 | `Read file_path=./confirm.md offset=449 limit=8`   |
+| 18  | SkyConfirmTestingController    | testing     | 457–512 | `Read file_path=./confirm.md offset=457 limit=56`  |
+| 19  | Code Examples                  | examples    | 513–832 | `Read file_path=./confirm.md offset=513 limit=320` |

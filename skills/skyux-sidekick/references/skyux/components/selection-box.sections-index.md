@@ -28,7 +28,7 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 12  | SkySelectionBoxDescriptionComponent | development | 161–168 | `Read file_path=./selection-box.md offset=161 limit=8`   |
 | 13  | SkySelectionBoxGridComponent        | development | 169–178 | `Read file_path=./selection-box.md offset=169 limit=10`  |
 | 14  | SkySelectionBoxHarness              | testing     | 179–232 | `Read file_path=./selection-box.md offset=179 limit=54`  |
-| 15  | SkySelectionBoxHarnessFilters       | testing     | 233–248 | `Read file_path=./selection-box.md offset=233 limit=16`  |
-| 16  | SkySelectionBoxGridHarness          | testing     | 249–298 | `Read file_path=./selection-box.md offset=249 limit=50`  |
-| 17  | SkySelectionBoxGridHarnessFilters   | testing     | 299–314 | `Read file_path=./selection-box.md offset=299 limit=16`  |
-| 18  | Code Examples                       | examples    | 315–579 | `Read file_path=./selection-box.md offset=315 limit=265` |
+| 15  | SkySelectionBoxHarnessFilters       | testing     | 233–250 | `Read file_path=./selection-box.md offset=233 limit=18`  |
+| 16  | SkySelectionBoxGridHarness          | testing     | 251–300 | `Read file_path=./selection-box.md offset=251 limit=50`  |
+| 17  | SkySelectionBoxGridHarnessFilters   | testing     | 301–318 | `Read file_path=./selection-box.md offset=301 limit=18`  |
+| 18  | Code Examples                       | examples    | 319–583 | `Read file_path=./selection-box.md offset=319 limit=265` |

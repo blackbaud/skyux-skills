@@ -27,6 +27,8 @@ Type: Function
 
 Create an expectation for a spec.
 
+expect - TypeScript
+
     function expect(actual: T): SkyMatchers<T>
 
 ### Parameters
@@ -41,6 +43,8 @@ Type: Function
 
 Create an async expectation for a spec.
 
+expectAsync - TypeScript
+
     function expectAsync(actual: T | PromiseLike<T>): SkyAsyncMatchers<T, U>
 
 ### Parameters
@@ -54,6 +58,8 @@ Actual computed value to test expectations against.
 Type: Interface
 
 Interface for "asynchronous" custom Sky matchers which cannot be paired with a `.not` operator.
+
+SkyAsyncMatchers - TypeScript
 
     interface SkyAsyncMatchers {
       not: SkyAsyncMatchers<T, U>;
@@ -105,6 +111,8 @@ Invert the matcher following this `expect`
 Type: Interface
 
 Interface for "normal" custom Sky matchers (includes original jasmine matchers).
+
+SkyMatchers - TypeScript
 
     interface SkyMatchers {
       not: SkyMatchers<T>;
@@ -173,6 +181,8 @@ Warning: **Deprecated.** Use `await expectAsync(element).toMatchResourceTemplate
 
 Type: Interface
 
+SkyA11yAnalyzerConfig - TypeScript
+
     interface SkyA11yAnalyzerConfig {
       rules: Record<string, { enabled: boolean }>;
     }
@@ -186,6 +196,8 @@ Type: Interface
 Type: Interface
 
 Represents options for the `toBeVisible` Jasmine matcher.
+
+SkyToBeVisibleOptions - TypeScript
 
     interface SkyToBeVisibleOptions {
       checkCssDisplay?: boolean;

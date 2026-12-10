@@ -236,6 +236,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySelectionBoxHarness` instances.
 
+SkySelectionBoxHarnessFilters - TypeScript
+
     interface SkySelectionBoxHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -301,6 +303,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySelectionBoxGridH
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySelectionBoxGridHarness` instances.
+
+SkySelectionBoxGridHarnessFilters - TypeScript
 
     interface SkySelectionBoxGridHarnessFilters {
       dataSkyId?: string | RegExp;

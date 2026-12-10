@@ -22,12 +22,12 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 6   | Setup                                     | development | 113–116  | `Read file_path=./country-field.md offset=113 limit=4`   |
 | 7   | SkyCountryFieldModule                     | development | 117–122  | `Read file_path=./country-field.md offset=117 limit=6`   |
 | 8   | SkyCountryFieldComponent                  | development | 123–160  | `Read file_path=./country-field.md offset=123 limit=38`  |
-| 9   | SkyCountryFieldCountry                    | development | 161–183  | `Read file_path=./country-field.md offset=161 limit=23`  |
-| 10  | SkyCountryFieldHarness                    | testing     | 184–347  | `Read file_path=./country-field.md offset=184 limit=164` |
-| 11  | SkyCountryFieldHarnessFilters             | testing     | 348–363  | `Read file_path=./country-field.md offset=348 limit=16`  |
-| 12  | SkyCountryFieldSearchResultHarness        | testing     | 364–473  | `Read file_path=./country-field.md offset=364 limit=110` |
-| 13  | SkyCountryFieldSearchResultHarnessFilters | testing     | 474–489  | `Read file_path=./country-field.md offset=474 limit=16`  |
-| 14  | SkyAutocompleteInputHarness               | testing     | 490–567  | `Read file_path=./country-field.md offset=490 limit=78`  |
-| 15  | SkyInputBoxHarness                        | testing     | 568–871  | `Read file_path=./country-field.md offset=568 limit=304` |
-| 16  | SkyInputBoxHarnessFilters                 | testing     | 872–887  | `Read file_path=./country-field.md offset=872 limit=16`  |
-| 17  | Code Examples                             | examples    | 888–1034 | `Read file_path=./country-field.md offset=888 limit=147` |
+| 9   | SkyCountryFieldCountry                    | development | 161–185  | `Read file_path=./country-field.md offset=161 limit=25`  |
+| 10  | SkyCountryFieldHarness                    | testing     | 186–349  | `Read file_path=./country-field.md offset=186 limit=164` |
+| 11  | SkyCountryFieldHarnessFilters             | testing     | 350–367  | `Read file_path=./country-field.md offset=350 limit=18`  |
+| 12  | SkyCountryFieldSearchResultHarness        | testing     | 368–477  | `Read file_path=./country-field.md offset=368 limit=110` |
+| 13  | SkyCountryFieldSearchResultHarnessFilters | testing     | 478–495  | `Read file_path=./country-field.md offset=478 limit=18`  |
+| 14  | SkyAutocompleteInputHarness               | testing     | 496–573  | `Read file_path=./country-field.md offset=496 limit=78`  |
+| 15  | SkyInputBoxHarness                        | testing     | 574–877  | `Read file_path=./country-field.md offset=574 limit=304` |
+| 16  | SkyInputBoxHarnessFilters                 | testing     | 878–895  | `Read file_path=./country-field.md offset=878 limit=18`  |
+| 17  | Code Examples                             | examples    | 896–1042 | `Read file_path=./country-field.md offset=896 limit=147` |

@@ -135,6 +135,8 @@ Specifies configuration options for the dialog.
 
 Type: Interface
 
+SkyConfirmConfig - TypeScript
+
     interface SkyConfirmConfig {
       body?: string;
       buttons?: SkyConfirmButtonConfig[];
@@ -195,6 +197,8 @@ Specifies an object to emit to subscribers of the `closed` event of the confirm 
 
 Type: Enumeration
 
+SkyConfirmType - TypeScript
+
     enum SkyConfirmType {
       Custom = 0,
       OK = 1,
@@ -228,6 +232,8 @@ Displays three buttons with **Yes**, **No**, and **Cancel** labels.
 
 Type: Interface
 
+SkyConfirmButtonConfig - TypeScript
+
     interface SkyConfirmButtonConfig {
       action: string;
       autofocus?: boolean;
@@ -259,11 +265,15 @@ The label for the button.
 
 Type: Type alias
 
+SkyConfirmButtonStyleType - TypeScript
+
     type SkyConfirmButtonStyleType = "primary" | "default" | "link" | "danger"
 
 ## SkyConfirmCloseEventArgs
 
 Type: Interface
+
+SkyConfirmCloseEventArgs - TypeScript
 
     interface SkyConfirmCloseEventArgs {
       action: string;
@@ -418,6 +428,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyConfirmButtonHarn
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyConfirmButtonHarness](./confirm.md#class_sky-confirm-button-harness) instances.
+
+SkyConfirmButtonHarnessFilters - TypeScript
 
     interface SkyConfirmButtonHarnessFilters {
       styleType?: string;

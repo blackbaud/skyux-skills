@@ -43,25 +43,25 @@ Do use code components instead of code blocks for code snippets within a body of
 
 1
 
-Language
+Header
 
 2
 
-Code
+Label
 
 3
 
-Header (optional)
+Language
 
 4
 
-File name (optional)
+Code
 
 5
 
 Copy button (optional)
 
-![image](https://sky.blackbaudcdn.net/skyuxapps/skyux/assets/img/guidelines/code-block/code-block-anatomy.03220539.png)
+![image](https://sky.blackbaudcdn.net/skyuxapps/skyux/assets/img/guidelines/code-block/code-block-anatomy.e1645740.png)
 
 ## Options
 
@@ -69,9 +69,9 @@ Copy button (optional)
 
 To specify the language of the code, set the `languageType` input. The code block uses the language to highlight the syntax and displays the language name in the header. If the code isn't in a supported language, set `languageType` to `plaintext`.
 
-### File name
+### Label
 
-To display a file name for the code block, set the `fileName` input. The file name appears in the header before the language name.
+Code blocks require a label. Set the `labelText` input to a file name or a short description of the code. The label appears in the header before the language, and the copy button uses it in its accessible label.
 
 When displaying code blocks from multiple files that are connected parts of a single example, consider using [tabs](./tabs.md) or [vertical tabs](./vertical-tabs.md) to navigate between the files.
 
@@ -79,9 +79,7 @@ When displaying code blocks from multiple files that are connected parts of a si
 
 By default, the header includes a button to copy the code block to the clipboard. To hide the copy button, set the `copyButtonHidden` input.
 
-### Header
-
-To hide the header, including the file name, language name, and copy button, set the `headerHidden` input. Only hide the header if a code block is purely for demonstration and users would never use or copy the code.
+To set the button's style, set the `copyButtonStyle` input. Use the default secondary button with a visible label when copying the code is essential to completing the task, such as a command users must run or a snippet they must add to their project. Use `icon-borderless` for an icon-only button when the code is mainly for reference and copying it is only a convenience.
 
 ## Content
 
@@ -104,7 +102,7 @@ Keep code samples short and focused on what you want users to learn. Use consist
 
 NPM package
 
-`@skyux/code`[View in NPM](https://www.npmjs.com/package/@skyux/code) | [View in GitHub](https://github.com/blackbaud/skyux/blob/main/libs/components/code/src/lib/modules/code-block/code-block.ts#L90)
+`@skyux/code`[View in NPM](https://www.npmjs.com/package/@skyux/code) | [View in GitHub](https://github.com/blackbaud/skyux/blob/main/libs/components/code/src/lib/modules/code-block/code-block.ts#L89)
 
 Install with NPM
 
@@ -116,7 +114,7 @@ Type: Component Preview
 
 Selector: `sky-code-block`
 
-Displays a block of formatted code with syntax highlighting, an optional file name, and a button to copy the code.
+Displays a block of formatted code with syntax highlighting, a header that labels the code, and a button to copy the code.
 
 ### Inputs
 
@@ -130,25 +128,37 @@ Whether the button that copies the code is hidden.
 
 Default: `false`
 
-#### `fileName: InputSignal<string | undefined>`
+#### `copyButtonStyle: InputSignal<SkyCodeBlockCopyButtonStyle>`
 
-The name of the file that contains the code, displayed in the header.
+The display style of the button that copies the code. Use `default` for a secondary button with a visible label when copying the code is essential to completing the task, such as a command users must run or a snippet they must add to their project. Use `icon-borderless` for an icon-only button when the code is mainly for reference and copying it is only a convenience.
 
-#### `headerHidden: InputSignalWithTransform<boolean, unknown>`
+Default: `"default"`
 
-Whether the header, which displays the file name, the language name, and the button that copies the code, is hidden.
+#### `labelText: InputSignal<string>`
 
-Default: `false`
+The label that describes the code, such as the name of the file that contains it, displayed in the header. The copy button's screen reader label also uses it: "Copy {labelText} to clipboard".
 
 #### `languageType: InputSignal<SkyCodeBlockLanguageType>`
 
 The language of the code, which determines its syntax highlighting and the language name in the header.
+
+## SkyCodeBlockCopyButtonStyle
+
+Type: Type alias Preview
+
+The display style of the button that copies a code block's code.
+
+SkyCodeBlockCopyButtonStyle - TypeScript
+
+    type SkyCodeBlockCopyButtonStyle = "default" | "icon-borderless"
 
 ## SkyCodeBlockLanguageType
 
 Type: Type alias Preview
 
 The languages that a code block can highlight.
+
+SkyCodeBlockLanguageType - TypeScript
 
     type SkyCodeBlockLanguageType = "arduino" | "asciidoc" | "bash" | "csharp" | "css" | "dos" | "gherkin" | "html" | "http" | "java" | "javascript" | "json" | "markdown" | "php" | "plaintext" | "powershell" | "python" | "sql" | "typescript" | "xml" | "yaml"
 
@@ -180,21 +190,21 @@ Gets the code as displayed, without its syntax highlighting.
 
 `Promise<string>`
 
-#### `getFileName(): Promise<string | undefined>`
+#### `getLabelText(): Promise<string>`
 
-Gets the file name displayed in the header, or `undefined` when none is displayed.
-
-#### Returns
-
-`Promise<string | undefined>`
-
-#### `getLanguageName(): Promise<string | undefined>`
-
-Gets the name of the code's language displayed in the header, or `undefined` when none is displayed.
+Gets the label text displayed in the header.
 
 #### Returns
 
-`Promise<string | undefined>`
+`Promise<string>`
+
+#### `getLanguageName(): Promise<string>`
+
+Gets the name of the code's language displayed in the header.
+
+#### Returns
+
+`Promise<string>`
 
 #### `SkyCodeBlockHarness.with(filters: SkyCodeBlockHarnessFilters): HarnessPredicate<SkyCodeBlockHarness>`
 
@@ -213,6 +223,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyCodeBlockHarness`
 Type: Interface Preview
 
 A set of criteria that can be used to filter a list of `SkyCodeBlockHarness` instances.
+
+SkyCodeBlockHarnessFilters - TypeScript
 
     interface SkyCodeBlockHarnessFilters {
       dataSkyId?: string | RegExp;

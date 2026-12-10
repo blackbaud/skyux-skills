@@ -323,6 +323,8 @@ Specifies the tile component to check.
 
 Type: Interface
 
+SkyTileDashboardConfig - TypeScript
+
     interface SkyTileDashboardConfig {
       layout: SkyTileDashboardConfigLayout;
       movedTile?: SkyTileDashboardConfigReorderData;
@@ -347,6 +349,8 @@ An array of [SkyTileDashboardConfigTile](./tile.md#interface_sky-tile-dashboard-
 
 Type: Interface
 
+SkyTileDashboardConfigLayout - TypeScript
+
     interface SkyTileDashboardConfigLayout {
       multiColumn: SkyTileDashboardConfigLayoutColumn[];
       singleColumn: SkyTileDashboardConfigLayoutColumn;
@@ -366,6 +370,8 @@ A `SkyTileDashboardConfigLayoutColumn` object that describes how to display tile
 
 Type: Interface
 
+SkyTileDashboardConfigLayoutColumn - TypeScript
+
     interface SkyTileDashboardConfigLayoutColumn {
       tiles: SkyTileDashboardConfigLayoutTile[];
     }
@@ -379,6 +385,8 @@ An array of `SkyTileDashboardConfigTile` objects that specifies the tiles to inc
 ## SkyTileDashboardConfigLayoutTile
 
 Type: Interface
+
+SkyTileDashboardConfigLayoutTile - TypeScript
 
     interface SkyTileDashboardConfigLayoutTile {
       id: string;
@@ -398,6 +406,8 @@ Whether the tile is in a collapsed state.
 ## SkyTileDashboardConfigTile
 
 Type: Interface
+
+SkyTileDashboardConfigTile - TypeScript
 
     interface SkyTileDashboardConfigTile {
       componentType: any;
@@ -422,6 +432,8 @@ The array of data providers that can be passed to the tile.
 ## SkyTileDashboardConfigReorderData
 
 Type: Interface
+
+SkyTileDashboardConfigReorderData - TypeScript
 
     interface SkyTileDashboardConfigReorderData {
       column: number;
@@ -449,6 +461,8 @@ Type: Interface
 
 Specifies the messages to be sent to the tile dashboard component.
 
+SkyTileDashboardMessage - TypeScript
+
     interface SkyTileDashboardMessage {
       type?: SkyTileDashboardMessageType;
     }
@@ -464,6 +478,8 @@ The type of message to send.
 Type: Enumeration
 
 The type of message to send to the tile dashboard component.
+
+SkyTileDashboardMessageType - TypeScript
 
     enum SkyTileDashboardMessageType {
       CollapseAll = 1,
@@ -589,6 +605,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyTileHarness` that
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTileHarness` instances.
+
+SkyTileHarnessFilters - TypeScript
 
     interface SkyTileHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -815,6 +833,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTileContentSectionHarness` instances.
 
+SkyTileContentSectionHarnessFilters - TypeScript
+
     interface SkyTileContentSectionHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -960,6 +980,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyTileDashboardHarn
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTileDashboardHarness` instances.
+
+SkyTileDashboardHarnessFilters - TypeScript
 
     interface SkyTileDashboardHarnessFilters {
       dataSkyId?: string | RegExp;

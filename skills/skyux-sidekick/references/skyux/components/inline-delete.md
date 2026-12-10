@@ -158,6 +158,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyInlineDeleteHarness` instances.
 
+SkyInlineDeleteHarnessFilters - TypeScript
+
     interface SkyInlineDeleteHarnessFilters {
       dataSkyId?: string | RegExp;
     }

@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                 | Lines   | Read invocation                                   |
 | --- | ----------------------- | ------- | ------------------------------------------------- |
-| 1   | Navbar with basic setup | 238–344 | `Read file_path=./navbar.md offset=238 limit=107` |
+| 1   | Navbar with basic setup | 242–348 | `Read file_path=./navbar.md offset=242 limit=107` |

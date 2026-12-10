@@ -20,8 +20,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 4   | Installation            | development | 40–49   | `Read file_path=./back-to-top.md offset=40 limit=10`   |
 | 5   | SkyBackToTopModule      | development | 50–55   | `Read file_path=./back-to-top.md offset=50 limit=6`    |
 | 6   | SkyBackToTopDirective   | development | 56–73   | `Read file_path=./back-to-top.md offset=56 limit=18`   |
-| 7   | SkyBackToTopOptions     | development | 74–89   | `Read file_path=./back-to-top.md offset=74 limit=16`   |
-| 8   | SkyBackToTopMessage     | development | 90–105  | `Read file_path=./back-to-top.md offset=90 limit=16`   |
-| 9   | SkyBackToTopMessageType | development | 106–123 | `Read file_path=./back-to-top.md offset=106 limit=18`  |
-| 10  | SkyBackToTopHarness     | testing     | 124–141 | `Read file_path=./back-to-top.md offset=124 limit=18`  |
-| 11  | Code Examples           | examples    | 142–597 | `Read file_path=./back-to-top.md offset=142 limit=456` |
+| 7   | SkyBackToTopOptions     | development | 74–91   | `Read file_path=./back-to-top.md offset=74 limit=18`   |
+| 8   | SkyBackToTopMessage     | development | 92–109  | `Read file_path=./back-to-top.md offset=92 limit=18`   |
+| 9   | SkyBackToTopMessageType | development | 110–129 | `Read file_path=./back-to-top.md offset=110 limit=20`  |
+| 10  | SkyBackToTopHarness     | testing     | 130–147 | `Read file_path=./back-to-top.md offset=130 limit=18`  |
+| 11  | Code Examples           | examples    | 148–603 | `Read file_path=./back-to-top.md offset=148 limit=456` |

@@ -103,6 +103,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyInfiniteScrollHarness` instances.
 
+SkyInfiniteScrollHarnessFilters - TypeScript
+
     interface SkyInfiniteScrollHarnessFilters {
       dataSkyId?: string | RegExp;
     }

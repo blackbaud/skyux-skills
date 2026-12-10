@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                         | Lines    | Read invocation                                 |
 | --- | ------------------------------- | -------- | ----------------------------------------------- |
-| 1   | Tile dashboard with basic setup | 976–1187 | `Read file_path=./tile.md offset=976 limit=212` |
+| 1   | Tile dashboard with basic setup | 998–1209 | `Read file_path=./tile.md offset=998 limit=212` |

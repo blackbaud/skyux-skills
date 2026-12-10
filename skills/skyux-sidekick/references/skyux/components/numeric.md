@@ -77,6 +77,8 @@ Type: Interface
 
 Provides arguments for the number to format.
 
+SkyNumericOptions - TypeScript
+
     interface SkyNumericOptions {
       currencyDisplay?: "symbol" | "code" | "name" | "narrowSymbol";
       currencySign?: "standard" | "accounting";

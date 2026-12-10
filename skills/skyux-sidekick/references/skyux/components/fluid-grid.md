@@ -243,6 +243,8 @@ Default: `12`
 
 Type: Type alias
 
+SkyFluidGridGutterSizeType - TypeScript
+
     type SkyFluidGridGutterSizeType = "small" | "medium" | "large"
 
 SKY UX test harnesses are built upon Angular CDK component harnesses. For more information see the [Angular CDK component harness documentation](https://material.angular.io/cdk/test-harnesses/overview).
@@ -299,6 +301,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFluidGridHarness` instances.
 
+SkyFluidGridHarnessFilters - TypeScript
+
     interface SkyFluidGridHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -352,6 +356,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyRowHarness` that 
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyRowHarness` instances.
+
+SkyRowHarnessFilters - TypeScript
 
     interface SkyRowHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -422,6 +428,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyColumnHarness` th
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyColumnHarness` instances.
+
+SkyColumnHarnessFilters - TypeScript
 
     interface SkyColumnHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -77,6 +77,8 @@ Type: Interface
 
 Specifies options for the back to top component.
 
+SkyBackToTopOptions - TypeScript
+
     interface SkyBackToTopOptions {
       buttonHidden?: boolean;
     }
@@ -93,6 +95,8 @@ Type: Interface
 
 Specifies messages to send to the back to top component.
 
+SkyBackToTopMessage - TypeScript
+
     interface SkyBackToTopMessage {
       type?: BackToTop;
     }
@@ -108,6 +112,8 @@ The type of message to send.
 Type: Enumeration
 
 The type of message to send to the back to top component.
+
+SkyBackToTopMessageType - TypeScript
 
     enum SkyBackToTopMessageType {
       BackToTop = 0,

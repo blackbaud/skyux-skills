@@ -175,6 +175,8 @@ Type: Interface
 
 Specifies an Angular router link with the `route` property or a direct link with the `url` property. If it provides both, the action button uses the `route` property.
 
+SkyActionButtonPermalink - TypeScript
+
     interface SkyActionButtonPermalink {
       route?: { commands?: string | any[]; extras?: NavigationExtras };
       url?: string;
@@ -198,6 +200,8 @@ The direct link for the action button.
 ## SkyActionButtonContainerAlignItemsType
 
 Type: Type alias
+
+SkyActionButtonContainerAlignItemsType - TypeScript
 
     type SkyActionButtonContainerAlignItemsType = "center" | "left"
 
@@ -266,6 +270,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyActionButtonConta
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyActionButtonContainerHarness` instances.
+
+SkyActionButtonContainerHarnessFilters - TypeScript
 
     interface SkyActionButtonContainerHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -344,6 +350,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyActionButtonHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyActionButtonHarness` instances.
+
+SkyActionButtonHarnessFilters - TypeScript
 
     interface SkyActionButtonHarnessFilters {
       dataSkyId?: string | RegExp;

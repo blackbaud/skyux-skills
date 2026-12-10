@@ -190,6 +190,8 @@ Type: Interface
 
 Options to apply to all components that invoke global help.
 
+SkyHelpGlobalOptions - TypeScript
+
     interface SkyHelpGlobalOptions {
       ariaControls?: string;
       ariaHaspopup?: "dialog" | "menu" | "listbox" | "tree" | "grid";
@@ -211,6 +213,8 @@ Type: Interface
 
 Options for displaying a globally accessible help dialog.
 
+SkyHelpOpenArgs - TypeScript
+
     interface SkyHelpOpenArgs {
       helpKey: string;
     }
@@ -226,6 +230,8 @@ A unique key that identifies the help content to display.
 Type: Interface
 
 Options for updating a globally accessible help dialog.
+
+SkyHelpUpdateArgs - TypeScript
 
     interface SkyHelpUpdateArgs {
       helpKey?: string;
@@ -327,6 +333,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyHelpInlineHarness
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyHelpInlineHarness` instances.
+
+SkyHelpInlineHarnessFilters - TypeScript
 
     interface SkyHelpInlineHarnessFilters {
       dataSkyId?: string | RegExp;

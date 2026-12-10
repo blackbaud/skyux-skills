@@ -135,6 +135,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTextExpandHarness` instances.
 
+SkyTextExpandHarnessFilters - TypeScript
+
     interface SkyTextExpandHarnessFilters {
       dataSkyId?: string | RegExp;
     }

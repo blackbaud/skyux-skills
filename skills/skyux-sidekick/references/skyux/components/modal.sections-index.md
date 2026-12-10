@@ -28,13 +28,13 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 12  | SkyModalFooterComponent        | development | 197–204  | `Read file_path=./modal.md offset=197 limit=8`    |
 | 13  | SkyModalIsDirtyDirective       | development | 205–222  | `Read file_path=./modal.md offset=205 limit=18`   |
 | 14  | SkyModalService                | development | 223–248  | `Read file_path=./modal.md offset=223 limit=26`   |
-| 15  | SkyModalConfigurationInterface | development | 249–312  | `Read file_path=./modal.md offset=249 limit=64`   |
-| 16  | SkyModalInstance               | development | 313–408  | `Read file_path=./modal.md offset=313 limit=96`   |
-| 17  | SkyModalCloseArgs              | development | 409–424  | `Read file_path=./modal.md offset=409 limit=16`   |
-| 18  | SkyModalBeforeCloseHandler     | development | 425–440  | `Read file_path=./modal.md offset=425 limit=16`   |
-| 19  | SkyModalError                  | development | 441–458  | `Read file_path=./modal.md offset=441 limit=18`   |
-| 20  | SkyModalHarness                | testing     | 459–576  | `Read file_path=./modal.md offset=459 limit=118`  |
-| 21  | SkyModalHarnessFilters         | testing     | 577–592  | `Read file_path=./modal.md offset=577 limit=16`   |
-| 22  | SkyModalTestingModule          | testing     | 593–600  | `Read file_path=./modal.md offset=593 limit=8`    |
-| 23  | SkyModalTestingController      | testing     | 601–654  | `Read file_path=./modal.md offset=601 limit=54`   |
-| 24  | Code Examples                  | examples    | 655–1862 | `Read file_path=./modal.md offset=655 limit=1208` |
+| 15  | SkyModalConfigurationInterface | development | 249–314  | `Read file_path=./modal.md offset=249 limit=66`   |
+| 16  | SkyModalInstance               | development | 315–410  | `Read file_path=./modal.md offset=315 limit=96`   |
+| 17  | SkyModalCloseArgs              | development | 411–426  | `Read file_path=./modal.md offset=411 limit=16`   |
+| 18  | SkyModalBeforeCloseHandler     | development | 427–442  | `Read file_path=./modal.md offset=427 limit=16`   |
+| 19  | SkyModalError                  | development | 443–462  | `Read file_path=./modal.md offset=443 limit=20`   |
+| 20  | SkyModalHarness                | testing     | 463–580  | `Read file_path=./modal.md offset=463 limit=118`  |
+| 21  | SkyModalHarnessFilters         | testing     | 581–598  | `Read file_path=./modal.md offset=581 limit=18`   |
+| 22  | SkyModalTestingModule          | testing     | 599–606  | `Read file_path=./modal.md offset=599 limit=8`    |
+| 23  | SkyModalTestingController      | testing     | 607–660  | `Read file_path=./modal.md offset=607 limit=54`   |
+| 24  | Code Examples                  | examples    | 661–1868 | `Read file_path=./modal.md offset=661 limit=1208` |

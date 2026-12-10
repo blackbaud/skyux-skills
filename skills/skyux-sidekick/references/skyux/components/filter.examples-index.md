@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                  | Lines   | Read invocation                                   |
 | --- | ------------------------ | ------- | ------------------------------------------------- |
-| 1   | Expandable inline filter | 622–884 | `Read file_path=./filter.md offset=622 limit=263` |
+| 1   | Expandable inline filter | 632–894 | `Read file_path=./filter.md offset=632 limit=263` |

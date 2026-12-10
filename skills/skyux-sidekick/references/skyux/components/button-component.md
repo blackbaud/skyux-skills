@@ -356,6 +356,8 @@ Type: Interface Preview
 
 Specifies an Angular router link with the `route` property or a direct link with the `url` property. If it provides both, the button uses the `route` property.
 
+SkyButtonPermalink - TypeScript
+
     interface SkyButtonPermalink {
       route?: { commands?: string | unknown[]; extras?: NavigationExtras };
       url?: string;
@@ -382,6 +384,8 @@ Type: Type alias Preview
 
 The display style of the button.
 
+SkyButtonStyle - TypeScript
+
     type SkyButtonStyle = "danger" | "default" | "icon-borderless" | "link" | "link-inline" | "primary"
 
 ## SkyButtonType
@@ -389,6 +393,8 @@ The display style of the button.
 Type: Type alias Preview
 
 The type of the underlying HTML button element.
+
+SkyButtonType - TypeScript
 
     type SkyButtonType = "button" | "reset" | "submit"
 
@@ -557,6 +563,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyButtonHarness` th
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyButtonHarness` instances.
+
+SkyButtonHarnessFilters - TypeScript
 
     interface SkyButtonHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -245,11 +245,15 @@ Type: Type alias
 
 The nav button type.
 
+SkyTabsetNavButtonType - TypeScript
+
     type SkyTabsetNavButtonType = "previous" | "next" | "finish"
 
 ## SkyTabIndex
 
 Type: Type alias
+
+SkyTabIndex - TypeScript
 
     type SkyTabIndex = string | number
 
@@ -257,11 +261,15 @@ Type: Type alias
 
 Type: Type alias
 
+SkyTabLayoutType - TypeScript
+
     type SkyTabLayoutType = "none" | "blocks" | "fit" | "list"
 
 ## SkyTabsetButtonsDisplayMode
 
 Type: Type alias
+
+SkyTabsetButtonsDisplayMode - TypeScript
 
     type SkyTabsetButtonsDisplayMode = "dropdown" | "tabs"
 
@@ -269,11 +277,15 @@ Type: Type alias
 
 Type: Type alias
 
+SkyTabsetStyle - TypeScript
+
     type SkyTabsetStyle = "tabs" | "wizard"
 
 ## SkyTabsetTabIndexesChange
 
 Type: Interface
+
+SkyTabsetTabIndexesChange - TypeScript
 
     interface SkyTabsetTabIndexesChange {
       tabs?: { tabHeading?: string; tabIndex?: SkyTabIndex }[];
@@ -429,6 +441,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTabsetHarness` instances.
 
+SkyTabsetHarnessFilters - TypeScript
+
     interface SkyTabsetHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -530,6 +544,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyTabButtonHarness`
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTabButtonHarness` instances.
+
+SkyTabButtonHarnessFilters - TypeScript
 
     interface SkyTabButtonHarnessFilters {
       tabHeading?: string;
@@ -645,6 +661,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTabContentHarness` instances.
 
+SkyTabContentHarnessFilters - TypeScript
+
     interface SkyTabContentHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -714,6 +732,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyTabsetNavButtonHa
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTabsetNavButtonHarness` instances.
+
+SkyTabsetNavButtonHarnessFilters - TypeScript
 
     interface SkyTabsetNavButtonHarnessFilters {
       buttonType?: SkyTabsetNavButtonType;

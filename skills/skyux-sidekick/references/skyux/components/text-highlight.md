@@ -75,6 +75,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyTextHighlightHarness](./text-highlight.md#class_sky-text-highlight-harness) instances.
 
+SkyTextHighlightHarnessFilters - TypeScript
+
     interface SkyTextHighlightHarnessFilters {
       dataSkyId?: string | RegExp;
     }

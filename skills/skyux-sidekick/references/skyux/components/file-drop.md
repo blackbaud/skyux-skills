@@ -327,6 +327,8 @@ The error message to display.
 
 Type: Interface
 
+SkyFileDropChange - TypeScript
+
     interface SkyFileDropChange {
       files: SkyFileItem[];
       rejectedFiles: SkyFileItem[];
@@ -346,6 +348,8 @@ The array of files that were rejected.
 
 Type: Interface
 
+SkyFileLink - TypeScript
+
     interface SkyFileLink {
       url: string;
     }
@@ -359,6 +363,8 @@ The URL for the linked file.
 ## SkyFileItem
 
 Type: Interface
+
+SkyFileItem - TypeScript
 
     interface SkyFileItem {
       errorParam?: string;
@@ -391,6 +397,8 @@ Type: Type alias
 
 The type of error that was thrown.
 
+SkyFileItemErrorType - TypeScript
+
     type SkyFileItemErrorType = "fileType" | "minFileSize" | "maxFileSize" | "validate"
 
 ## SkyFileValidateFn
@@ -398,6 +406,8 @@ The type of error that was thrown.
 Type: Type alias
 
 Custom validation run on each file uploaded. The string returned is used as the error message in multi-file attachment.
+
+SkyFileValidateFn - TypeScript
 
     type SkyFileValidateFn = (file: SkyFileItem) => string | undefined
 
@@ -643,6 +653,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFileDropHarness` instances.
 
+SkyFileDropHarnessFilters - TypeScript
+
     interface SkyFileDropHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -705,6 +717,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFileItemHarness` instances.
 
+SkyFileItemHarnessFilters - TypeScript
+
     interface SkyFileItemHarnessFilters {
       dataSkyId?: string | RegExp;
       fileName: string;
@@ -762,6 +776,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFormErrorHarness` instances.
 
+SkyFormErrorHarnessFilters - TypeScript
+
     interface SkyFormErrorHarnessFilters {
       dataSkyId?: string | RegExp;
       errorName?: string;
@@ -785,7 +801,11 @@ Provides mocks for file attachment testing.
 
 ### Example
 
+provideSkyFileAttachmentTesting example - TypeScript
+
     TestBed.configureTestingModule({
+
+provideSkyFileAttachmentTesting - TypeScript
 
     function provideSkyFileAttachmentTesting(): Provider[]
 

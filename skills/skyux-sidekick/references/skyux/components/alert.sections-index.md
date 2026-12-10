@@ -23,8 +23,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 7   | Installation                | development | 264–273 | `Read file_path=./alert.md offset=264 limit=10` |
 | 8   | SkyAlertModule              | development | 274–279 | `Read file_path=./alert.md offset=274 limit=6`  |
 | 9   | SkyAlertComponent           | development | 280–319 | `Read file_path=./alert.md offset=280 limit=40` |
-| 10  | SkyIndicatorIconType        | development | 320–325 | `Read file_path=./alert.md offset=320 limit=6`  |
-| 11  | SkyIndicatorDescriptionType | development | 326–333 | `Read file_path=./alert.md offset=326 limit=8`  |
-| 12  | SkyAlertHarness             | testing     | 334–411 | `Read file_path=./alert.md offset=334 limit=78` |
-| 13  | SkyAlertHarnessFilters      | testing     | 412–427 | `Read file_path=./alert.md offset=412 limit=16` |
-| 14  | Code Examples               | examples    | 428–523 | `Read file_path=./alert.md offset=428 limit=96` |
+| 10  | SkyIndicatorIconType        | development | 320–327 | `Read file_path=./alert.md offset=320 limit=8`  |
+| 11  | SkyIndicatorDescriptionType | development | 328–337 | `Read file_path=./alert.md offset=328 limit=10` |
+| 12  | SkyAlertHarness             | testing     | 338–415 | `Read file_path=./alert.md offset=338 limit=78` |
+| 13  | SkyAlertHarnessFilters      | testing     | 416–433 | `Read file_path=./alert.md offset=416 limit=18` |
+| 14  | Code Examples               | examples    | 434–529 | `Read file_path=./alert.md offset=434 limit=96` |

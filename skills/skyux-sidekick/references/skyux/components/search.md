@@ -235,6 +235,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySearchHarness` instances.
 
+SkySearchHarnessFilters - TypeScript
+
     interface SkySearchHarnessFilters {
       dataSkyId?: string | RegExp;
     }

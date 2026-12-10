@@ -41,6 +41,8 @@ Type: Interface
 
 Describes the region of the page that an instrumentation event came from.
 
+SkyInstrumentationContextValue - TypeScript
+
     interface SkyInstrumentationContextValue {
       detail?: Record<string, unknown>;
       name: string;
@@ -67,6 +69,8 @@ Type: Function
 
 Registers a listener to receive instrumentation events. Provide this in your application config so that components in lazy-loaded routes can reach the listener.
 
+provideSkyInstrumentationListener - TypeScript
+
     function provideSkyInstrumentationListener(listener: Type<SkyInstrumentationListener>): EnvironmentProviders
 
 ### Parameters
@@ -78,6 +82,8 @@ Registers a listener to receive instrumentation events. Provide this in your app
 Type: Interface
 
 Receives the instrumentation events emitted by SKY UX components.
+
+SkyInstrumentationListener - TypeScript
 
     interface SkyInstrumentationListener {
       handleEvent: void;
@@ -94,6 +100,8 @@ Called once for each event, in the order the events are emitted.
 Type: Interface
 
 An interaction reported by a SKY UX component, delivered to every registered `SkyInstrumentationListener`.
+
+SkyInstrumentationEvent - TypeScript
 
     interface SkyInstrumentationEvent {
       context?: SkyInstrumentationContextValue;
@@ -121,6 +129,8 @@ Type: Function
 
 Forwards the instrumentation context resolved from the given injector to a dynamically created component, such as a modal or flyout, which would otherwise render outside of the launching element.
 
+provideSkyInstrumentationContextFrom - TypeScript
+
     function provideSkyInstrumentationContextFrom(injector: Injector): StaticProvider[]
 
 ### Parameters
@@ -134,6 +144,8 @@ SKY UX test harnesses are built upon Angular CDK component harnesses. For more i
 Type: Function
 
 Registers a listener that records the instrumentation events emitted during a unit test. Inject `SkyInstrumentationTestingController` to validate them.
+
+provideSkyInstrumentationTesting - TypeScript
 
     function provideSkyInstrumentationTesting(): EnvironmentProviders
 

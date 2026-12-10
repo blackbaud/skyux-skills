@@ -24,8 +24,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 8   | SkyBoxComponent         | development | 146–205 | `Read file_path=./box.md offset=146 limit=60`  |
 | 9   | SkyBoxContentComponent  | development | 206–213 | `Read file_path=./box.md offset=206 limit=8`   |
 | 10  | SkyBoxControlsComponent | development | 214–221 | `Read file_path=./box.md offset=214 limit=8`   |
-| 11  | SkyBoxHeadingLevel      | development | 222–227 | `Read file_path=./box.md offset=222 limit=6`   |
-| 12  | SkyBoxHeadingStyle      | development | 228–235 | `Read file_path=./box.md offset=228 limit=8`   |
-| 13  | SkyBoxHarness           | testing     | 236–337 | `Read file_path=./box.md offset=236 limit=102` |
-| 14  | SkyBoxHarnessFilters    | testing     | 338–353 | `Read file_path=./box.md offset=338 limit=16`  |
-| 15  | Code Examples           | examples    | 354–535 | `Read file_path=./box.md offset=354 limit=182` |
+| 11  | SkyBoxHeadingLevel      | development | 222–229 | `Read file_path=./box.md offset=222 limit=8`   |
+| 12  | SkyBoxHeadingStyle      | development | 230–239 | `Read file_path=./box.md offset=230 limit=10`  |
+| 13  | SkyBoxHarness           | testing     | 240–341 | `Read file_path=./box.md offset=240 limit=102` |
+| 14  | SkyBoxHarnessFilters    | testing     | 342–359 | `Read file_path=./box.md offset=342 limit=18`  |
+| 15  | Code Examples           | examples    | 360–541 | `Read file_path=./box.md offset=360 limit=182` |

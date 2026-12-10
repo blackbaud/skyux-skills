@@ -349,11 +349,15 @@ Default: `"warning"`
 
 Type: Type alias
 
+SkyIndicatorDescriptionType - TypeScript
+
     type SkyIndicatorDescriptionType = "attention" | "caution" | "completed" | "custom" | "danger" | "error" | "important-info" | "important-warning" | "none" | "success" | "warning"
 
 ## SkyIndicatorIconType
 
 Type: Type alias
+
+SkyIndicatorIconType - TypeScript
 
     type SkyIndicatorIconType = "danger" | "info" | "success" | "warning"
 
@@ -442,6 +446,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyStatusIndicatorHa
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyStatusIndicatorHarness](./status-indicator.md#class_sky-status-indicator-harness) instances.
+
+SkyStatusIndicatorHarnessFilters - TypeScript
 
     interface SkyStatusIndicatorHarnessFilters {
       dataSkyId?: string | RegExp;

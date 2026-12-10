@@ -25,7 +25,7 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 9   | SkyListSummaryComponent          | development | 127–134 | `Read file_path=./list-summary.md offset=127 limit=8`   |
 | 10  | SkyListSummaryItemComponent      | development | 135–170 | `Read file_path=./list-summary.md offset=135 limit=36`  |
 | 11  | SkyListSummaryHarness            | testing     | 171–292 | `Read file_path=./list-summary.md offset=171 limit=122` |
-| 12  | SkyListSummaryHarnessFilters     | testing     | 293–308 | `Read file_path=./list-summary.md offset=293 limit=16`  |
-| 13  | SkyListSummaryItemHarness        | testing     | 309–378 | `Read file_path=./list-summary.md offset=309 limit=70`  |
-| 14  | SkyListSummaryItemHarnessFilters | testing     | 379–404 | `Read file_path=./list-summary.md offset=379 limit=26`  |
-| 15  | Code Examples                    | examples    | 405–655 | `Read file_path=./list-summary.md offset=405 limit=251` |
+| 12  | SkyListSummaryHarnessFilters     | testing     | 293–310 | `Read file_path=./list-summary.md offset=293 limit=18`  |
+| 13  | SkyListSummaryItemHarness        | testing     | 311–380 | `Read file_path=./list-summary.md offset=311 limit=70`  |
+| 14  | SkyListSummaryItemHarnessFilters | testing     | 381–408 | `Read file_path=./list-summary.md offset=381 limit=28`  |
+| 15  | Code Examples                    | examples    | 409–659 | `Read file_path=./list-summary.md offset=409 limit=251` |

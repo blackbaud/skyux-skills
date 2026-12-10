@@ -2,7 +2,7 @@
 
 # Code examples — all components
 
-87 of 93 components have a `## Code Examples` section in their source docs.
+88 of 94 components have a `## Code Examples` section in their source docs.
 
 ## Components with code examples
 
@@ -26,6 +26,7 @@
 | code-block                   | 1        | [code-block.examples-index.md](./code-block.examples-index.md)                                     |
 | colorpicker                  | 4        | [colorpicker.examples-index.md](./colorpicker.examples-index.md)                                   |
 | confirm                      | 2        | [confirm.examples-index.md](./confirm.examples-index.md)                                           |
+| copy-to-clipboard            | 2        | [copy-to-clipboard.examples-index.md](./copy-to-clipboard.examples-index.md)                       |
 | country-field                | 1        | [country-field.examples-index.md](./country-field.examples-index.md)                               |
 | data-entry-grid              | 4        | [data-entry-grid.examples-index.md](./data-entry-grid.examples-index.md)                           |
 | data-grid                    | 8        | [data-grid.examples-index.md](./data-grid.examples-index.md)                                       |

@@ -199,6 +199,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyWaitHarness](./wait.md#class_sky-wait-harness) instances.
 
+SkyWaitHarnessFilters - TypeScript
+
     interface SkyWaitHarnessFilters {
       dataSkyId?: string | RegExp;
       servicePageWaitType?: "blocking" | "non-blocking";

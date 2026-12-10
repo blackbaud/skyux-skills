@@ -193,6 +193,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySortHarness` instances.
 
+SkySortHarnessFilters - TypeScript
+
     interface SkySortHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -254,6 +256,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySortItemHarness` 
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySortItemHarness` instances.
+
+SkySortItemHarnessFilters - TypeScript
 
     interface SkySortItemHarnessFilters {
       text?: string;

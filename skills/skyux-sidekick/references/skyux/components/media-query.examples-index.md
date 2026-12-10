@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                               | Lines   | Read invocation                                        |
 | --- | ----------------------------------------------------- | ------- | ------------------------------------------------------ |
-| 1   | Media query service with basic setup                  | 167–259 | `Read file_path=./media-query.md offset=167 limit=93`  |
-| 2   | Media query service using a responsive host container | 260–421 | `Read file_path=./media-query.md offset=260 limit=162` |
+| 1   | Media query service with basic setup                  | 175–267 | `Read file_path=./media-query.md offset=175 limit=93`  |
+| 2   | Media query service using a responsive host container | 268–429 | `Read file_path=./media-query.md offset=268 limit=162` |

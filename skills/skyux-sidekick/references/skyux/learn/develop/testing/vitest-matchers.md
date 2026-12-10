@@ -81,6 +81,8 @@ Type: Interface
 
 The custom matchers added to Vitest's `expect` by `@skyux-sdk/vitest`.
 
+SkyVitestMatchers - TypeScript
+
     interface SkyVitestMatchers {
       toBeAccessible: (config?: SkyToBeAccessibleOptions) => Promise<void>;
       toBeVisible: (config?: SkyToBeVisibleOptions) => void;
@@ -104,6 +106,8 @@ Asserts that the received element or document passes automated accessibility che
 
 ##### Example
 
+toBeAccessible example - TypeScript
+
     await expect(fixture.nativeElement).toBeAccessible();
 
 #### `toBeVisible: (config?: SkyToBeVisibleOptions) => void`
@@ -111,6 +115,8 @@ Asserts that the received element or document passes automated accessibility che
 Asserts that the received element is visible.
 
 ##### Example
+
+toBeVisible example - TypeScript
 
     expect(el).toBeVisible({ checkCssVisibility: true });
 
@@ -120,6 +126,8 @@ Asserts that the received text equals the text for the expected library resource
 
 ##### Example
 
+toEqualLibResourceText example - TypeScript
+
     await expect(el.textContent).toEqualLibResourceText('sky_greeting');
 
 #### `toEqualResourceText: (resourceKey: string, resourceArgs?: unknown[]) => Promise<void>`
@@ -127,6 +135,8 @@ Asserts that the received text equals the text for the expected library resource
 Asserts that the received text equals the text for the expected app resource string.
 
 ##### Example
+
+toEqualResourceText example - TypeScript
 
     await expect(el.textContent).toEqualResourceText('greeting', ['World']);
 
@@ -136,6 +146,8 @@ Asserts that the received value is truthy (exists).
 
 ##### Example
 
+toExist example - TypeScript
+
     expect(el.querySelector('.sky-btn')).toExist();
 
 #### `toHaveCssClass: (expectedClassName: string) => void`
@@ -143,6 +155,8 @@ Asserts that the received value is truthy (exists).
 Asserts that the received element has the expected CSS class.
 
 ##### Example
+
+toHaveCssClass example - TypeScript
 
     expect(el).toHaveCssClass('sky-btn-primary');
 
@@ -152,6 +166,8 @@ Asserts that the received element's text matches the text for the expected libra
 
 ##### Example
 
+toHaveLibResourceText example - TypeScript
+
     await expect(el).toHaveLibResourceText('sky_greeting');
 
 #### `toHaveResourceText: (resourceKey: string, resourceArgs?: unknown[], trimWhitespace?: boolean) => Promise<void>`
@@ -159,6 +175,8 @@ Asserts that the received element's text matches the text for the expected libra
 Asserts that the received element's text matches the text for the expected app resource string.
 
 ##### Example
+
+toHaveResourceText example - TypeScript
 
     await expect(el).toHaveResourceText('greeting', ['World']);
 
@@ -168,6 +186,8 @@ Asserts that the received element has the expected computed style(s).
 
 ##### Example
 
+toHaveStyle example - TypeScript
+
     expect(el).toHaveStyle({ display: 'block' });
 
 #### `toHaveText: (expectedText: string, trimWhitespace?: boolean) => void`
@@ -175,6 +195,8 @@ Asserts that the received element has the expected computed style(s).
 Asserts that the received element has the expected text content.
 
 ##### Example
+
+toHaveText example - TypeScript
 
     expect(el).toHaveText('Hello World');
 
@@ -184,6 +206,8 @@ Asserts that the received element's text matches the expected library resource t
 
 ##### Example
 
+toMatchLibResourceTemplate example - TypeScript
+
     await expect(el).toMatchLibResourceTemplate('sky_greeting');
 
 #### `toMatchResourceTemplate: (resourceKey: string) => Promise<void>`
@@ -192,6 +216,8 @@ Asserts that the received element's text matches the expected app resource templ
 
 ##### Example
 
+toMatchResourceTemplate example - TypeScript
+
     await expect(el).toMatchResourceTemplate('greeting');
 
 ## SkyToBeAccessibleOptions
@@ -199,6 +225,8 @@ Asserts that the received element's text matches the expected app resource templ
 Type: Interface
 
 The options for the `toBeAccessible` vitest matcher.
+
+SkyToBeAccessibleOptions - TypeScript
 
     interface SkyToBeAccessibleOptions {
       rules: Record<string, { enabled: boolean }>;
@@ -213,6 +241,8 @@ The options for the `toBeAccessible` vitest matcher.
 Type: Interface
 
 The options for the `toBeVisible` vitest matcher.
+
+SkyToBeVisibleOptions - TypeScript
 
     interface SkyToBeVisibleOptions {
       checkCssDisplay?: boolean;

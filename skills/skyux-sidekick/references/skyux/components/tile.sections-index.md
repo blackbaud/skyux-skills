@@ -28,19 +28,19 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 12  | SkyTileContentSectionComponent      | development | 208–215  | `Read file_path=./tile.md offset=208 limit=8`   |
 | 13  | SkyTileDashboardComponent           | development | 216–245  | `Read file_path=./tile.md offset=216 limit=30`  |
 | 14  | SkyTileDashboardService             | development | 246–321  | `Read file_path=./tile.md offset=246 limit=76`  |
-| 15  | SkyTileDashboardConfig              | development | 322–345  | `Read file_path=./tile.md offset=322 limit=24`  |
-| 16  | SkyTileDashboardConfigLayout        | development | 346–364  | `Read file_path=./tile.md offset=346 limit=19`  |
-| 17  | SkyTileDashboardConfigLayoutColumn  | development | 365–378  | `Read file_path=./tile.md offset=365 limit=14`  |
-| 18  | SkyTileDashboardConfigLayoutTile    | development | 379–397  | `Read file_path=./tile.md offset=379 limit=19`  |
-| 19  | SkyTileDashboardConfigTile          | development | 398–421  | `Read file_path=./tile.md offset=398 limit=24`  |
-| 20  | SkyTileDashboardConfigReorderData   | development | 422–445  | `Read file_path=./tile.md offset=422 limit=24`  |
-| 21  | SkyTileDashboardMessage             | development | 446–461  | `Read file_path=./tile.md offset=446 limit=16`  |
-| 22  | SkyTileDashboardMessageType         | development | 462–484  | `Read file_path=./tile.md offset=462 limit=23`  |
-| 23  | SkyTileHarness                      | testing     | 485–586  | `Read file_path=./tile.md offset=485 limit=102` |
-| 24  | SkyTileHarnessFilters               | testing     | 587–607  | `Read file_path=./tile.md offset=587 limit=21`  |
-| 25  | SkyTileContentHarness               | testing     | 608–717  | `Read file_path=./tile.md offset=608 limit=110` |
-| 26  | SkyTileContentSectionHarness        | testing     | 718–811  | `Read file_path=./tile.md offset=718 limit=94`  |
-| 27  | SkyTileContentSectionHarnessFilters | testing     | 812–827  | `Read file_path=./tile.md offset=812 limit=16`  |
-| 28  | SkyTileDashboardHarness             | testing     | 828–957  | `Read file_path=./tile.md offset=828 limit=130` |
-| 29  | SkyTileDashboardHarnessFilters      | testing     | 958–973  | `Read file_path=./tile.md offset=958 limit=16`  |
-| 30  | Code Examples                       | examples    | 974–1187 | `Read file_path=./tile.md offset=974 limit=214` |
+| 15  | SkyTileDashboardConfig              | development | 322–347  | `Read file_path=./tile.md offset=322 limit=26`  |
+| 16  | SkyTileDashboardConfigLayout        | development | 348–368  | `Read file_path=./tile.md offset=348 limit=21`  |
+| 17  | SkyTileDashboardConfigLayoutColumn  | development | 369–384  | `Read file_path=./tile.md offset=369 limit=16`  |
+| 18  | SkyTileDashboardConfigLayoutTile    | development | 385–405  | `Read file_path=./tile.md offset=385 limit=21`  |
+| 19  | SkyTileDashboardConfigTile          | development | 406–431  | `Read file_path=./tile.md offset=406 limit=26`  |
+| 20  | SkyTileDashboardConfigReorderData   | development | 432–457  | `Read file_path=./tile.md offset=432 limit=26`  |
+| 21  | SkyTileDashboardMessage             | development | 458–475  | `Read file_path=./tile.md offset=458 limit=18`  |
+| 22  | SkyTileDashboardMessageType         | development | 476–500  | `Read file_path=./tile.md offset=476 limit=25`  |
+| 23  | SkyTileHarness                      | testing     | 501–602  | `Read file_path=./tile.md offset=501 limit=102` |
+| 24  | SkyTileHarnessFilters               | testing     | 603–625  | `Read file_path=./tile.md offset=603 limit=23`  |
+| 25  | SkyTileContentHarness               | testing     | 626–735  | `Read file_path=./tile.md offset=626 limit=110` |
+| 26  | SkyTileContentSectionHarness        | testing     | 736–829  | `Read file_path=./tile.md offset=736 limit=94`  |
+| 27  | SkyTileContentSectionHarnessFilters | testing     | 830–847  | `Read file_path=./tile.md offset=830 limit=18`  |
+| 28  | SkyTileDashboardHarness             | testing     | 848–977  | `Read file_path=./tile.md offset=848 limit=130` |
+| 29  | SkyTileDashboardHarnessFilters      | testing     | 978–995  | `Read file_path=./tile.md offset=978 limit=18`  |
+| 30  | Code Examples                       | examples    | 996–1209 | `Read file_path=./tile.md offset=996 limit=214` |

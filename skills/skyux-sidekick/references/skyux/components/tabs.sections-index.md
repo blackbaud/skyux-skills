@@ -27,15 +27,15 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 11  | SkyTabsetComponent          | development | 199–246  | `Read file_path=./tabs.md offset=199 limit=48`  |
 | 12  | SkyTabComponent             | development | 247–298  | `Read file_path=./tabs.md offset=247 limit=52`  |
 | 13  | SkyTabsetNavButtonComponent | development | 299–328  | `Read file_path=./tabs.md offset=299 limit=30`  |
-| 14  | SkyTabsetNavButtonType      | development | 329–336  | `Read file_path=./tabs.md offset=329 limit=8`   |
-| 15  | SkyTabIndex                 | development | 337–342  | `Read file_path=./tabs.md offset=337 limit=6`   |
-| 16  | SkyTabLayoutType            | development | 343–348  | `Read file_path=./tabs.md offset=343 limit=6`   |
-| 17  | SkyTabsetButtonsDisplayMode | development | 349–354  | `Read file_path=./tabs.md offset=349 limit=6`   |
-| 18  | SkyTabsetStyle              | development | 355–360  | `Read file_path=./tabs.md offset=355 limit=6`   |
-| 19  | SkyTabsetTabIndexesChange   | development | 361–374  | `Read file_path=./tabs.md offset=361 limit=14`  |
-| 20  | SkyTabsetHarness            | testing     | 375–512  | `Read file_path=./tabs.md offset=375 limit=138` |
-| 21  | SkyTabsetHarnessFilters     | testing     | 513–528  | `Read file_path=./tabs.md offset=513 limit=16`  |
-| 22  | SkyTabButtonHarness         | testing     | 529–614  | `Read file_path=./tabs.md offset=529 limit=86`  |
-| 23  | SkyTabButtonHarnessFilters  | testing     | 615–630  | `Read file_path=./tabs.md offset=615 limit=16`  |
-| 24  | SkyTabContentHarness        | testing     | 631–728  | `Read file_path=./tabs.md offset=631 limit=98`  |
-| 25  | Code Examples               | examples    | 729–1105 | `Read file_path=./tabs.md offset=729 limit=377` |
+| 14  | SkyTabsetNavButtonType      | development | 329–338  | `Read file_path=./tabs.md offset=329 limit=10`  |
+| 15  | SkyTabIndex                 | development | 339–346  | `Read file_path=./tabs.md offset=339 limit=8`   |
+| 16  | SkyTabLayoutType            | development | 347–354  | `Read file_path=./tabs.md offset=347 limit=8`   |
+| 17  | SkyTabsetButtonsDisplayMode | development | 355–362  | `Read file_path=./tabs.md offset=355 limit=8`   |
+| 18  | SkyTabsetStyle              | development | 363–370  | `Read file_path=./tabs.md offset=363 limit=8`   |
+| 19  | SkyTabsetTabIndexesChange   | development | 371–386  | `Read file_path=./tabs.md offset=371 limit=16`  |
+| 20  | SkyTabsetHarness            | testing     | 387–524  | `Read file_path=./tabs.md offset=387 limit=138` |
+| 21  | SkyTabsetHarnessFilters     | testing     | 525–542  | `Read file_path=./tabs.md offset=525 limit=18`  |
+| 22  | SkyTabButtonHarness         | testing     | 543–628  | `Read file_path=./tabs.md offset=543 limit=86`  |
+| 23  | SkyTabButtonHarnessFilters  | testing     | 629–646  | `Read file_path=./tabs.md offset=629 limit=18`  |
+| 24  | SkyTabContentHarness        | testing     | 647–744  | `Read file_path=./tabs.md offset=647 limit=98`  |
+| 25  | Code Examples               | examples    | 745–1121 | `Read file_path=./tabs.md offset=745 limit=377` |

@@ -371,6 +371,8 @@ Type: Interface
 
 Specifies the information for the callback used when adding a new item to the lookup component.
 
+SkyLookupAddCallbackArgs - TypeScript
+
     interface SkyLookupAddCallbackArgs {
       data?: any[];
       item: any;
@@ -392,6 +394,8 @@ Type: Interface
 
 Specifies a callback function for the consumer to use to notify the lookup that a new item has been added.
 
+SkyLookupAddClickEventArgs - TypeScript
+
     interface SkyLookupAddClickEventArgs {
       itemAdded: (args: SkyLookupAddCallbackArgs) => void;
     }
@@ -406,6 +410,8 @@ A callback function for the consumer to use to notify the lookup that a new item
 
 Type: Type alias
 
+SkyLookupSelectModeType - TypeScript
+
     type SkyLookupSelectModeType = "single" | "multiple"
 
 ## SkyLookupShowMoreConfig
@@ -413,6 +419,8 @@ Type: Type alias
 Type: Interface
 
 Specifies configuration options for the picker to display when users select the button to view all options. You can use a native, out-of-the-box modal picker, or you can create a custom picker. If you provide configuration options for both, the lookup component uses the custom configuration.
+
+SkyLookupShowMoreConfig - TypeScript
 
     interface SkyLookupShowMoreConfig {
       customPicker?: SkyLookupShowMoreCustomPicker;
@@ -455,6 +463,8 @@ Type: Interface
 
 Defines a custom picker to display when users select the button to view all options.
 
+SkyLookupShowMoreCustomPicker - TypeScript
+
     interface SkyLookupShowMoreCustomPicker {
       open: (pickerContext: SkyLookupShowMoreCustomPickerContext) => void;
     }
@@ -468,6 +478,8 @@ Defines a custom picker to display when users select the button to view all opti
 Type: Interface
 
 Specifies configuration options to display the native picker when users select the button to view all options.
+
+SkyLookupShowMoreNativePickerConfig - TypeScript
 
     interface SkyLookupShowMoreNativePickerConfig {
       itemTemplate?: TemplateRef<unknown>;
@@ -495,6 +507,8 @@ The title for the picker.
 
 Type: Interface
 
+SkyAutocompleteSearchArgs - TypeScript
+
     interface SkyAutocompleteSearchArgs {
       context?: SkyAutocompleteSearchContext;
     }
@@ -508,6 +522,8 @@ Type: Interface
 Type: Interface
 
 Arguments passed when an asynchronous search is executed from the autocomplete or lookup component.
+
+SkyAutocompleteSearchAsyncArgs - TypeScript
 
     interface SkyAutocompleteSearchAsyncArgs {
       continuationData?: unknown;
@@ -543,6 +559,8 @@ The search text entered by the user.
 
 Type: Type alias
 
+AutocompleteSearchAsyncResultDisplayType - TypeScript
+
     type AutocompleteSearchAsyncResultDisplayType = "popover" | "modal"
 
 ## SkyAutocompleteSearchAsyncResult
@@ -550,6 +568,8 @@ Type: Type alias
 Type: Interface
 
 The result of searching for items to display in an autocomplete or lookup field.
+
+SkyAutocompleteSearchAsyncResult - TypeScript
 
     interface SkyAutocompleteSearchAsyncResult {
       continuationData?: unknown;
@@ -580,11 +600,15 @@ The total number of records that match the search criteria, including items not 
 
 Type: Type alias
 
+SkyAutocompleteSearchContext - TypeScript
+
     type SkyAutocompleteSearchContext = "popover" | "modal"
 
 ## SkyAutocompleteSearchFunctionFilter
 
 Type: Type alias
+
+SkyAutocompleteSearchFunctionFilter - TypeScript
 
     type SkyAutocompleteSearchFunctionFilter = (searchText: string, item: any, args?: SkyAutocompleteSearchArgs) => boolean
 
@@ -592,11 +616,15 @@ Type: Type alias
 
 Type: Type alias
 
+SkyAutocompleteSearchFunctionResponse - TypeScript
+
     type SkyAutocompleteSearchFunctionResponse = any[] | Promise<any[]>
 
 ## SkyAutocompleteSearchFunction
 
 Type: Type alias
+
+SkyAutocompleteSearchFunction - TypeScript
 
     type SkyAutocompleteSearchFunction = (searchText: string, data: any[], args?: SkyAutocompleteSearchArgs) => SkyAutocompleteSearchFunctionResponse
 
@@ -848,6 +876,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyLookupHarness` instances.
 
+SkyLookupHarnessFilters - TypeScript
+
     interface SkyLookupHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -981,6 +1011,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyLookupSearchResul
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyLookupSearchResultHarness` instances.
+
+SkyLookupSearchResultHarnessFilters - TypeScript
 
     interface SkyLookupSearchResultHarnessFilters {
       text?: string | RegExp;
@@ -1260,6 +1292,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyLookupShowMorePickerHarness` instances.
 
+SkyLookupShowMorePickerHarnessFilters - TypeScript
+
     interface SkyLookupShowMorePickerHarnessFilters {}
 
 ## SkyLookupShowMorePickerSearchResultHarness
@@ -1501,6 +1535,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyRepeaterItemHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyLookupShowMorePickerSearchResultHarness` instances.
+
+SkyLookupShowMorePickerSearchResultHarnessFilters - TypeScript
 
     interface SkyLookupShowMorePickerSearchResultHarnessFilters {
       contentText?: string | RegExp;

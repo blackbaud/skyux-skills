@@ -217,6 +217,8 @@ Type: Type alias
 
 Represents the horizontal alignment of the popover in relation to the trigger element.
 
+SkyPopoverAlignment - TypeScript
+
     type SkyPopoverAlignment = "left" | "center" | "right"
 
 ## SkyPopoverPlacement
@@ -224,6 +226,8 @@ Represents the horizontal alignment of the popover in relation to the trigger el
 Type: Type alias
 
 Represents the placement of the popover in relation to the trigger element.
+
+SkyPopoverPlacement - TypeScript
 
     type SkyPopoverPlacement = "above" | "below" | "right" | "left"
 
@@ -235,6 +239,8 @@ Warning: **Deprecated.** To ensure usability on touch devices, trigger user-invo
 
 The user action that displays the popover.
 
+SkyPopoverTrigger - TypeScript
+
     type SkyPopoverTrigger = "click" | "mouseenter"
 
 ## SkyPopoverType
@@ -243,6 +249,8 @@ Type: Type alias
 
 The style type of the popover.
 
+SkyPopoverType - TypeScript
+
     type SkyPopoverType = "danger" | "info"
 
 ## SkyPopoverMessage
@@ -250,6 +258,8 @@ The style type of the popover.
 Type: Interface
 
 Specifies messages to be sent to the popover component.
+
+SkyPopoverMessage - TypeScript
 
     interface SkyPopoverMessage {
       type?: SkyPopoverMessageType;
@@ -266,6 +276,8 @@ The type of message to send.
 Type: Enumeration
 
 The type of message to send to the popover component.
+
+SkyPopoverMessageType - TypeScript
 
     enum SkyPopoverMessageType {
       Close = 1,
@@ -346,6 +358,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyPopoverHarness](./popover.md#class_sky-popover-harness) instances.
 
+SkyPopoverHarnessFilters - TypeScript
+
     interface SkyPopoverHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -397,6 +411,14 @@ Gets the placement of the popover content.
 #### Returns
 
 `Promise<string>`
+
+#### `getPopoverType(): Promise<SkyPopoverType>`
+
+Gets the type of the popover.
+
+#### Returns
+
+`Promise<SkyPopoverType>`
 
 #### `getTitleText(): Promise<string | undefined>`
 
@@ -495,6 +517,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyPopoverContentHar
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyComponentHarness` instances.
+
+SkyPopoverContentHarnessFilters - TypeScript
 
     interface SkyPopoverContentHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                            | Lines   | Read invocation                                         |
 | --- | ---------------------------------- | ------- | ------------------------------------------------------- |
-| 1   | Spot illustration with basic setup | 259–358 | `Read file_path=./illustration.md offset=259 limit=100` |
+| 1   | Spot illustration with basic setup | 263–362 | `Read file_path=./illustration.md offset=263 limit=100` |

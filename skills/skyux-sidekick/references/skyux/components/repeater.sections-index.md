@@ -21,10 +21,10 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | SkyRepeaterItemTitleComponent       | development | 154–161  | `Read file_path=./repeater.md offset=154 limit=8`   |
 | 6   | SkyRepeaterItemContentComponent     | development | 162–169  | `Read file_path=./repeater.md offset=162 limit=8`   |
 | 7   | SkyRepeaterItemContextMenuComponent | development | 170–177  | `Read file_path=./repeater.md offset=170 limit=8`   |
-| 8   | SkyRepeaterExpandModeType           | development | 178–183  | `Read file_path=./repeater.md offset=178 limit=6`   |
-| 9   | SkyRepeaterSelectionModeType        | development | 184–191  | `Read file_path=./repeater.md offset=184 limit=8`   |
-| 10  | SkyRepeaterHarness                  | testing     | 192–249  | `Read file_path=./repeater.md offset=192 limit=58`  |
-| 11  | SkyRepeaterHarnessFilters           | testing     | 250–265  | `Read file_path=./repeater.md offset=250 limit=16`  |
-| 12  | SkyRepeaterItemHarness              | testing     | 266–499  | `Read file_path=./repeater.md offset=266 limit=234` |
-| 13  | SkyRepeaterItemHarnessFilters       | testing     | 500–525  | `Read file_path=./repeater.md offset=500 limit=26`  |
-| 14  | Code Examples                       | examples    | 526–1302 | `Read file_path=./repeater.md offset=526 limit=777` |
+| 8   | SkyRepeaterExpandModeType           | development | 178–185  | `Read file_path=./repeater.md offset=178 limit=8`   |
+| 9   | SkyRepeaterSelectionModeType        | development | 186–195  | `Read file_path=./repeater.md offset=186 limit=10`  |
+| 10  | SkyRepeaterHarness                  | testing     | 196–253  | `Read file_path=./repeater.md offset=196 limit=58`  |
+| 11  | SkyRepeaterHarnessFilters           | testing     | 254–271  | `Read file_path=./repeater.md offset=254 limit=18`  |
+| 12  | SkyRepeaterItemHarness              | testing     | 272–505  | `Read file_path=./repeater.md offset=272 limit=234` |
+| 13  | SkyRepeaterItemHarnessFilters       | testing     | 506–533  | `Read file_path=./repeater.md offset=506 limit=28`  |
+| 14  | Code Examples                       | examples    | 534–1310 | `Read file_path=./repeater.md offset=534 limit=777` |

@@ -17,6 +17,6 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 1   | Installation                  | development | 10–19  | `Read file_path=./autonumeric.md offset=10 limit=10`  |
 | 2   | SkyAutonumericModule          | development | 20–25  | `Read file_path=./autonumeric.md offset=20 limit=6`   |
 | 3   | SkyAutonumericDirective       | development | 26–39  | `Read file_path=./autonumeric.md offset=26 limit=14`  |
-| 4   | SkyAutonumericOptions         | development | 40–47  | `Read file_path=./autonumeric.md offset=40 limit=8`   |
-| 5   | SkyAutonumericOptionsProvider | development | 48–63  | `Read file_path=./autonumeric.md offset=48 limit=16`  |
-| 6   | Code Examples                 | examples    | 64–287 | `Read file_path=./autonumeric.md offset=64 limit=224` |
+| 4   | SkyAutonumericOptions         | development | 40–49  | `Read file_path=./autonumeric.md offset=40 limit=10`  |
+| 5   | SkyAutonumericOptionsProvider | development | 50–65  | `Read file_path=./autonumeric.md offset=50 limit=16`  |
+| 6   | Code Examples                 | examples    | 66–289 | `Read file_path=./autonumeric.md offset=66 limit=224` |

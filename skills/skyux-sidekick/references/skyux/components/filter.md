@@ -295,6 +295,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFilterButtonHarness` instances.
 
+SkyFilterButtonHarnessFilters - TypeScript
+
     interface SkyFilterButtonHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -360,6 +362,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFilterInlineHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFilterInlineHarness` instances.
+
+SkyFilterInlineHarnessFilters - TypeScript
 
     interface SkyFilterInlineHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -471,6 +475,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFilterInlineItemHarness` instances.
 
+SkyFilterInlineItemHarnessFilters - TypeScript
+
     interface SkyFilterInlineItemHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -541,6 +547,8 @@ Warning: **Deprecated.** Use [filter bar](./filter-bar.md) instead.
 
 A set of criteria that can be used to filter a list of `SkyFilterSummaryHarness` instances.
 
+SkyFilterSummaryHarnessFilters - TypeScript
+
     interface SkyFilterSummaryHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -606,6 +614,8 @@ Type: Interface
 Warning: **Deprecated.** Use [filter bar](./filter-bar.md) instead.
 
 A set of criteria that can be used to filter a list of `SkyFilterSummaryItemHarness` instances.
+
+SkyFilterSummaryItemHarnessFilters - TypeScript
 
     interface SkyFilterSummaryItemHarnessFilters {
       dataSkyId?: string | RegExp;

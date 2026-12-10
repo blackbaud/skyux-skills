@@ -21,14 +21,14 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | Behavior and states                      | design      | 199–204 | `Read file_path=./button-classes.md offset=199 limit=6`  |
 | 6   | Content                                  | design      | 205–245 | `Read file_path=./button-classes.md offset=205 limit=41` |
 | 7   | Related information                      | design      | 246–260 | `Read file_path=./button-classes.md offset=246 limit=15` |
-| 8   | Installation                             | development | 261–269 | `Read file_path=./button-classes.md offset=261 limit=9`  |
-| 9   | Markup                                   | development | 270–280 | `Read file_path=./button-classes.md offset=270 limit=11` |
-| 10  | Accessible labels                        | development | 281–286 | `Read file_path=./button-classes.md offset=281 limit=6`  |
-| 11  | Primary buttons                          | development | 287–328 | `Read file_path=./button-classes.md offset=287 limit=42` |
-| 12  | Secondary buttons                        | development | 329–383 | `Read file_path=./button-classes.md offset=329 limit=55` |
-| 13  | Link buttons                             | development | 384–405 | `Read file_path=./button-classes.md offset=384 limit=22` |
-| 14  | Toolbar buttons                          | development | 406–449 | `Read file_path=./button-classes.md offset=406 limit=44` |
-| 15  | Borderless icon buttons                  | development | 450–463 | `Read file_path=./button-classes.md offset=450 limit=14` |
-| 16  | Prominent header borderless icon buttons | development | 464–481 | `Read file_path=./button-classes.md offset=464 limit=18` |
-| 17  | Inline link                              | development | 482–495 | `Read file_path=./button-classes.md offset=482 limit=14` |
-| 18  | Disabled buttons                         | development | 496–499 | `Read file_path=./button-classes.md offset=496 limit=4`  |
+| 8   | Installation                             | development | 261–271 | `Read file_path=./button-classes.md offset=261 limit=11` |
+| 9   | Markup                                   | development | 272–282 | `Read file_path=./button-classes.md offset=272 limit=11` |
+| 10  | Accessible labels                        | development | 283–288 | `Read file_path=./button-classes.md offset=283 limit=6`  |
+| 11  | Primary buttons                          | development | 289–338 | `Read file_path=./button-classes.md offset=289 limit=50` |
+| 12  | Secondary buttons                        | development | 339–403 | `Read file_path=./button-classes.md offset=339 limit=65` |
+| 13  | Link buttons                             | development | 404–429 | `Read file_path=./button-classes.md offset=404 limit=26` |
+| 14  | Toolbar buttons                          | development | 430–479 | `Read file_path=./button-classes.md offset=430 limit=50` |
+| 15  | Borderless icon buttons                  | development | 480–495 | `Read file_path=./button-classes.md offset=480 limit=16` |
+| 16  | Prominent header borderless icon buttons | development | 496–515 | `Read file_path=./button-classes.md offset=496 limit=20` |
+| 17  | Inline link                              | development | 516–531 | `Read file_path=./button-classes.md offset=516 limit=16` |
+| 18  | Disabled buttons                         | development | 532–535 | `Read file_path=./button-classes.md offset=532 limit=4`  |

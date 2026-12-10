@@ -270,7 +270,7 @@ Default: `"hex6"`
 
 #### `initialColor: string`
 
-The initial color to load in the colorpicker. Use a reactive or template-driven form to set this value. This property is deprecated. As an alternative, we recommend the `formControlName` property on reactive forms or `ngModel` on template-driven forms. See the demo for examples.
+The color that the reset button applies. When the form control has no value, the colorpicker displays this color, but the form control might not receive it until the user applies a color or selects the reset button. If your form needs a value before then, set it on the form control. If you do not set this property, the reset button returns the colorpicker to the first color that your app sets on the form control, or clears the colorpicker if your app has not set a color.
 
 #### `outputFormat: string`
 
@@ -293,6 +293,8 @@ Default: `"rgba"`
 Type: Interface
 
 Colors specified as a combination of cyan, magenta, yellow, and black.
+
+SkyColorpickerCmyk - TypeScript
 
     interface SkyColorpickerCmyk {
       cyan: number;
@@ -325,6 +327,8 @@ Type: Interface
 
 Colors specified as a combination of hue, saturation, and lightness with an alpha channel to set the opacity.
 
+SkyColorpickerHsla - TypeScript
+
     interface SkyColorpickerHsla {
       alpha: number;
       hue: number;
@@ -355,6 +359,8 @@ The saturation, which is a percentage value where 0 percent is a shade of gray a
 Type: Interface
 
 Colors specified as a combination of hue, saturation, and value with an alpha channel to set the opacity.
+
+SkyColorpickerHsva - TypeScript
 
     interface SkyColorpickerHsva {
       alpha: number;
@@ -387,6 +393,8 @@ Type: Interface
 
 Colors specified as a combination of red, green, and blue with an alpha channel to set the opacity.
 
+SkyColorpickerRgba - TypeScript
+
     interface SkyColorpickerRgba {
       alpha: number;
       blue: number;
@@ -417,6 +425,8 @@ The percentage of red.
 Type: Interface
 
 Describes the color that users select in the colorpicker.
+
+SkyColorpickerOutput - TypeScript
 
     interface SkyColorpickerOutput {
       cmyk: SkyColorpickerCmyk;
@@ -469,6 +479,8 @@ Type: Interface
 
 Indicates the color that users apply when they select Apply in the colorpicker.
 
+SkyColorpickerResult - TypeScript
+
     interface SkyColorpickerResult {
       color: SkyColorpickerOutput;
     }
@@ -485,6 +497,8 @@ Type: Interface
 
 Provides commands for the colorpicker through a message stream.
 
+SkyColorpickerMessage - TypeScript
+
     interface SkyColorpickerMessage {
       type?: SkyColorpickerMessageType;
     }
@@ -500,6 +514,8 @@ The message type.
 Type: Enumeration
 
 The commands to provide the colorpicker.
+
+SkyColorpickerMessageType - TypeScript
 
     enum SkyColorpickerMessageType {
       Close = 3,
@@ -702,6 +718,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyColorpickerHarness` instances.
 
+SkyColorpickerHarnessFilters - TypeScript
+
     interface SkyColorpickerHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -854,6 +872,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyColorpickerDropdownHarness` instances.
 
+SkyColorpickerDropdownHarnessFilters - TypeScript
+
     interface SkyColorpickerDropdownHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -905,6 +925,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFormErrorHarness`
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFormErrorHarness` instances.
+
+SkyFormErrorHarnessFilters - TypeScript
 
     interface SkyFormErrorHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -972,6 +994,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyIconHarness` that
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyIconHarness](./colorpicker.md#class_sky-icon-harness) instances.
+
+SkyIconHarnessFilters - TypeScript
 
     interface SkyIconHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -155,6 +155,8 @@ Sets the current section's required state based on the `isRequired` parameter. T
 
 Type: Interface
 
+SkySectionedFormMessage - TypeScript
+
     interface SkySectionedFormMessage {
       type: ShowTabs;
     }
@@ -166,6 +168,8 @@ Type: Interface
 ## SkySectionedFormMessageType
 
 Type: Enumeration
+
+SkySectionedFormMessageType - TypeScript
 
     enum SkySectionedFormMessageType {
       ShowTabs = 1,
@@ -263,6 +267,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySectionedFormHarness` instances.
 
+SkySectionedFormHarnessFilters - TypeScript
+
     interface SkySectionedFormHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -340,6 +346,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySectionedFormSect
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySectionedFormSectionHarness` instances.
+
+SkySectionedFormSectionHarnessFilters - TypeScript
 
     interface SkySectionedFormSectionHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -463,6 +471,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySectionedFormSect
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySectionedFormSectionContentHarness` instances.
+
+SkySectionedFormSectionContentHarnessFilters - TypeScript
 
     interface SkySectionedFormSectionContentHarnessFilters {
       dataSkyId?: string | RegExp;

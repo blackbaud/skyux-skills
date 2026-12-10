@@ -119,6 +119,8 @@ Type: Function Preview
 
 Validates that a signal forms field contains a valid email address. Apply inside a `form()` schema. Empty values pass; combine with Angular's `required` rule to require a value.
 
+skyEmail - TypeScript
+
     function skyEmail(path: SchemaPath<string | undefined, 1, TPathKind>): void
 
 ### Parameters

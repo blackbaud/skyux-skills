@@ -53,6 +53,8 @@ The number of items to display before truncating the list. If not supplied, all 
 
 Type: Type alias
 
+SkyTextExpandRepeaterListStyleType - TypeScript
+
     type SkyTextExpandRepeaterListStyleType = "unordered" | "ordered" | "unstyled"
 
 SKY UX test harnesses are built upon Angular CDK component harnesses. For more information see the [Angular CDK component harness documentation](https://material.angular.io/cdk/test-harnesses/overview).
@@ -116,6 +118,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyTextExpandRepeate
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTextExpandRepeaterHarness` instances.
+
+SkyTextExpandRepeaterHarnessFilters - TypeScript
 
     interface SkyTextExpandRepeaterHarnessFilters {
       dataSkyId?: string | RegExp;

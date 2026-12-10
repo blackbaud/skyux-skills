@@ -217,6 +217,8 @@ Default: `false`
 
 Type: Interface
 
+SkyPhoneFieldCountry - TypeScript
+
     interface SkyPhoneFieldCountry {
       dialCode?: string;
       exampleNumber?: string;
@@ -247,6 +249,8 @@ The name of the country.
 Type: Type alias
 
 Represents the format for validated phone numbers. `default` returns the national format for the default country, `national` returns the national format for all countries, and `international` returns the international format for all countries.
+
+SkyPhoneFieldNumberReturnFormat - TypeScript
 
     type SkyPhoneFieldNumberReturnFormat = "default" | "international" | "national"
 
@@ -333,6 +337,8 @@ These filters only work for standalone phone fields. For phone fields wrapped in
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyPhoneFieldHarness](./phone-field.md#class_sky-phone-field-harness) instances.
+
+SkyPhoneFieldHarnessFilters - TypeScript
 
     interface SkyPhoneFieldHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                 | Lines   | Read invocation                                   |
 | --- | ----------------------- | ------- | ------------------------------------------------- |
-| 1   | Search with basic setup | 250–465 | `Read file_path=./search.md offset=250 limit=216` |
+| 1   | Search with basic setup | 252–467 | `Read file_path=./search.md offset=252 limit=216` |

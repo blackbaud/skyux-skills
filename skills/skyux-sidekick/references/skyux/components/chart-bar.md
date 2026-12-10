@@ -474,6 +474,8 @@ Type: Type alias Preview
 
 The orientation of a bar chart's bars.
 
+SkyChartBarOrientation - TypeScript
+
     type SkyChartBarOrientation = "horizontal" | "vertical"
 
 ## SkyChartBarSeriesLayout
@@ -481,6 +483,8 @@ The orientation of a bar chart's bars.
 Type: Type alias Preview
 
 How a bar chart arranges the bars of multiple series within each category. `grouped` places the series' bars side by side; `stacked` accumulates the bars into a single bar per category. Neither has a visible effect when the chart has a single series.
+
+SkyChartBarSeriesLayout - TypeScript
 
     type SkyChartBarSeriesLayout = "grouped" | "stacked"
 
@@ -490,6 +494,8 @@ Type: Type alias Preview
 
 A single value plotted by a bar chart series: a number renders a standard bar measured from the value axis's baseline, a `[start, end]` tuple renders a floating bar spanning the two values, and `null` renders a gap.
 
+SkyChartBarSeriesValue - TypeScript
+
     type SkyChartBarSeriesValue = number | readonly [number, number] | null
 
 ## SkyChartDataPointClickArgs
@@ -497,6 +503,8 @@ A single value plotted by a bar chart series: a number renders a standard bar me
 Type: Interface Preview
 
 Describes the data point a user clicked, or activated with Enter or Space. `TValue` is the chart's series value type, such as `SkyChartBarSeriesValue`.
+
+SkyChartDataPointClickArgs - TypeScript
 
     interface SkyChartDataPointClickArgs {
       category: string | number;
@@ -534,6 +542,8 @@ Type: Type alias Preview
 
 The allowed heading levels for charts, corresponding to the semantic heading levels in HTML.
 
+SkyChartHeadingLevel - TypeScript
+
     type SkyChartHeadingLevel = 2 | 3 | 4 | 5
 
 ## SkyChartHeadingStyle
@@ -541,6 +551,8 @@ The allowed heading levels for charts, corresponding to the semantic heading lev
 Type: Type alias Preview
 
 The allowed heading styles for charts, corresponding to the font styles defined in the SKY UX design system.
+
+SkyChartHeadingStyle - TypeScript
 
     type SkyChartHeadingStyle = 2 | 3 | 4 | 5
 
@@ -550,6 +562,8 @@ Type: Type alias Preview
 
 How a chart formats its numeric values in axis labels, tooltips, and the data table. The `percent` format expects fractional values, so `0.25` displays as `25%`.
 
+SkyChartValueFormat - TypeScript
+
     type SkyChartValueFormat = "currency" | "number" | "percent"
 
 ## SkyChartValueScaleType
@@ -557,6 +571,8 @@ How a chart formats its numeric values in axis labels, tooltips, and the data ta
 Type: Type alias Preview
 
 The scale type for a chart value axis. Use `logarithmic` when values span several orders of magnitude; otherwise use the default `linear` scale. Note that the `logarithmic` scale cannot display zero or negative values.
+
+SkyChartValueScaleType - TypeScript
 
     type SkyChartValueScaleType = "linear" | "logarithmic"
 
@@ -645,6 +661,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyChartBarHarness` 
 Type: Interface Preview
 
 A set of criteria for filtering `SkyChartBarHarness` instances.
+
+SkyChartBarHarnessFilters - TypeScript
 
     interface SkyChartBarHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -836,6 +854,8 @@ Type: Interface Preview
 
 A set of criteria for filtering `SkyChartHarness` instances.
 
+SkyChartHarnessFilters - TypeScript
+
     interface SkyChartHarnessFilters {
       dataSkyId?: string | RegExp;
       headingText?: string | RegExp;
@@ -903,6 +923,8 @@ Type: Interface Preview
 
 A set of criteria for filtering `SkyChartDataPointHarness` instances.
 
+SkyChartDataPointHarnessFilters - TypeScript
+
     interface SkyChartDataPointHarnessFilters {
       category?: string | RegExp;
       seriesLabelText?: string | RegExp;
@@ -969,6 +991,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyChartLegendItemHa
 Type: Interface Preview
 
 A set of criteria for filtering `SkyChartLegendItemHarness` instances.
+
+SkyChartLegendItemHarnessFilters - TypeScript
 
     interface SkyChartLegendItemHarnessFilters {
       dataSkyId?: string | RegExp;

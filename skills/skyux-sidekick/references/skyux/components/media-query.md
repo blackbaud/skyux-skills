@@ -89,6 +89,8 @@ Warning: **Deprecated.** Use `SkyBreakpoint` instead.
 
 Represents all available media breakpoints.
 
+SkyMediaBreakpoints - TypeScript
+
     enum SkyMediaBreakpoints {
       lg = 4,
       md = 3,
@@ -122,6 +124,8 @@ Warning: **Deprecated.** Subscribe to the `breakpointChange` observable instead.
 
 The function that is called when the breakpoints change. It is called with a `SkyMediaBreakpoints` argument, which is an enum that represents the new breakpoint.
 
+SkyMediaQueryListener - TypeScript
+
     type SkyMediaQueryListener = (args: SkyMediaBreakpoints) => void
 
 ## SkyBreakpoint
@@ -129,6 +133,8 @@ The function that is called when the breakpoints change. It is called with a `Sk
 Type: Type alias
 
 The name of a viewport or container breakpoint.
+
+SkyBreakpoint - TypeScript
 
     type SkyBreakpoint = readonly ["xs", "sm", "md", "lg"]
 
@@ -139,6 +145,8 @@ SKY UX test harnesses are built upon Angular CDK component harnesses. For more i
 Type: Function
 
 Adds mocks to allow interactions with breakpoints in tests.
+
+provideSkyMediaQueryTesting - TypeScript
 
     function provideSkyMediaQueryTesting(): Provider[]
 

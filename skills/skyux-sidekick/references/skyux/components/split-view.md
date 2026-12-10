@@ -243,11 +243,15 @@ Specifies the footer to display in the split view's workspace panel. This compon
 
 Type: Type alias
 
+SkySplitViewDockType - TypeScript
+
     type SkySplitViewDockType = "none" | "fill"
 
 ## SkySplitViewMessage
 
 Type: Interface
+
+SkySplitViewMessage - TypeScript
 
     interface SkySplitViewMessage {
       type?: FocusWorkspace;
@@ -262,6 +266,8 @@ Sets the `SkySplitViewMessageType`.
 ## SkySplitViewMessageType
 
 Type: Enumeration
+
+SkySplitViewMessageType - TypeScript
 
     enum SkySplitViewMessageType {
       FocusWorkspace = 0,
@@ -358,6 +364,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySplitViewHarness`
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkySplitViewHarness](./split-view.md#class_sky-split-view-harness) instances.
+
+SkySplitViewHarnessFilters - TypeScript
 
     interface SkySplitViewHarnessFilters {
       dataSkyId?: string | RegExp;

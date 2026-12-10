@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                         | Lines    | Read invocation                                   |
 | --- | ------------------------------- | -------- | ------------------------------------------------- |
-| 1   | Flyout with basic setup         | 694–840  | `Read file_path=./flyout.md offset=694 limit=147` |
-| 2   | Flyouts with customized headers | 841–1095 | `Read file_path=./flyout.md offset=841 limit=255` |
+| 1   | Flyout with basic setup         | 702–848  | `Read file_path=./flyout.md offset=702 limit=147` |
+| 2   | Flyouts with customized headers | 849–1103 | `Read file_path=./flyout.md offset=849 limit=255` |

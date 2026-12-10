@@ -21,7 +21,7 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | Installation                  | development | 78–87   | `Read file_path=./toggle-switch.md offset=78 limit=10`   |
 | 6   | SkyToggleSwitchModule         | development | 88–93   | `Read file_path=./toggle-switch.md offset=88 limit=6`    |
 | 7   | SkyToggleSwitchComponent      | development | 94–153  | `Read file_path=./toggle-switch.md offset=94 limit=60`   |
-| 8   | SkyToggleSwitchChange         | development | 154–169 | `Read file_path=./toggle-switch.md offset=154 limit=16`  |
-| 9   | SkyToggleSwitchHarness        | testing     | 170–287 | `Read file_path=./toggle-switch.md offset=170 limit=118` |
-| 10  | SkyToggleSwitchHarnessFilters | testing     | 288–303 | `Read file_path=./toggle-switch.md offset=288 limit=16`  |
-| 11  | Code Examples                 | examples    | 304–518 | `Read file_path=./toggle-switch.md offset=304 limit=215` |
+| 8   | SkyToggleSwitchChange         | development | 154–171 | `Read file_path=./toggle-switch.md offset=154 limit=18`  |
+| 9   | SkyToggleSwitchHarness        | testing     | 172–289 | `Read file_path=./toggle-switch.md offset=172 limit=118` |
+| 10  | SkyToggleSwitchHarnessFilters | testing     | 290–307 | `Read file_path=./toggle-switch.md offset=290 limit=18`  |
+| 11  | Code Examples                 | examples    | 308–522 | `Read file_path=./toggle-switch.md offset=308 limit=215` |

@@ -461,11 +461,15 @@ The error message to display.
 
 Type: Type alias
 
+SkyRadioGroupHeadingLevel - TypeScript
+
     type SkyRadioGroupHeadingLevel = 3 | 4 | 5
 
 ## SkyRadioGroupHeadingStyle
 
 Type: Type alias
+
+SkyRadioGroupHeadingStyle - TypeScript
 
     type SkyRadioGroupHeadingStyle = 3 | 4 | 5
 
@@ -475,6 +479,8 @@ Type: Type alias
 
 Warning: **Deprecated.** radioType is no longer supported
 
+SkyRadioType - TypeScript
+
     type SkyRadioType = "danger" | "info" | "success" | "warning"
 
 ## SkyRadioChange
@@ -482,6 +488,8 @@ Warning: **Deprecated.** radioType is no longer supported
 Type: Interface
 
 Fires when users select a radio button.
+
+SkyRadioChange - TypeScript
 
     interface SkyRadioChange {
       value: any;
@@ -655,6 +663,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyRadioGroupHarness` instances.
 
+SkyRadioGroupHarnessFilters - TypeScript
+
     interface SkyRadioGroupHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -813,6 +823,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyRadioHarness` instances.
 
+SkyRadioHarnessFilters - TypeScript
+
     interface SkyRadioHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -864,6 +876,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFormErrorHarness`
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFormErrorHarness` instances.
+
+SkyFormErrorHarnessFilters - TypeScript
 
     interface SkyFormErrorHarnessFilters {
       dataSkyId?: string | RegExp;

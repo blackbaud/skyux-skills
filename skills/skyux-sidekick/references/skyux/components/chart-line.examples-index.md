@@ -12,11 +12,11 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                                  | Lines     | Read invocation                                        |
 | --- | -------------------------------------------------------- | --------- | ------------------------------------------------------ |
-| 1   | Basic line chart                                         | 981–1068  | `Read file_path=./chart-line.md offset=981 limit=88`   |
-| 2   | Line chart with asynchronously loaded data               | 1069–1254 | `Read file_path=./chart-line.md offset=1069 limit=186` |
-| 3   | Line chart with multiple series                          | 1255–1343 | `Read file_path=./chart-line.md offset=1255 limit=89`  |
-| 4   | Line chart with an emphasized series                     | 1344–1439 | `Read file_path=./chart-line.md offset=1344 limit=96`  |
-| 5   | Line chart with gaps for missing values                  | 1440–1548 | `Read file_path=./chart-line.md offset=1440 limit=109` |
-| 6   | Line chart with a time axis                              | 1549–1675 | `Read file_path=./chart-line.md offset=1549 limit=127` |
-| 7   | Line chart value formats (number, currency, and percent) | 1676–1828 | `Read file_path=./chart-line.md offset=1676 limit=153` |
-| 8   | Line chart with clickable data points                    | 1829–1952 | `Read file_path=./chart-line.md offset=1829 limit=124` |
+| 1   | Basic line chart                                         | 1003–1090 | `Read file_path=./chart-line.md offset=1003 limit=88`  |
+| 2   | Line chart with asynchronously loaded data               | 1091–1276 | `Read file_path=./chart-line.md offset=1091 limit=186` |
+| 3   | Line chart with multiple series                          | 1277–1365 | `Read file_path=./chart-line.md offset=1277 limit=89`  |
+| 4   | Line chart with an emphasized series                     | 1366–1461 | `Read file_path=./chart-line.md offset=1366 limit=96`  |
+| 5   | Line chart with gaps for missing values                  | 1462–1570 | `Read file_path=./chart-line.md offset=1462 limit=109` |
+| 6   | Line chart with a time axis                              | 1571–1697 | `Read file_path=./chart-line.md offset=1571 limit=127` |
+| 7   | Line chart value formats (number, currency, and percent) | 1698–1850 | `Read file_path=./chart-line.md offset=1698 limit=153` |
+| 8   | Line chart with clickable data points                    | 1851–1974 | `Read file_path=./chart-line.md offset=1851 limit=124` |

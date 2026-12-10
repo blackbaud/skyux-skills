@@ -200,6 +200,8 @@ Specifies a value to display in larger, bold text.
 
 Type: Type alias
 
+SkyKeyInfoLayoutType - TypeScript
+
     type SkyKeyInfoLayoutType = "horizontal" | "vertical"
 
 SKY UX test harnesses are built upon Angular CDK component harnesses. For more information see the [Angular CDK component harness documentation](https://material.angular.io/cdk/test-harnesses/overview).
@@ -279,6 +281,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyKeyInfoHarness` t
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyKeyInfoHarness](./key-info.md#class_sky-key-info-harness) instances.
+
+SkyKeyInfoHarnessFilters - TypeScript
 
     interface SkyKeyInfoHarnessFilters {
       dataSkyId?: string | RegExp;

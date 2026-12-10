@@ -269,6 +269,8 @@ Type: Interface
 
 Specifies changes in the datepicker calendar.
 
+SkyDatepickerCalendarChange - TypeScript
+
     interface SkyDatepickerCalendarChange {
       customDates?: Observable<SkyDatepickerCustomDate[]>;
       endDate: Date;
@@ -326,6 +328,8 @@ Default: `0`
 Type: Interface
 
 The configuration for a custom date.
+
+SkyDatepickerCustomDate - TypeScript
 
     interface SkyDatepickerCustomDate {
       date: Date;
@@ -414,6 +418,8 @@ Default: `false`
 
 Type: Interface
 
+SkyFuzzyDate - TypeScript
+
     interface SkyFuzzyDate {
       day?: number;
       month?: number;
@@ -497,6 +503,8 @@ These filters only work for standalone datepickers. For datepickers wrapped insi
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDatepickerHarness` instances.
+
+SkyDatepickerFilters - TypeScript
 
     interface SkyDatepickerFilters {
       dataSkyId?: string | RegExp;
@@ -723,6 +731,8 @@ Gets the long date value of the currently selected calendar item.
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDatepickerCalendarHarness` instances.
+
+SkyDatepickerCalendarHarnessFilters - TypeScript
 
     interface SkyDatepickerCalendarHarnessFilters {}
 

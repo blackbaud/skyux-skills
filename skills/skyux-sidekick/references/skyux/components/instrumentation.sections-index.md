@@ -16,11 +16,11 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | --- | ------------------------------------ | ----------- | ------- | ---------------------------------------------------------- |
 | 1   | Installation                         | development | 14–23   | `Read file_path=./instrumentation.md offset=14 limit=10`   |
 | 2   | SkyInstrumentationContext            | development | 24–37   | `Read file_path=./instrumentation.md offset=24 limit=14`   |
-| 3   | SkyInstrumentationContextValue       | development | 38–63   | `Read file_path=./instrumentation.md offset=38 limit=26`   |
-| 4   | provideSkyInstrumentationListener    | development | 64–75   | `Read file_path=./instrumentation.md offset=64 limit=12`   |
-| 5   | SkyInstrumentationListener           | development | 76–91   | `Read file_path=./instrumentation.md offset=76 limit=16`   |
-| 6   | SkyInstrumentationEvent              | development | 92–117  | `Read file_path=./instrumentation.md offset=92 limit=26`   |
-| 7   | provideSkyInstrumentationContextFrom | development | 118–131 | `Read file_path=./instrumentation.md offset=118 limit=14`  |
-| 8   | provideSkyInstrumentationTesting     | development | 132–139 | `Read file_path=./instrumentation.md offset=132 limit=8`   |
-| 9   | SkyInstrumentationTestingController  | testing     | 140–179 | `Read file_path=./instrumentation.md offset=140 limit=40`  |
-| 10  | Code Examples                        | examples    | 180–498 | `Read file_path=./instrumentation.md offset=180 limit=319` |
+| 3   | SkyInstrumentationContextValue       | development | 38–65   | `Read file_path=./instrumentation.md offset=38 limit=28`   |
+| 4   | provideSkyInstrumentationListener    | development | 66–79   | `Read file_path=./instrumentation.md offset=66 limit=14`   |
+| 5   | SkyInstrumentationListener           | development | 80–97   | `Read file_path=./instrumentation.md offset=80 limit=18`   |
+| 6   | SkyInstrumentationEvent              | development | 98–125  | `Read file_path=./instrumentation.md offset=98 limit=28`   |
+| 7   | provideSkyInstrumentationContextFrom | development | 126–141 | `Read file_path=./instrumentation.md offset=126 limit=16`  |
+| 8   | provideSkyInstrumentationTesting     | development | 142–151 | `Read file_path=./instrumentation.md offset=142 limit=10`  |
+| 9   | SkyInstrumentationTestingController  | testing     | 152–191 | `Read file_path=./instrumentation.md offset=152 limit=40`  |
+| 10  | Code Examples                        | examples    | 192–510 | `Read file_path=./instrumentation.md offset=192 limit=319` |

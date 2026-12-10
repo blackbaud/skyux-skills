@@ -1805,11 +1805,15 @@ The icon variant. If the variant doesn't exist for the specified icon, the norma
 
 Type: Type alias
 
+SkyIconVariantType - TypeScript
+
     type SkyIconVariantType = "line" | "solid"
 
 ## SkyIconSize
 
 Type: Type alias
+
+SkyIconSize - TypeScript
 
     type SkyIconSize = "xxxs" | "xxs" | "xs" | "s" | "m" | "l" | "xl" | "xxl" | "xxxl"
 
@@ -1866,6 +1870,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyIconHarness` that
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyIconHarness](./icon.md#class_sky-icon-harness) instances.
+
+SkyIconHarnessFilters - TypeScript
 
     interface SkyIconHarnessFilters {
       dataSkyId?: string | RegExp;

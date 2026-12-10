@@ -451,6 +451,8 @@ Type: Interface
 
 Fires when users select or deselect the checkbox.
 
+SkyCheckboxChange - TypeScript
+
     interface SkyCheckboxChange {
       checked?: boolean;
     }
@@ -465,11 +467,15 @@ The value from the checkbox component.
 
 Type: Type alias
 
+SkyCheckboxGroupHeadingLevel - TypeScript
+
     type SkyCheckboxGroupHeadingLevel = 3 | 4 | 5
 
 ## SkyCheckboxGroupHeadingStyle
 
 Type: Type alias
+
+SkyCheckboxGroupHeadingStyle - TypeScript
 
     type SkyCheckboxGroupHeadingStyle = 3 | 4 | 5
 
@@ -675,6 +681,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyCheckboxHarness` instances.
 
+SkyCheckboxHarnessFilters - TypeScript
+
     interface SkyCheckboxHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -838,6 +846,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyCheckboxGroupHarn
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyCheckboxGroupHarness` instances.
+
+SkyCheckboxGroupHarnessFilters - TypeScript
 
     interface SkyCheckboxGroupHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -269,6 +269,8 @@ The error message to display.
 
 Type: Interface
 
+SkyTextEditorFont - TypeScript
+
     interface SkyTextEditorFont {
       name: string;
       value: string;
@@ -288,17 +290,23 @@ The CSS `font-family` value for the font.
 
 Type: Type alias
 
+SkyTextEditorLinkWindowOptionsType - TypeScript
+
     type SkyTextEditorLinkWindowOptionsType = "new" | "existing"
 
 ## SkyTextEditorMenuType
 
 Type: Type alias
 
+SkyTextEditorMenuType - TypeScript
+
     type SkyTextEditorMenuType = "edit" | "format" | "merge-field"
 
 ## SkyTextEditorStyleState
 
 Type: Interface
+
+SkyTextEditorStyleState - TypeScript
 
     interface SkyTextEditorStyleState {
       backColor: string;
@@ -349,6 +357,8 @@ Whether to underline text.
 
 Type: Interface
 
+SkyTextEditorMergeField - TypeScript
+
     interface SkyTextEditorMergeField {
       id: string;
       name: string;
@@ -372,6 +382,8 @@ The `src` attribute for a preview image to represent the merge field in the text
 ## SkyTextEditorToolbarActionType
 
 Type: Type alias
+
+SkyTextEditorToolbarActionType - TypeScript
 
     type SkyTextEditorToolbarActionType = "font-family" | "font-size" | "font-style" | "color" | "list" | "alignment" | "indentation" | "undo-redo" | "link"
 

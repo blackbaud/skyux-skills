@@ -23,8 +23,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 7   | Related information       | design      | 246–260 | `Read file_path=./button-component.md offset=246 limit=15`  |
 | 8   | Installation              | development | 261–270 | `Read file_path=./button-component.md offset=261 limit=10`  |
 | 9   | SkyButton                 | development | 271–352 | `Read file_path=./button-component.md offset=271 limit=82`  |
-| 10  | SkyButtonPermalink        | development | 353–378 | `Read file_path=./button-component.md offset=353 limit=26`  |
-| 11  | SkyButtonStyle            | development | 379–386 | `Read file_path=./button-component.md offset=379 limit=8`   |
-| 12  | SkyButtonType             | development | 387–396 | `Read file_path=./button-component.md offset=387 limit=10`  |
-| 13  | SkyButtonHarness          | testing     | 397–554 | `Read file_path=./button-component.md offset=397 limit=158` |
-| 14  | SkyButtonHarnessFilters   | testing     | 555–570 | `Read file_path=./button-component.md offset=555 limit=16`  |
+| 10  | SkyButtonPermalink        | development | 353–380 | `Read file_path=./button-component.md offset=353 limit=28`  |
+| 11  | SkyButtonStyle            | development | 381–390 | `Read file_path=./button-component.md offset=381 limit=10`  |
+| 12  | SkyButtonType             | development | 391–402 | `Read file_path=./button-component.md offset=391 limit=12`  |
+| 13  | SkyButtonHarness          | testing     | 403–560 | `Read file_path=./button-component.md offset=403 limit=158` |
+| 14  | SkyButtonHarnessFilters   | testing     | 561–578 | `Read file_path=./button-component.md offset=561 limit=18`  |

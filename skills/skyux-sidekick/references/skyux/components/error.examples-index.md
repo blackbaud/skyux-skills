@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                            | Lines   | Read invocation                                 |
 | --- | ---------------------------------- | ------- | ----------------------------------------------- |
-| 1   | Embed error within the page markup | 541–616 | `Read file_path=./error.md offset=541 limit=76` |
-| 2   | Show an error inside a modal       | 617–653 | `Read file_path=./error.md offset=617 limit=37` |
+| 1   | Embed error within the page markup | 545–620 | `Read file_path=./error.md offset=545 limit=76` |
+| 2   | Show an error inside a modal       | 621–657 | `Read file_path=./error.md offset=621 limit=37` |

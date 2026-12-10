@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                | Lines   | Read invocation                                  |
 | --- | ---------------------- | ------- | ------------------------------------------------ |
-| 1   | Label with basic setup | 326–475 | `Read file_path=./label.md offset=326 limit=150` |
+| 1   | Label with basic setup | 332–481 | `Read file_path=./label.md offset=332 limit=150` |

@@ -18,5 +18,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 2   | SkyNumericModule  | development | 20–25   | `Read file_path=./numeric.md offset=20 limit=6`    |
 | 3   | SkyNumericPipe    | development | 26–49   | `Read file_path=./numeric.md offset=26 limit=24`   |
 | 4   | SkyNumericService | development | 50–73   | `Read file_path=./numeric.md offset=50 limit=24`   |
-| 5   | SkyNumericOptions | development | 74–129  | `Read file_path=./numeric.md offset=74 limit=56`   |
-| 6   | Code Examples     | examples    | 130–249 | `Read file_path=./numeric.md offset=130 limit=120` |
+| 5   | SkyNumericOptions | development | 74–131  | `Read file_path=./numeric.md offset=74 limit=58`   |
+| 6   | Code Examples     | examples    | 132–251 | `Read file_path=./numeric.md offset=132 limit=120` |

@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                               | Lines   | Read invocation                                      |
 | --- | ------------------------------------- | ------- | ---------------------------------------------------- |
-| 1   | Customer testimonial with attribution | 165–231 | `Read file_path=./blockquote.md offset=165 limit=67` |
+| 1   | Customer testimonial with attribution | 167–233 | `Read file_path=./blockquote.md offset=167 limit=67` |

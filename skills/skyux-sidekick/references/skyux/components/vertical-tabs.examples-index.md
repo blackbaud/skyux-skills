@@ -12,7 +12,7 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                       | Lines     | Read invocation                                           |
 | --- | --------------------------------------------- | --------- | --------------------------------------------------------- |
-| 1   | Vertical tabs with basic setup                | 760–848   | `Read file_path=./vertical-tabs.md offset=760 limit=89`   |
-| 2   | Vertical tabs with grouped tabs               | 849–1016  | `Read file_path=./vertical-tabs.md offset=849 limit=168`  |
-| 3   | Vertical tabs with layout options             | 1017–1105 | `Read file_path=./vertical-tabs.md offset=1017 limit=89`  |
-| 4   | Vertical tabs with grouped and ungrouped tabs | 1106–1276 | `Read file_path=./vertical-tabs.md offset=1106 limit=171` |
+| 1   | Vertical tabs with basic setup                | 770–858   | `Read file_path=./vertical-tabs.md offset=770 limit=89`   |
+| 2   | Vertical tabs with grouped tabs               | 859–1026  | `Read file_path=./vertical-tabs.md offset=859 limit=168`  |
+| 3   | Vertical tabs with layout options             | 1027–1115 | `Read file_path=./vertical-tabs.md offset=1027 limit=89`  |
+| 4   | Vertical tabs with grouped and ungrouped tabs | 1116–1286 | `Read file_path=./vertical-tabs.md offset=1116 limit=171` |

@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                    | Lines   | Read invocation                                        |
 | --- | ------------------------------------------ | ------- | ------------------------------------------------------ |
-| 1   | Infinite scroll with back to top directive | 144–401 | `Read file_path=./back-to-top.md offset=144 limit=258` |
-| 2   | Repeater with back to top directive        | 402–597 | `Read file_path=./back-to-top.md offset=402 limit=196` |
+| 1   | Infinite scroll with back to top directive | 150–407 | `Read file_path=./back-to-top.md offset=150 limit=258` |
+| 2   | Repeater with back to top directive        | 408–603 | `Read file_path=./back-to-top.md offset=408 limit=196` |

@@ -12,8 +12,8 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                           | Lines   | Read invocation                                             |
 | --- | --------------------------------- | ------- | ----------------------------------------------------------- |
-| 1   | Horizontal mode                   | 346–445 | `Read file_path=./description-list.md offset=346 limit=100` |
-| 2   | Vertical mode                     | 446–545 | `Read file_path=./description-list.md offset=446 limit=100` |
-| 3   | Long-description mode             | 546–638 | `Read file_path=./description-list.md offset=546 limit=93`  |
-| 4   | Description list with inline help | 639–750 | `Read file_path=./description-list.md offset=639 limit=112` |
-| 5   | Description list with help key    | 751–853 | `Read file_path=./description-list.md offset=751 limit=103` |
+| 1   | Horizontal mode                   | 350–449 | `Read file_path=./description-list.md offset=350 limit=100` |
+| 2   | Vertical mode                     | 450–549 | `Read file_path=./description-list.md offset=450 limit=100` |
+| 3   | Long-description mode             | 550–642 | `Read file_path=./description-list.md offset=550 limit=93`  |
+| 4   | Description list with inline help | 643–754 | `Read file_path=./description-list.md offset=643 limit=112` |
+| 5   | Description list with help key    | 755–857 | `Read file_path=./description-list.md offset=755 limit=103` |

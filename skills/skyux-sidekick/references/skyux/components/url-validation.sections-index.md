@@ -18,7 +18,7 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 2   | Installation              | development | 16–25   | `Read file_path=./url-validation.md offset=16 limit=10`   |
 | 3   | SkyUrlValidationModule    | development | 26–31   | `Read file_path=./url-validation.md offset=26 limit=6`    |
 | 4   | SkyUrlValidationDirective | development | 32–45   | `Read file_path=./url-validation.md offset=32 limit=14`   |
-| 5   | SkyUrlValidationOptions   | development | 46–61   | `Read file_path=./url-validation.md offset=46 limit=16`   |
-| 6   | SkyValidators             | development | 62–91   | `Read file_path=./url-validation.md offset=62 limit=30`   |
-| 7   | skyUrl                    | development | 92–105  | `Read file_path=./url-validation.md offset=92 limit=14`   |
-| 8   | Code Examples             | examples    | 106–208 | `Read file_path=./url-validation.md offset=106 limit=103` |
+| 5   | SkyUrlValidationOptions   | development | 46–63   | `Read file_path=./url-validation.md offset=46 limit=18`   |
+| 6   | SkyValidators             | development | 64–93   | `Read file_path=./url-validation.md offset=64 limit=30`   |
+| 7   | skyUrl                    | development | 94–109  | `Read file_path=./url-validation.md offset=94 limit=16`   |
+| 8   | Code Examples             | examples    | 110–212 | `Read file_path=./url-validation.md offset=110 limit=103` |

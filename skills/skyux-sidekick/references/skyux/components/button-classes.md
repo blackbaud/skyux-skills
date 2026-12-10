@@ -262,6 +262,8 @@ This guidance applies to button labels and also to the headings on the pages or 
 
 To use button styles, add the following to the `build` architect in the application's `angular.json` file:
 
+angular.json - JavaScript
+
     "styles": [
           "@skyux/theme/css/sky.css",
           "@skyux/theme/css/themes/modern/styles.css"
@@ -290,6 +292,8 @@ Icon-only buttons must also include `aria-label` attributes with text label valu
 
 Label only
 
+Label-only primary button - HTML
+
     <button
       type="button"
       class="sky-btn sky-btn-primary"
@@ -298,6 +302,8 @@ Label only
     </button>
 
 Label and icon
+
+Label-and-icon primary button - HTML
 
     <button
       type="button"
@@ -309,6 +315,8 @@ Label and icon
 
 Icon only
 
+Icon-only primary button - HTML
+
     <button
       type="button"
       class="sky-btn sky-btn-primary"
@@ -318,6 +326,8 @@ Icon only
     </button>
 
 Block
+
+Block primary button - HTML
 
     <button
       type="button"
@@ -332,6 +342,8 @@ Block
 
 Label only
 
+Label-only secondary button - HTML
+
     <button
       type="button"
       class="sky-btn sky-btn-default"
@@ -340,6 +352,8 @@ Label only
     </button>
 
 Label and icon
+
+Label-and-icon secondary button - HTML
 
     <button
       type="button"
@@ -351,6 +365,8 @@ Label and icon
 
 Icon only
 
+Icon-only secondary button - HTML
+
     <button
       type="button"
       class="sky-btn sky-btn-default"
@@ -361,6 +377,8 @@ Icon only
 
 Block
 
+Block secondary button - HTML
+
     <button
     type="button"
     class="sky-btn sky-btn-default sky-btn-block"
@@ -369,6 +387,8 @@ Block
     </button>
 
 Block logo
+
+Block logo secondary button - HTML
 
     <button
       type="button"
@@ -387,6 +407,8 @@ The `sky-btn sky-btn-link` classes style link buttons.
 
 Label only
 
+Label-only link button - HTML
+
     <button
       type="button"
       class="sky-btn sky-btn-link"
@@ -395,6 +417,8 @@ Label only
     </button>
 
 Label and icon
+
+Label-and-icon link button - HTML
 
     <button
       type="button"
@@ -409,6 +433,8 @@ Label and icon
 
 Label only
 
+Label-only toolbar button - HTML
+
     <sky-toolbar>
       <sky-toolbar-item>
         <button
@@ -422,6 +448,8 @@ Label only
 
 Label and icon
 
+Label-and-icon toolbar button - HTML
+
     <sky-toolbar>
       <sky-toolbar-item>
         <button
@@ -434,6 +462,8 @@ Label and icon
     </sky-toolbar>
 
 Icon only
+
+Icon-only toolbar button - HTML
 
     <sky-toolbar>
       <sky-toolbar-item>
@@ -453,6 +483,8 @@ Icon only
 
 Icon only
 
+Icon-only borderless icon button - HTML
+
     <button
       type="button"
       class="sky-btn sky-btn-icon-borderless"
@@ -466,6 +498,8 @@ Icon only
 `sky-btn sky-btn-icon-borderless-on_prominent` classes style borderless icon buttons that sit on the [prominent container header background](../design/styles/color.md). Use them for actions in the headers of containers that display tools alongside the main page content, such as chat panels, WYSIWYG editors, and help files. Always provide an `aria-label` attribute to support assistive technology users.
 
 Icon only
+
+Icon-only prominent header borderless icon button - HTML
 
     <div
       class="sky-theme-color-background-container-header-prominent sky-theme-border-container-header-prominent"
@@ -486,6 +520,8 @@ Icon only
 Label only
 
 Inline link
+
+Label-only inline link - HTML
 
     <a
       class="sky-btn sky-btn-link-inline"

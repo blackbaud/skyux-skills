@@ -179,11 +179,15 @@ Wraps a dropdown menu or a single button in a context menu to display actions th
 
 Type: Type alias
 
+SkyRepeaterExpandModeType - TypeScript
+
     type SkyRepeaterExpandModeType = "single" | "multiple" | "none"
 
 ## SkyRepeaterSelectionModeType
 
 Type: Type alias
+
+SkyRepeaterSelectionModeType - TypeScript
 
     type SkyRepeaterSelectionModeType = "none" | "single" | "multiple"
 
@@ -252,6 +256,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyRepeaterHarness` 
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyRepeaterHarness` instances.
+
+SkyRepeaterHarnessFilters - TypeScript
 
     interface SkyRepeaterHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -502,6 +508,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyRepeaterItemHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyRepeaterItemHarness` instances.
+
+SkyRepeaterItemHarnessFilters - TypeScript
 
     interface SkyRepeaterItemHarnessFilters {
       contentText?: string | RegExp;

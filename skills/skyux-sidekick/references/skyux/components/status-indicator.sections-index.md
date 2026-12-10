@@ -21,8 +21,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | Installation                     | development | 294–303 | `Read file_path=./status-indicator.md offset=294 limit=10`  |
 | 6   | SkyStatusIndicatorModule         | development | 304–309 | `Read file_path=./status-indicator.md offset=304 limit=6`   |
 | 7   | SkyStatusIndicatorComponent      | development | 310–347 | `Read file_path=./status-indicator.md offset=310 limit=38`  |
-| 8   | SkyIndicatorDescriptionType      | development | 348–353 | `Read file_path=./status-indicator.md offset=348 limit=6`   |
-| 9   | SkyIndicatorIconType             | development | 354–361 | `Read file_path=./status-indicator.md offset=354 limit=8`   |
-| 10  | SkyStatusIndicatorHarness        | testing     | 362–439 | `Read file_path=./status-indicator.md offset=362 limit=78`  |
-| 11  | SkyStatusIndicatorHarnessFilters | testing     | 440–455 | `Read file_path=./status-indicator.md offset=440 limit=16`  |
-| 12  | Code Examples                    | examples    | 456–752 | `Read file_path=./status-indicator.md offset=456 limit=297` |
+| 8   | SkyIndicatorDescriptionType      | development | 348–355 | `Read file_path=./status-indicator.md offset=348 limit=8`   |
+| 9   | SkyIndicatorIconType             | development | 356–365 | `Read file_path=./status-indicator.md offset=356 limit=10`  |
+| 10  | SkyStatusIndicatorHarness        | testing     | 366–443 | `Read file_path=./status-indicator.md offset=366 limit=78`  |
+| 11  | SkyStatusIndicatorHarnessFilters | testing     | 444–461 | `Read file_path=./status-indicator.md offset=444 limit=18`  |
+| 12  | Code Examples                    | examples    | 462–758 | `Read file_path=./status-indicator.md offset=462 limit=297` |

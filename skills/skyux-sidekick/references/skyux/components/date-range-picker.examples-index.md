@@ -12,6 +12,6 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                  | Lines     | Read invocation                                               |
 | --- | ---------------------------------------- | --------- | ------------------------------------------------------------- |
-| 1   | Date range picker with basic setup       | 826–975   | `Read file_path=./date-range-picker.md offset=826 limit=150`  |
-| 2   | Date range picker with help key          | 976–1091  | `Read file_path=./date-range-picker.md offset=976 limit=116`  |
-| 3   | Date range picker with custom calculator | 1092–1356 | `Read file_path=./date-range-picker.md offset=1092 limit=265` |
+| 1   | Date range picker with basic setup       | 844–993   | `Read file_path=./date-range-picker.md offset=844 limit=150`  |
+| 2   | Date range picker with help key          | 994–1109  | `Read file_path=./date-range-picker.md offset=994 limit=116`  |
+| 3   | Date range picker with custom calculator | 1110–1374 | `Read file_path=./date-range-picker.md offset=1110 limit=265` |

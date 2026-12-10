@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                      | Lines   | Read invocation                                        |
 | --- | ---------------------------- | ------- | ------------------------------------------------------ |
-| 1   | Phone field with basic setup | 419–586 | `Read file_path=./phone-field.md offset=419 limit=168` |
+| 1   | Phone field with basic setup | 425–592 | `Read file_path=./phone-field.md offset=425 limit=168` |

@@ -20,5 +20,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 4   | SkyWaitComponent      | development | 38–69   | `Read file_path=./wait.md offset=38 limit=32`   |
 | 5   | SkyWaitService        | development | 70–141  | `Read file_path=./wait.md offset=70 limit=72`   |
 | 6   | SkyWaitHarness        | testing     | 142–195 | `Read file_path=./wait.md offset=142 limit=54`  |
-| 7   | SkyWaitHarnessFilters | testing     | 196–216 | `Read file_path=./wait.md offset=196 limit=21`  |
-| 8   | Code Examples         | examples    | 217–427 | `Read file_path=./wait.md offset=217 limit=211` |
+| 7   | SkyWaitHarnessFilters | testing     | 196–218 | `Read file_path=./wait.md offset=196 limit=23`  |
+| 8   | Code Examples         | examples    | 219–429 | `Read file_path=./wait.md offset=219 limit=211` |

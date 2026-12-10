@@ -103,6 +103,8 @@ Type: Interface
 
 Specifies the configuration options to set up a toast.
 
+SkyToastConfig - TypeScript
+
     interface SkyToastConfig {
       autoClose?: boolean;
       type?: SkyToastType;
@@ -121,6 +123,8 @@ The `SkyToastType` type that determines the color and icon for the toast. This p
 ## SkyToastType
 
 Type: Enumeration
+
+SkyToastType - TypeScript
 
     enum SkyToastType {
       Danger = 0,
@@ -182,6 +186,8 @@ Order in which toasts should appear in the page's toast container.
 ## SkyToastDisplayDirection
 
 Type: Enumeration
+
+SkyToastDisplayDirection - TypeScript
 
     enum SkyToastDisplayDirection {
       NewestOnTop = 1,
@@ -359,6 +365,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyToastHarness` tha
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyToastHarness` instances.
+
+SkyToastHarnessFilters - TypeScript
 
     interface SkyToastHarnessFilters {
       message?: string;

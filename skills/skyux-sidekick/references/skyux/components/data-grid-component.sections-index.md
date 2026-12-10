@@ -26,10 +26,10 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 10  | Data manager directive       | development | 220–229  | `Read file_path=./data-grid-component.md offset=220 limit=10`   |
 | 11  | SkyDataGrid                  | development | 230–355  | `Read file_path=./data-grid-component.md offset=230 limit=126`  |
 | 12  | SkyDataGridColumn            | development | 356–449  | `Read file_path=./data-grid-component.md offset=356 limit=94`   |
-| 13  | SkyDataGridDockType          | development | 450–457  | `Read file_path=./data-grid-component.md offset=450 limit=8`    |
-| 14  | SkyDataGridRowDeleteArgs     | development | 458–473  | `Read file_path=./data-grid-component.md offset=458 limit=16`   |
-| 15  | SkyDataGridSort              | development | 474–496  | `Read file_path=./data-grid-component.md offset=474 limit=23`   |
-| 16  | SkyDataGridHarness           | testing     | 497–732  | `Read file_path=./data-grid-component.md offset=497 limit=236`  |
-| 17  | SkyDataGridHarnessFilters    | testing     | 733–748  | `Read file_path=./data-grid-component.md offset=733 limit=16`   |
-| 18  | provideSkyDataGridTesting    | testing     | 749–758  | `Read file_path=./data-grid-component.md offset=749 limit=10`   |
-| 19  | Code Examples                | examples    | 759–2505 | `Read file_path=./data-grid-component.md offset=759 limit=1747` |
+| 13  | SkyDataGridDockType          | development | 450–459  | `Read file_path=./data-grid-component.md offset=450 limit=10`   |
+| 14  | SkyDataGridRowDeleteArgs     | development | 460–477  | `Read file_path=./data-grid-component.md offset=460 limit=18`   |
+| 15  | SkyDataGridSort              | development | 478–502  | `Read file_path=./data-grid-component.md offset=478 limit=25`   |
+| 16  | SkyDataGridHarness           | testing     | 503–738  | `Read file_path=./data-grid-component.md offset=503 limit=236`  |
+| 17  | SkyDataGridHarnessFilters    | testing     | 739–756  | `Read file_path=./data-grid-component.md offset=739 limit=18`   |
+| 18  | provideSkyDataGridTesting    | testing     | 757–768  | `Read file_path=./data-grid-component.md offset=757 limit=12`   |
+| 19  | Code Examples                | examples    | 769–2515 | `Read file_path=./data-grid-component.md offset=769 limit=1747` |

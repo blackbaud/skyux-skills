@@ -25,18 +25,18 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 9   | SkyTabsetComponent               | development | 112–159  | `Read file_path=./tabs-wizard.md offset=112 limit=48`  |
 | 10  | SkyTabComponent                  | development | 160–211  | `Read file_path=./tabs-wizard.md offset=160 limit=52`  |
 | 11  | SkyTabsetNavButtonComponent      | development | 212–241  | `Read file_path=./tabs-wizard.md offset=212 limit=30`  |
-| 12  | SkyTabsetNavButtonType           | development | 242–249  | `Read file_path=./tabs-wizard.md offset=242 limit=8`   |
-| 13  | SkyTabIndex                      | development | 250–255  | `Read file_path=./tabs-wizard.md offset=250 limit=6`   |
-| 14  | SkyTabLayoutType                 | development | 256–261  | `Read file_path=./tabs-wizard.md offset=256 limit=6`   |
-| 15  | SkyTabsetButtonsDisplayMode      | development | 262–267  | `Read file_path=./tabs-wizard.md offset=262 limit=6`   |
-| 16  | SkyTabsetStyle                   | development | 268–273  | `Read file_path=./tabs-wizard.md offset=268 limit=6`   |
-| 17  | SkyTabsetTabIndexesChange        | development | 274–287  | `Read file_path=./tabs-wizard.md offset=274 limit=14`  |
-| 18  | SkyTabsetHarness                 | testing     | 288–425  | `Read file_path=./tabs-wizard.md offset=288 limit=138` |
-| 19  | SkyTabsetHarnessFilters          | testing     | 426–441  | `Read file_path=./tabs-wizard.md offset=426 limit=16`  |
-| 20  | SkyTabButtonHarness              | testing     | 442–527  | `Read file_path=./tabs-wizard.md offset=442 limit=86`  |
-| 21  | SkyTabButtonHarnessFilters       | testing     | 528–543  | `Read file_path=./tabs-wizard.md offset=528 limit=16`  |
-| 22  | SkyTabContentHarness             | testing     | 544–641  | `Read file_path=./tabs-wizard.md offset=544 limit=98`  |
-| 23  | SkyTabContentHarnessFilters      | testing     | 642–657  | `Read file_path=./tabs-wizard.md offset=642 limit=16`  |
-| 24  | SkyTabsetNavButtonHarness        | testing     | 658–711  | `Read file_path=./tabs-wizard.md offset=658 limit=54`  |
-| 25  | SkyTabsetNavButtonHarnessFilters | testing     | 712–732  | `Read file_path=./tabs-wizard.md offset=712 limit=21`  |
-| 26  | Code Examples                    | examples    | 733–1099 | `Read file_path=./tabs-wizard.md offset=733 limit=367` |
+| 12  | SkyTabsetNavButtonType           | development | 242–251  | `Read file_path=./tabs-wizard.md offset=242 limit=10`  |
+| 13  | SkyTabIndex                      | development | 252–259  | `Read file_path=./tabs-wizard.md offset=252 limit=8`   |
+| 14  | SkyTabLayoutType                 | development | 260–267  | `Read file_path=./tabs-wizard.md offset=260 limit=8`   |
+| 15  | SkyTabsetButtonsDisplayMode      | development | 268–275  | `Read file_path=./tabs-wizard.md offset=268 limit=8`   |
+| 16  | SkyTabsetStyle                   | development | 276–283  | `Read file_path=./tabs-wizard.md offset=276 limit=8`   |
+| 17  | SkyTabsetTabIndexesChange        | development | 284–299  | `Read file_path=./tabs-wizard.md offset=284 limit=16`  |
+| 18  | SkyTabsetHarness                 | testing     | 300–437  | `Read file_path=./tabs-wizard.md offset=300 limit=138` |
+| 19  | SkyTabsetHarnessFilters          | testing     | 438–455  | `Read file_path=./tabs-wizard.md offset=438 limit=18`  |
+| 20  | SkyTabButtonHarness              | testing     | 456–541  | `Read file_path=./tabs-wizard.md offset=456 limit=86`  |
+| 21  | SkyTabButtonHarnessFilters       | testing     | 542–559  | `Read file_path=./tabs-wizard.md offset=542 limit=18`  |
+| 22  | SkyTabContentHarness             | testing     | 560–657  | `Read file_path=./tabs-wizard.md offset=560 limit=98`  |
+| 23  | SkyTabContentHarnessFilters      | testing     | 658–675  | `Read file_path=./tabs-wizard.md offset=658 limit=18`  |
+| 24  | SkyTabsetNavButtonHarness        | testing     | 676–729  | `Read file_path=./tabs-wizard.md offset=676 limit=54`  |
+| 25  | SkyTabsetNavButtonHarnessFilters | testing     | 730–752  | `Read file_path=./tabs-wizard.md offset=730 limit=23`  |
+| 26  | Code Examples                    | examples    | 753–1119 | `Read file_path=./tabs-wizard.md offset=753 limit=367` |

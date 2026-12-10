@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                         | Lines  | Read invocation                                          |
 | --- | ------------------------------- | ------ | -------------------------------------------------------- |
-| 1   | Text highlight with basic setup | 90–196 | `Read file_path=./text-highlight.md offset=90 limit=107` |
+| 1   | Text highlight with basic setup | 92–198 | `Read file_path=./text-highlight.md offset=92 limit=107` |

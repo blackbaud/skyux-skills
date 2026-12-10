@@ -21,11 +21,11 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | Related information         | design      | 219–224  | `Read file_path=./flyout.md offset=219 limit=6`   |
 | 6   | Installation                | development | 225–234  | `Read file_path=./flyout.md offset=225 limit=10`  |
 | 7   | SkyFlyoutService            | development | 235–274  | `Read file_path=./flyout.md offset=235 limit=40`  |
-| 8   | SkyFlyoutConfig             | development | 275–357  | `Read file_path=./flyout.md offset=275 limit=83`  |
-| 9   | SkyFlyoutInstance           | development | 358–419  | `Read file_path=./flyout.md offset=358 limit=62`  |
-| 10  | SkyFlyoutAction             | development | 420–443  | `Read file_path=./flyout.md offset=420 limit=24`  |
-| 11  | SkyFlyoutBeforeCloseHandler | development | 444–455  | `Read file_path=./flyout.md offset=444 limit=12`  |
-| 12  | SkyFlyoutCloseArgs          | development | 456–471  | `Read file_path=./flyout.md offset=456 limit=16`  |
-| 13  | SkyFlyoutPermalink          | development | 472–497  | `Read file_path=./flyout.md offset=472 limit=26`  |
-| 14  | SkyFlyoutHarness            | testing     | 498–691  | `Read file_path=./flyout.md offset=498 limit=194` |
-| 15  | Code Examples               | examples    | 692–1095 | `Read file_path=./flyout.md offset=692 limit=404` |
+| 8   | SkyFlyoutConfig             | development | 275–359  | `Read file_path=./flyout.md offset=275 limit=85`  |
+| 9   | SkyFlyoutInstance           | development | 360–421  | `Read file_path=./flyout.md offset=360 limit=62`  |
+| 10  | SkyFlyoutAction             | development | 422–447  | `Read file_path=./flyout.md offset=422 limit=26`  |
+| 11  | SkyFlyoutBeforeCloseHandler | development | 448–459  | `Read file_path=./flyout.md offset=448 limit=12`  |
+| 12  | SkyFlyoutCloseArgs          | development | 460–477  | `Read file_path=./flyout.md offset=460 limit=18`  |
+| 13  | SkyFlyoutPermalink          | development | 478–505  | `Read file_path=./flyout.md offset=478 limit=28`  |
+| 14  | SkyFlyoutHarness            | testing     | 506–699  | `Read file_path=./flyout.md offset=506 limit=194` |
+| 15  | Code Examples               | examples    | 700–1103 | `Read file_path=./flyout.md offset=700 limit=404` |

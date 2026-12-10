@@ -18,5 +18,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 2   | SkyTextHighlightModule         | development | 20–25  | `Read file_path=./text-highlight.md offset=20 limit=6`   |
 | 3   | SkyTextHighlightDirective      | development | 26–41  | `Read file_path=./text-highlight.md offset=26 limit=16`  |
 | 4   | SkyTextHighlightHarness        | testing     | 42–71  | `Read file_path=./text-highlight.md offset=42 limit=30`  |
-| 5   | SkyTextHighlightHarnessFilters | testing     | 72–87  | `Read file_path=./text-highlight.md offset=72 limit=16`  |
-| 6   | Code Examples                  | examples    | 88–196 | `Read file_path=./text-highlight.md offset=88 limit=109` |
+| 5   | SkyTextHighlightHarnessFilters | testing     | 72–89  | `Read file_path=./text-highlight.md offset=72 limit=18`  |
+| 6   | Code Examples                  | examples    | 90–198 | `Read file_path=./text-highlight.md offset=90 limit=109` |

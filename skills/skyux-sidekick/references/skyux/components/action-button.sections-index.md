@@ -23,10 +23,10 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 7   | SkyActionButtonIconComponent           | development | 142–155 | `Read file_path=./action-button.md offset=142 limit=14`  |
 | 8   | SkyActionButtonHeaderComponent         | development | 156–163 | `Read file_path=./action-button.md offset=156 limit=8`   |
 | 9   | SkyActionButtonDetailsComponent        | development | 164–171 | `Read file_path=./action-button.md offset=164 limit=8`   |
-| 10  | SkyActionButtonPermalink               | development | 172–197 | `Read file_path=./action-button.md offset=172 limit=26`  |
-| 11  | SkyActionButtonContainerAlignItemsType | development | 198–205 | `Read file_path=./action-button.md offset=198 limit=8`   |
-| 12  | SkyActionButtonContainerHarness        | testing     | 206–263 | `Read file_path=./action-button.md offset=206 limit=58`  |
-| 13  | SkyActionButtonContainerHarnessFilters | testing     | 264–279 | `Read file_path=./action-button.md offset=264 limit=16`  |
-| 14  | SkyActionButtonHarness                 | testing     | 280–341 | `Read file_path=./action-button.md offset=280 limit=62`  |
-| 15  | SkyActionButtonHarnessFilters          | testing     | 342–362 | `Read file_path=./action-button.md offset=342 limit=21`  |
-| 16  | Code Examples                          | examples    | 363–463 | `Read file_path=./action-button.md offset=363 limit=101` |
+| 10  | SkyActionButtonPermalink               | development | 172–199 | `Read file_path=./action-button.md offset=172 limit=28`  |
+| 11  | SkyActionButtonContainerAlignItemsType | development | 200–209 | `Read file_path=./action-button.md offset=200 limit=10`  |
+| 12  | SkyActionButtonContainerHarness        | testing     | 210–267 | `Read file_path=./action-button.md offset=210 limit=58`  |
+| 13  | SkyActionButtonContainerHarnessFilters | testing     | 268–285 | `Read file_path=./action-button.md offset=268 limit=18`  |
+| 14  | SkyActionButtonHarness                 | testing     | 286–347 | `Read file_path=./action-button.md offset=286 limit=62`  |
+| 15  | SkyActionButtonHarnessFilters          | testing     | 348–370 | `Read file_path=./action-button.md offset=348 limit=23`  |
+| 16  | Code Examples                          | examples    | 371–471 | `Read file_path=./action-button.md offset=371 limit=101` |

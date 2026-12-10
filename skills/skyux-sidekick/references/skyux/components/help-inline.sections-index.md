@@ -22,11 +22,11 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 6   | SkyHelpInlineModule         | development | 93–98   | `Read file_path=./help-inline.md offset=93 limit=6`    |
 | 7   | SkyHelpInlineComponent      | development | 99–144  | `Read file_path=./help-inline.md offset=99 limit=46`   |
 | 8   | SkyHelpService              | development | 145–186 | `Read file_path=./help-inline.md offset=145 limit=42`  |
-| 9   | SkyHelpGlobalOptions        | development | 187–207 | `Read file_path=./help-inline.md offset=187 limit=21`  |
-| 10  | SkyHelpOpenArgs             | development | 208–223 | `Read file_path=./help-inline.md offset=208 limit=16`  |
-| 11  | SkyHelpUpdateArgs           | development | 224–246 | `Read file_path=./help-inline.md offset=224 limit=23`  |
-| 12  | SkyHelpInlineHarness        | testing     | 247–324 | `Read file_path=./help-inline.md offset=247 limit=78`  |
-| 13  | SkyHelpInlineHarnessFilters | testing     | 325–340 | `Read file_path=./help-inline.md offset=325 limit=16`  |
-| 14  | SkyHelpTestingModule        | testing     | 341–348 | `Read file_path=./help-inline.md offset=341 limit=8`   |
-| 15  | SkyHelpTestingController    | testing     | 349–378 | `Read file_path=./help-inline.md offset=349 limit=30`  |
-| 16  | Code Examples               | examples    | 379–622 | `Read file_path=./help-inline.md offset=379 limit=244` |
+| 9   | SkyHelpGlobalOptions        | development | 187–209 | `Read file_path=./help-inline.md offset=187 limit=23`  |
+| 10  | SkyHelpOpenArgs             | development | 210–227 | `Read file_path=./help-inline.md offset=210 limit=18`  |
+| 11  | SkyHelpUpdateArgs           | development | 228–252 | `Read file_path=./help-inline.md offset=228 limit=25`  |
+| 12  | SkyHelpInlineHarness        | testing     | 253–330 | `Read file_path=./help-inline.md offset=253 limit=78`  |
+| 13  | SkyHelpInlineHarnessFilters | testing     | 331–348 | `Read file_path=./help-inline.md offset=331 limit=18`  |
+| 14  | SkyHelpTestingModule        | testing     | 349–356 | `Read file_path=./help-inline.md offset=349 limit=8`   |
+| 15  | SkyHelpTestingController    | testing     | 357–386 | `Read file_path=./help-inline.md offset=357 limit=30`  |
+| 16  | Code Examples               | examples    | 387–630 | `Read file_path=./help-inline.md offset=387 limit=244` |

@@ -12,6 +12,6 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                      | Lines     | Read invocation                                        |
 | --- | ---------------------------- | --------- | ------------------------------------------------------ |
-| 1   | Datepicker with basic setup  | 1035–1195 | `Read file_path=./datepicker.md offset=1035 limit=161` |
-| 2   | Datepicker with custom dates | 1196–1327 | `Read file_path=./datepicker.md offset=1196 limit=132` |
-| 3   | Fuzzy datepicker             | 1328–1445 | `Read file_path=./datepicker.md offset=1328 limit=118` |
+| 1   | Datepicker with basic setup  | 1045–1205 | `Read file_path=./datepicker.md offset=1045 limit=161` |
+| 2   | Datepicker with custom dates | 1206–1337 | `Read file_path=./datepicker.md offset=1206 limit=132` |
+| 3   | Fuzzy datepicker             | 1338–1455 | `Read file_path=./datepicker.md offset=1338 limit=118` |

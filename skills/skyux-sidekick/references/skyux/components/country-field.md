@@ -164,6 +164,8 @@ Type: Interface
 
 Represents the data for a given country.
 
+SkyCountryFieldCountry - TypeScript
+
     interface SkyCountryFieldCountry {
       iso2: string;
       name?: string;
@@ -351,6 +353,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyCountryFieldHarness` instances.
 
+SkyCountryFieldHarnessFilters - TypeScript
+
     interface SkyCountryFieldHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -476,6 +480,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyCountryFieldSearc
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyCountryFieldSearchResultHarness` instances.
+
+SkyCountryFieldSearchResultHarnessFilters - TypeScript
 
     interface SkyCountryFieldSearchResultHarnessFilters {
       text?: string | RegExp;
@@ -874,6 +880,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyInputBoxHarness` 
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyInputBoxHarness](./country-field.md#class_sky-input-box-harness) instances.
+
+SkyInputBoxHarnessFilters - TypeScript
 
     interface SkyInputBoxHarnessFilters {
       dataSkyId?: string | RegExp;

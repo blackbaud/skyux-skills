@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                   | Lines   | Read invocation                                     |
 | --- | ------------------------- | ------- | --------------------------------------------------- |
-| 1   | Dropdown with basic setup | 626–769 | `Read file_path=./dropdown.md offset=626 limit=144` |
+| 1   | Dropdown with basic setup | 638–781 | `Read file_path=./dropdown.md offset=638 limit=144` |

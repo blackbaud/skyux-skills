@@ -265,6 +265,8 @@ Default: `"menuitem"`
 
 Type: Type alias
 
+SkyDropdownButtonType - TypeScript
+
     type SkyDropdownButtonType = "select" | "context-menu" | "tab"
 
 ## SkyDropdownHorizontalAlignment
@@ -273,6 +275,8 @@ Type: Type alias
 
 The horizontal alignment for the dropdown.
 
+SkyDropdownHorizontalAlignment - TypeScript
+
     type SkyDropdownHorizontalAlignment = "left" | "center" | "right"
 
 ## SkyDropdownTriggerType
@@ -280,6 +284,8 @@ The horizontal alignment for the dropdown.
 Type: Type alias
 
 How users interact with the dropdown button to expose the dropdown menu.
+
+SkyDropdownTriggerType - TypeScript
 
     type SkyDropdownTriggerType = "click" | "hover"
 
@@ -377,6 +383,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDropdownHarness` instances.
 
+SkyDropdownHarnessFilters - TypeScript
+
     interface SkyDropdownHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -438,6 +446,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDropdownItemHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDropdownItemHarness` instances.
+
+SkyDropdownItemHarnessFilters - TypeScript
 
     interface SkyDropdownItemHarnessFilters {
       ariaRole?: string;
@@ -610,6 +620,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDropdownMenuHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDropdownMenuHarness` instances.
+
+SkyDropdownMenuHarnessFilters - TypeScript
 
     interface SkyDropdownMenuHarnessFilters {
       dataSkyId?: string | RegExp;

@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                       | Lines   | Read invocation                                         |
 | --- | ----------------------------- | ------- | ------------------------------------------------------- |
-| 1   | List summary with basic setup | 407–655 | `Read file_path=./list-summary.md offset=407 limit=249` |
+| 1   | List summary with basic setup | 411–659 | `Read file_path=./list-summary.md offset=411 limit=249` |

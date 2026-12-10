@@ -187,6 +187,8 @@ Default: `false`
 
 Type: Interface
 
+SkyAutocompleteSearchArgs - TypeScript
+
     interface SkyAutocompleteSearchArgs {
       context?: SkyAutocompleteSearchContext;
     }
@@ -200,6 +202,8 @@ Type: Interface
 Type: Interface
 
 Arguments passed when an asynchronous search is executed from the autocomplete or lookup component.
+
+SkyAutocompleteSearchAsyncArgs - TypeScript
 
     interface SkyAutocompleteSearchAsyncArgs {
       continuationData?: unknown;
@@ -235,6 +239,8 @@ The search text entered by the user.
 
 Type: Type alias
 
+AutocompleteSearchAsyncResultDisplayType - TypeScript
+
     type AutocompleteSearchAsyncResultDisplayType = "popover" | "modal"
 
 ## SkyAutocompleteSearchAsyncResult
@@ -242,6 +248,8 @@ Type: Type alias
 Type: Interface
 
 The result of searching for items to display in an autocomplete or lookup field.
+
+SkyAutocompleteSearchAsyncResult - TypeScript
 
     interface SkyAutocompleteSearchAsyncResult {
       continuationData?: unknown;
@@ -272,11 +280,15 @@ The total number of records that match the search criteria, including items not 
 
 Type: Type alias
 
+SkyAutocompleteSearchContext - TypeScript
+
     type SkyAutocompleteSearchContext = "popover" | "modal"
 
 ## SkyAutocompleteSearchFunctionFilter
 
 Type: Type alias
+
+SkyAutocompleteSearchFunctionFilter - TypeScript
 
     type SkyAutocompleteSearchFunctionFilter = (searchText: string, item: any, args?: SkyAutocompleteSearchArgs) => boolean
 
@@ -284,17 +296,23 @@ Type: Type alias
 
 Type: Type alias
 
+SkyAutocompleteSearchFunctionResponse - TypeScript
+
     type SkyAutocompleteSearchFunctionResponse = any[] | Promise<any[]>
 
 ## SkyAutocompleteSearchFunction
 
 Type: Type alias
 
+SkyAutocompleteSearchFunction - TypeScript
+
     type SkyAutocompleteSearchFunction = (searchText: string, data: any[], args?: SkyAutocompleteSearchArgs) => SkyAutocompleteSearchFunctionResponse
 
 ## SkyAutocompleteSelectionChange
 
 Type: Interface
+
+SkyAutocompleteSelectionChange - TypeScript
 
     interface SkyAutocompleteSelectionChange {
       selectedItem?: any;
@@ -494,6 +512,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyAutocompleteHarness](./autocomplete.md#class_sky-autocomplete-harness) instances.
 
+SkyAutocompleteHarnessFilters - TypeScript
+
     interface SkyAutocompleteHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -627,6 +647,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyAutocompleteSearc
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyAutocompleteSearchResultHarness](./autocomplete.md#class_sky-autocomplete-search-result-harness) instances.
+
+SkyAutocompleteSearchResultHarnessFilters - TypeScript
 
     interface SkyAutocompleteSearchResultHarnessFilters {
       text?: string | RegExp;

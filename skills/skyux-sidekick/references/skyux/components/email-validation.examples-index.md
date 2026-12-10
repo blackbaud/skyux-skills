@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                    | Lines   | Read invocation                                            |
 | --- | ------------------------------------------ | ------- | ---------------------------------------------------------- |
-| 1   | Email validation using input directive     | 130–167 | `Read file_path=./email-validation.md offset=130 limit=38` |
-| 2   | Email validation on reactive form controls | 168–221 | `Read file_path=./email-validation.md offset=168 limit=54` |
+| 1   | Email validation using input directive     | 132–169 | `Read file_path=./email-validation.md offset=132 limit=38` |
+| 2   | Email validation on reactive form controls | 170–223 | `Read file_path=./email-validation.md offset=170 limit=54` |

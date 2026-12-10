@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example       | Lines   | Read invocation                                   |
 | --- | ------------- | ------- | ------------------------------------------------- |
-| 1   | Basic example | 182–343 | `Read file_path=./avatar.md offset=182 limit=162` |
+| 1   | Basic example | 188–349 | `Read file_path=./avatar.md offset=188 limit=162` |

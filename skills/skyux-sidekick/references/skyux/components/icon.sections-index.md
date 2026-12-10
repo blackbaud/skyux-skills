@@ -22,8 +22,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 6   | Installation          | development | 1766–1775 | `Read file_path=./icon.md offset=1766 limit=10`  |
 | 7   | SkyIconModule         | development | 1776–1781 | `Read file_path=./icon.md offset=1776 limit=6`   |
 | 8   | SkyIconComponent      | development | 1782–1803 | `Read file_path=./icon.md offset=1782 limit=22`  |
-| 9   | SkyIconVariantType    | development | 1804–1809 | `Read file_path=./icon.md offset=1804 limit=6`   |
-| 10  | SkyIconSize           | development | 1810–1817 | `Read file_path=./icon.md offset=1810 limit=8`   |
-| 11  | SkyIconHarness        | testing     | 1818–1863 | `Read file_path=./icon.md offset=1818 limit=46`  |
-| 12  | SkyIconHarnessFilters | testing     | 1864–1881 | `Read file_path=./icon.md offset=1864 limit=18`  |
-| 13  | Code Examples         | examples    | 1882–2071 | `Read file_path=./icon.md offset=1882 limit=190` |
+| 9   | SkyIconVariantType    | development | 1804–1811 | `Read file_path=./icon.md offset=1804 limit=8`   |
+| 10  | SkyIconSize           | development | 1812–1821 | `Read file_path=./icon.md offset=1812 limit=10`  |
+| 11  | SkyIconHarness        | testing     | 1822–1867 | `Read file_path=./icon.md offset=1822 limit=46`  |
+| 12  | SkyIconHarnessFilters | testing     | 1868–1887 | `Read file_path=./icon.md offset=1868 limit=20`  |
+| 13  | Code Examples         | examples    | 1888–2077 | `Read file_path=./icon.md offset=1888 limit=190` |

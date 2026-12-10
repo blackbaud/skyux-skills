@@ -252,6 +252,8 @@ Type: Interface
 
 Specifies configuration options for creating a modal.
 
+SkyModalConfigurationInterface - TypeScript
+
     interface SkyModalConfigurationInterface {
       ariaDescribedBy?: string;
       ariaLabelledBy?: string;
@@ -444,6 +446,8 @@ Type: Interface
 
 Contains an object with properties for displaying form-level errors in the modal.
 
+SkyModalError - TypeScript
+
     interface SkyModalError {
       message: string;
     }
@@ -579,6 +583,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyModalHarness` tha
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyModalHarness](./modal.md#class_sky-modal-harness) instances.
+
+SkyModalHarnessFilters - TypeScript
 
     interface SkyModalHarnessFilters {
       dataSkyId?: string | RegExp;

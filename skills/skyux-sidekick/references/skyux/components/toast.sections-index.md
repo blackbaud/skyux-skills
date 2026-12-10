@@ -20,12 +20,12 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 4   | Related information      | design      | 28–35   | `Read file_path=./toast.md offset=28 limit=8`    |
 | 5   | Installation             | development | 36–45   | `Read file_path=./toast.md offset=36 limit=10`   |
 | 6   | SkyToastService          | development | 46–99   | `Read file_path=./toast.md offset=46 limit=54`   |
-| 7   | SkyToastConfig           | development | 100–120 | `Read file_path=./toast.md offset=100 limit=21`  |
-| 8   | SkyToastType             | development | 121–149 | `Read file_path=./toast.md offset=121 limit=29`  |
-| 9   | SkyToastInstance         | development | 150–169 | `Read file_path=./toast.md offset=150 limit=20`  |
-| 10  | SkyToastContainerOptions | development | 170–181 | `Read file_path=./toast.md offset=170 limit=12`  |
-| 11  | SkyToastDisplayDirection | development | 182–202 | `Read file_path=./toast.md offset=182 limit=21`  |
-| 12  | SkyToasterHarness        | testing     | 203–238 | `Read file_path=./toast.md offset=203 limit=36`  |
-| 13  | SkyToastHarness          | testing     | 239–356 | `Read file_path=./toast.md offset=239 limit=118` |
-| 14  | SkyToastHarnessFilters   | testing     | 357–372 | `Read file_path=./toast.md offset=357 limit=16`  |
-| 15  | Code Examples            | examples    | 373–644 | `Read file_path=./toast.md offset=373 limit=272` |
+| 7   | SkyToastConfig           | development | 100–122 | `Read file_path=./toast.md offset=100 limit=23`  |
+| 8   | SkyToastType             | development | 123–153 | `Read file_path=./toast.md offset=123 limit=31`  |
+| 9   | SkyToastInstance         | development | 154–173 | `Read file_path=./toast.md offset=154 limit=20`  |
+| 10  | SkyToastContainerOptions | development | 174–185 | `Read file_path=./toast.md offset=174 limit=12`  |
+| 11  | SkyToastDisplayDirection | development | 186–208 | `Read file_path=./toast.md offset=186 limit=23`  |
+| 12  | SkyToasterHarness        | testing     | 209–244 | `Read file_path=./toast.md offset=209 limit=36`  |
+| 13  | SkyToastHarness          | testing     | 245–362 | `Read file_path=./toast.md offset=245 limit=118` |
+| 14  | SkyToastHarnessFilters   | testing     | 363–380 | `Read file_path=./toast.md offset=363 limit=18`  |
+| 15  | Code Examples            | examples    | 381–652 | `Read file_path=./toast.md offset=381 limit=272` |

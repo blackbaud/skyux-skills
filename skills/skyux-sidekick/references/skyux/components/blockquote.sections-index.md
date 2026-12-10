@@ -22,5 +22,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 6   | Installation                | development | 71–80   | `Read file_path=./blockquote.md offset=71 limit=10`  |
 | 7   | SkyBlockquote               | development | 81–100  | `Read file_path=./blockquote.md offset=81 limit=20`  |
 | 8   | SkyBlockquoteHarness        | testing     | 101–146 | `Read file_path=./blockquote.md offset=101 limit=46` |
-| 9   | SkyBlockquoteHarnessFilters | testing     | 147–162 | `Read file_path=./blockquote.md offset=147 limit=16` |
-| 10  | Code Examples               | examples    | 163–231 | `Read file_path=./blockquote.md offset=163 limit=69` |
+| 9   | SkyBlockquoteHarnessFilters | testing     | 147–164 | `Read file_path=./blockquote.md offset=147 limit=18` |
+| 10  | Code Examples               | examples    | 165–233 | `Read file_path=./blockquote.md offset=165 limit=69` |

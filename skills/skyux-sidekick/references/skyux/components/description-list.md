@@ -233,6 +233,8 @@ Type: Type alias
 
 How to display the term-description pairs within a description list.
 
+SkyDescriptionListModeType - TypeScript
+
     type SkyDescriptionListModeType = "horizontal" | "longDescription" | "vertical"
 
 SKY UX test harnesses are built upon Angular CDK component harnesses. For more information see the [Angular CDK component harness documentation](https://material.angular.io/cdk/test-harnesses/overview).
@@ -280,6 +282,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyDescriptionListHa
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyDescriptionListHarness` instances.
+
+SkyDescriptionListHarnessFilters - TypeScript
 
     interface SkyDescriptionListHarnessFilters {
       dataSkyId?: string | RegExp;

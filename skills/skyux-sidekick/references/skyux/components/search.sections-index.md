@@ -18,5 +18,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 2   | SkySearchModule         | development | 20–25   | `Read file_path=./search.md offset=20 limit=6`    |
 | 3   | SkySearchComponent      | development | 26–85   | `Read file_path=./search.md offset=26 limit=60`   |
 | 4   | SkySearchHarness        | testing     | 86–231  | `Read file_path=./search.md offset=86 limit=146`  |
-| 5   | SkySearchHarnessFilters | testing     | 232–247 | `Read file_path=./search.md offset=232 limit=16`  |
-| 6   | Code Examples           | examples    | 248–465 | `Read file_path=./search.md offset=248 limit=218` |
+| 5   | SkySearchHarnessFilters | testing     | 232–249 | `Read file_path=./search.md offset=232 limit=18`  |
+| 6   | Code Examples           | examples    | 250–467 | `Read file_path=./search.md offset=250 limit=218` |

@@ -26,13 +26,13 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 10  | SkyFilterSummaryItemComponent      | development | 128–153 | `Read file_path=./filter.md offset=128 limit=26`  |
 | 11  | SkyFilterButtonComponent           | development | 154–205 | `Read file_path=./filter.md offset=154 limit=52`  |
 | 12  | SkyFilterButtonHarness             | testing     | 206–291 | `Read file_path=./filter.md offset=206 limit=86`  |
-| 13  | SkyFilterButtonHarnessFilters      | testing     | 292–307 | `Read file_path=./filter.md offset=292 limit=16`  |
-| 14  | SkyFilterInlineHarness             | testing     | 308–357 | `Read file_path=./filter.md offset=308 limit=50`  |
-| 15  | SkyFilterInlineHarnessFilters      | testing     | 358–373 | `Read file_path=./filter.md offset=358 limit=16`  |
-| 16  | SkyFilterInlineItemHarness         | testing     | 374–467 | `Read file_path=./filter.md offset=374 limit=94`  |
-| 17  | SkyFilterInlineItemHarnessFilters  | testing     | 468–483 | `Read file_path=./filter.md offset=468 limit=16`  |
-| 18  | SkyFilterSummaryHarness            | testing     | 484–535 | `Read file_path=./filter.md offset=484 limit=52`  |
-| 19  | SkyFilterSummaryHarnessFilters     | testing     | 536–553 | `Read file_path=./filter.md offset=536 limit=18`  |
-| 20  | SkyFilterSummaryItemHarness        | testing     | 554–601 | `Read file_path=./filter.md offset=554 limit=48`  |
-| 21  | SkyFilterSummaryItemHarnessFilters | testing     | 602–619 | `Read file_path=./filter.md offset=602 limit=18`  |
-| 22  | Code Examples                      | examples    | 620–884 | `Read file_path=./filter.md offset=620 limit=265` |
+| 13  | SkyFilterButtonHarnessFilters      | testing     | 292–309 | `Read file_path=./filter.md offset=292 limit=18`  |
+| 14  | SkyFilterInlineHarness             | testing     | 310–359 | `Read file_path=./filter.md offset=310 limit=50`  |
+| 15  | SkyFilterInlineHarnessFilters      | testing     | 360–377 | `Read file_path=./filter.md offset=360 limit=18`  |
+| 16  | SkyFilterInlineItemHarness         | testing     | 378–471 | `Read file_path=./filter.md offset=378 limit=94`  |
+| 17  | SkyFilterInlineItemHarnessFilters  | testing     | 472–489 | `Read file_path=./filter.md offset=472 limit=18`  |
+| 18  | SkyFilterSummaryHarness            | testing     | 490–541 | `Read file_path=./filter.md offset=490 limit=52`  |
+| 19  | SkyFilterSummaryHarnessFilters     | testing     | 542–561 | `Read file_path=./filter.md offset=542 limit=20`  |
+| 20  | SkyFilterSummaryItemHarness        | testing     | 562–609 | `Read file_path=./filter.md offset=562 limit=48`  |
+| 21  | SkyFilterSummaryItemHarnessFilters | testing     | 610–629 | `Read file_path=./filter.md offset=610 limit=20`  |
+| 22  | Code Examples                      | examples    | 630–894 | `Read file_path=./filter.md offset=630 limit=265` |

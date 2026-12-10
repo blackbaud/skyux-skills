@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                       | Lines   | Read invocation                                    |
 | --- | ----------------------------- | ------- | -------------------------------------------------- |
-| 1   | Numeric pipe with basic setup | 132–249 | `Read file_path=./numeric.md offset=132 limit=118` |
+| 1   | Numeric pipe with basic setup | 134–251 | `Read file_path=./numeric.md offset=134 limit=118` |

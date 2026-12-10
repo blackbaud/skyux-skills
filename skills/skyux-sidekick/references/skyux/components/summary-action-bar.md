@@ -222,6 +222,8 @@ Type: Interface
 
 Contains an object with properties for displaying form-level errors in a summary action bar.
 
+SkySummaryActionBarError - TypeScript
+
     interface SkySummaryActionBarError {
       message: string;
     }
@@ -354,6 +356,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkySummaryActionBarHarness](./summary-action-bar.md#class_sky-summary-action-bar-harness) instances.
 
+SkySummaryActionBarHarnessFilters - TypeScript
+
     interface SkySummaryActionBarHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -415,6 +419,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySummaryActionBarP
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkySummaryActionBarPrimaryActionHarness](./summary-action-bar.md#class_sky-summary-action-bar-primary-action-harness) instances.
+
+SkySummaryActionBarPrimaryActionHarnessFilters - TypeScript
 
     interface SkySummaryActionBarPrimaryActionHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -482,6 +488,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkySummaryActionBarSecondaryActionsHarness](./summary-action-bar.md#class_sky-summary-action-bar-secondary-actions-harness) instances.
 
+SkySummaryActionBarSecondaryActionsHarnessFilters - TypeScript
+
     interface SkySummaryActionBarSecondaryActionsHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -543,6 +551,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySummaryActionBarS
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkySummaryActionBarSecondaryActionHarness](./summary-action-bar.md#class_sky-summary-action-bar-secondary-action-harness) instances.
+
+SkySummaryActionBarSecondaryActionHarnessFilters - TypeScript
 
     interface SkySummaryActionBarSecondaryActionHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -654,6 +664,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkySummaryActionBarSummaryHarness](./summary-action-bar.md#class_sky-summary-action-bar-summary-harness) instances.
 
+SkySummaryActionBarSummaryHarnessFilters - TypeScript
+
     interface SkySummaryActionBarSummaryHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -715,6 +727,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkySummaryActionBarC
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkySummaryActionBarCancelHarness](./summary-action-bar.md#class_sky-summary-action-bar-cancel-harness) instances.
+
+SkySummaryActionBarCancelHarnessFilters - TypeScript
 
     interface SkySummaryActionBarCancelHarnessFilters {
       dataSkyId?: string | RegExp;

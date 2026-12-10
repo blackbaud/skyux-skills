@@ -150,6 +150,8 @@ Type: Interface Preview
 
 A set of criteria that can be used to filter a list of `SkyBlockquoteHarness` instances.
 
+SkyBlockquoteHarnessFilters - TypeScript
+
     interface SkyBlockquoteHarnessFilters {
       dataSkyId?: string | RegExp;
     }

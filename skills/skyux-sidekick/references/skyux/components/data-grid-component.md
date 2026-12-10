@@ -453,6 +453,8 @@ Type: Type alias Preview
 
 How a `SkyDataGrid` docks to its container.
 
+SkyDataGridDockType - TypeScript
+
     type SkyDataGridDockType = "none" | "fill"
 
 ## SkyDataGridRowDeleteArgs
@@ -460,6 +462,8 @@ How a `SkyDataGrid` docks to its container.
 Type: Interface Preview
 
 Information regarding a row whose deletion has been cancelled or confirmed.
+
+SkyDataGridRowDeleteArgs - TypeScript
 
     interface SkyDataGridRowDeleteArgs {
       id: string;
@@ -476,6 +480,8 @@ The ID of the row whose deletion has been cancelled or confirmed.
 Type: Interface Preview
 
 Applies a sort to a `SkyDataGrid` and reflects updates when the grid's sort changes.
+
+SkyDataGridSort - TypeScript
 
     interface SkyDataGridSort {
       direction: "desc" | "asc";
@@ -736,6 +742,8 @@ Type: Interface Preview
 
 A set of criteria that can be used to filter a list of `SkyDataGridHarness` instances.
 
+SkyDataGridHarnessFilters - TypeScript
+
     interface SkyDataGridHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -751,6 +759,8 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 Type: Function Preview
 
 Configures every data grid in the test to disable AG Grid's row/column virtualization and to opt out of AG Grid's Angular test-zone detection so `SkyDataGridHarness` can reliably wait for the grid to finish rendering. Add to the spec's `TestBed.configureTestingModule` providers.
+
+provideSkyDataGridTesting - TypeScript
 
     function provideSkyDataGridTesting(): Provider[]
 

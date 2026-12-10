@@ -278,6 +278,8 @@ Type: Interface
 
 Specifies the configuration options to set up a flyout.
 
+SkyFlyoutConfig - TypeScript
+
     interface SkyFlyoutConfig {
       ariaDescribedBy?: string;
       ariaLabel?: string;
@@ -421,6 +423,8 @@ Arguments used when closing the flyout.
 
 Type: Interface
 
+SkyFlyoutAction - TypeScript
+
     interface SkyFlyoutAction {
       callback?: () => void;
       closeAfterInvoking?: boolean;
@@ -459,6 +463,8 @@ Type: Interface
 
 Arguments used when closing a flyout programmatically.
 
+SkyFlyoutCloseArgs - TypeScript
+
     interface SkyFlyoutCloseArgs {
       ignoreBeforeClose?: boolean;
     }
@@ -472,6 +478,8 @@ Whether the `SkyFlyoutBeforeCloseHandler` is ignored when closing a flyout.
 ## SkyFlyoutPermalink
 
 Type: Interface
+
+SkyFlyoutPermalink - TypeScript
 
     interface SkyFlyoutPermalink {
       label?: string;

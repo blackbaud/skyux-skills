@@ -67,11 +67,15 @@ Emits a `SkyFileItem` object when the image is updated.
 
 Type: Type alias
 
+SkyAvatarSize - TypeScript
+
     type SkyAvatarSize = "large" | "medium" | "small"
 
 ## SkyAvatarSrc
 
 Type: Type alias
+
+SkyAvatarSrc - TypeScript
 
     type SkyAvatarSrc = string | Blob | File
 
@@ -166,6 +170,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyAvatarHarness` th
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyAvatarHarness](./avatar.md#class_sky-avatar-harness) instances.
+
+SkyAvatarHarnessFilters - TypeScript
 
     interface SkyAvatarHarnessFilters {
       dataSkyId?: string | RegExp;

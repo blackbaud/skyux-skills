@@ -258,6 +258,8 @@ The error message to display.
 
 Type: Interface
 
+SkyFileAttachmentChange - TypeScript
+
     interface SkyFileAttachmentChange {
       file?: SkyFileItem;
     }
@@ -271,6 +273,8 @@ The file that was added, or undefined if the file was removed.
 ## SkyFileAttachmentClick
 
 Type: Interface
+
+SkyFileAttachmentClick - TypeScript
 
     interface SkyFileAttachmentClick {
       file: SkyFileItem;
@@ -288,11 +292,15 @@ Type: Type alias
 
 The type of error that was thrown.
 
+SkyFileItemErrorType - TypeScript
+
     type SkyFileItemErrorType = "fileType" | "minFileSize" | "maxFileSize" | "validate"
 
 ## SkyFileItem
 
 Type: Interface
+
+SkyFileItem - TypeScript
 
     interface SkyFileItem {
       errorParam?: string;
@@ -324,6 +332,8 @@ The [data URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/
 Type: Type alias
 
 Custom validation run on each file uploaded. The string returned is used as the error message in multi-file attachment.
+
+SkyFileValidateFn - TypeScript
 
     type SkyFileValidateFn = (file: SkyFileItem) => string | undefined
 
@@ -529,6 +539,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFileAttachmentHarness` instances.
 
+SkyFileAttachmentHarnessFilters - TypeScript
+
     interface SkyFileAttachmentHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -547,7 +559,11 @@ Provides mocks for file attachment testing.
 
 ### Example
 
+provideSkyFileAttachmentTesting example - TypeScript
+
     TestBed.configureTestingModule({
+
+provideSkyFileAttachmentTesting - TypeScript
 
     function provideSkyFileAttachmentTesting(): Provider[]
 
@@ -592,6 +608,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFormErrorHarness`
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFormErrorHarness` instances.
+
+SkyFormErrorHarnessFilters - TypeScript
 
     interface SkyFormErrorHarnessFilters {
       dataSkyId?: string | RegExp;

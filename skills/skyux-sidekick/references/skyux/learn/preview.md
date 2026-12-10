@@ -9,6 +9,12 @@ Monitor this page for updates to the SKY UX API that are not yet fully documente
 
 ## December 2026
 
+### New copy to clipboard component
+
+The [copy to clipboard component](../components/copy-to-clipboard.md) displays a button that copies text, such as a link or a code, to the clipboard and shows whether the copy succeeded.
+
+This component is in preview and will be officially supported in an upcoming minor version of SKY UX v15.
+
 ### New code block component
 
 The [code block component](../components/code-block.md) displays multiple lines of code with syntax highlighting, an optional file name, and a button to copy the code.

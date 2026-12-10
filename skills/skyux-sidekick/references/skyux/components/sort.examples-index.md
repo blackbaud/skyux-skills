@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example               | Lines   | Read invocation                                 |
 | --- | --------------------- | ------- | ----------------------------------------------- |
-| 1   | Sort with basic setup | 270–488 | `Read file_path=./sort.md offset=270 limit=219` |
+| 1   | Sort with basic setup | 274–492 | `Read file_path=./sort.md offset=274 limit=219` |

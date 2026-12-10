@@ -25,9 +25,9 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 9   | SkyTimepickerModule          | development | 151–156 | `Read file_path=./timepicker.md offset=151 limit=6`   |
 | 10  | SkyTimepickerComponent       | development | 157–170 | `Read file_path=./timepicker.md offset=157 limit=14`  |
 | 11  | SkyTimepickerInputDirective  | development | 171–200 | `Read file_path=./timepicker.md offset=171 limit=30`  |
-| 12  | SkyTimepickerTimeFormatType  | development | 201–206 | `Read file_path=./timepicker.md offset=201 limit=6`   |
-| 13  | SkyTimepickerTimeOutput      | development | 207–252 | `Read file_path=./timepicker.md offset=207 limit=46`  |
-| 14  | SkyTimepickerHarness         | testing     | 253–308 | `Read file_path=./timepicker.md offset=253 limit=56`  |
-| 15  | SkyTimepickerFilters         | testing     | 309–324 | `Read file_path=./timepicker.md offset=309 limit=16`  |
-| 16  | SkyTimepickerSelectorHarness | testing     | 325–386 | `Read file_path=./timepicker.md offset=325 limit=62`  |
-| 17  | Code Examples                | examples    | 387–540 | `Read file_path=./timepicker.md offset=387 limit=154` |
+| 12  | SkyTimepickerTimeFormatType  | development | 201–208 | `Read file_path=./timepicker.md offset=201 limit=8`   |
+| 13  | SkyTimepickerTimeOutput      | development | 209–256 | `Read file_path=./timepicker.md offset=209 limit=48`  |
+| 14  | SkyTimepickerHarness         | testing     | 257–312 | `Read file_path=./timepicker.md offset=257 limit=56`  |
+| 15  | SkyTimepickerFilters         | testing     | 313–330 | `Read file_path=./timepicker.md offset=313 limit=18`  |
+| 16  | SkyTimepickerSelectorHarness | testing     | 331–392 | `Read file_path=./timepicker.md offset=331 limit=62`  |
+| 17  | Code Examples                | examples    | 393–546 | `Read file_path=./timepicker.md offset=393 limit=154` |

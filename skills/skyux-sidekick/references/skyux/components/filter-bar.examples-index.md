@@ -12,6 +12,6 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                    | Lines     | Read invocation                                        |
 | --- | ------------------------------------------ | --------- | ------------------------------------------------------ |
-| 1   | Filter bar with modal filter example       | 672–953   | `Read file_path=./filter-bar.md offset=672 limit=282`  |
-| 2   | Filter bar with lookup filter example      | 954–1104  | `Read file_path=./filter-bar.md offset=954 limit=151`  |
-| 3   | Filter bar with selectable filters example | 1105–1527 | `Read file_path=./filter-bar.md offset=1105 limit=423` |
+| 1   | Filter bar with modal filter example       | 694–975   | `Read file_path=./filter-bar.md offset=694 limit=282`  |
+| 2   | Filter bar with lookup filter example      | 976–1126  | `Read file_path=./filter-bar.md offset=976 limit=151`  |
+| 3   | Filter bar with selectable filters example | 1127–1549 | `Read file_path=./filter-bar.md offset=1127 limit=423` |

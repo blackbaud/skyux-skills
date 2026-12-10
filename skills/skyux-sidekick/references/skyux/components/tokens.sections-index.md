@@ -18,12 +18,12 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 2   | SkyTokensModule           | development | 20–25   | `Read file_path=./tokens.md offset=20 limit=6`    |
 | 3   | SkyTokensComponent        | development | 26–89   | `Read file_path=./tokens.md offset=26 limit=64`   |
 | 4   | SkyTokenComponent         | development | 90–131  | `Read file_path=./tokens.md offset=90 limit=42`   |
-| 5   | SkyToken                  | development | 132–145 | `Read file_path=./tokens.md offset=132 limit=14`  |
-| 6   | SkyTokenSelectedEventArgs | development | 146–159 | `Read file_path=./tokens.md offset=146 limit=14`  |
-| 7   | SkyTokensMessage          | development | 160–173 | `Read file_path=./tokens.md offset=160 limit=14`  |
-| 8   | SkyTokensMessageType      | development | 174–209 | `Read file_path=./tokens.md offset=174 limit=36`  |
-| 9   | SkyTokensHarness          | testing     | 210–279 | `Read file_path=./tokens.md offset=210 limit=70`  |
-| 10  | SkyTokensHarnessFilters   | testing     | 280–295 | `Read file_path=./tokens.md offset=280 limit=16`  |
-| 11  | SkyTokenHarness           | testing     | 296–365 | `Read file_path=./tokens.md offset=296 limit=70`  |
-| 12  | SkyTokenHarnessFilters    | testing     | 366–381 | `Read file_path=./tokens.md offset=366 limit=16`  |
-| 13  | Code Examples             | examples    | 382–747 | `Read file_path=./tokens.md offset=382 limit=366` |
+| 5   | SkyToken                  | development | 132–147 | `Read file_path=./tokens.md offset=132 limit=16`  |
+| 6   | SkyTokenSelectedEventArgs | development | 148–163 | `Read file_path=./tokens.md offset=148 limit=16`  |
+| 7   | SkyTokensMessage          | development | 164–179 | `Read file_path=./tokens.md offset=164 limit=16`  |
+| 8   | SkyTokensMessageType      | development | 180–217 | `Read file_path=./tokens.md offset=180 limit=38`  |
+| 9   | SkyTokensHarness          | testing     | 218–287 | `Read file_path=./tokens.md offset=218 limit=70`  |
+| 10  | SkyTokensHarnessFilters   | testing     | 288–305 | `Read file_path=./tokens.md offset=288 limit=18`  |
+| 11  | SkyTokenHarness           | testing     | 306–375 | `Read file_path=./tokens.md offset=306 limit=70`  |
+| 12  | SkyTokenHarnessFilters    | testing     | 376–393 | `Read file_path=./tokens.md offset=376 limit=18`  |
+| 13  | Code Examples             | examples    | 394–759 | `Read file_path=./tokens.md offset=394 limit=366` |

@@ -22,8 +22,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 6   | Installation                | development | 141–150 | `Read file_path=./field-group.md offset=141 limit=10`  |
 | 7   | SkyFieldGroupModule         | development | 151–156 | `Read file_path=./field-group.md offset=151 limit=6`   |
 | 8   | SkyFieldGroupComponent      | development | 157–210 | `Read file_path=./field-group.md offset=157 limit=54`  |
-| 9   | SkyFieldGroupHeadingLevel   | development | 211–216 | `Read file_path=./field-group.md offset=211 limit=6`   |
-| 10  | SkyFieldGroupHeadingStyle   | development | 217–224 | `Read file_path=./field-group.md offset=217 limit=8`   |
-| 11  | SkyFieldGroupHarness        | testing     | 225–318 | `Read file_path=./field-group.md offset=225 limit=94`  |
-| 12  | SkyFieldGroupHarnessFilters | testing     | 319–334 | `Read file_path=./field-group.md offset=319 limit=16`  |
-| 13  | Code Examples               | examples    | 335–710 | `Read file_path=./field-group.md offset=335 limit=376` |
+| 9   | SkyFieldGroupHeadingLevel   | development | 211–218 | `Read file_path=./field-group.md offset=211 limit=8`   |
+| 10  | SkyFieldGroupHeadingStyle   | development | 219–228 | `Read file_path=./field-group.md offset=219 limit=10`  |
+| 11  | SkyFieldGroupHarness        | testing     | 229–322 | `Read file_path=./field-group.md offset=229 limit=94`  |
+| 12  | SkyFieldGroupHarnessFilters | testing     | 323–340 | `Read file_path=./field-group.md offset=323 limit=18`  |
+| 13  | Code Examples               | examples    | 341–716 | `Read file_path=./field-group.md offset=341 limit=376` |

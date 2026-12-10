@@ -22,7 +22,7 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 6   | SkySortComponent          | development | 78–95   | `Read file_path=./sort.md offset=78 limit=18`   |
 | 7   | SkySortItemComponent      | development | 96–115  | `Read file_path=./sort.md offset=96 limit=20`   |
 | 8   | SkySortHarness            | testing     | 116–189 | `Read file_path=./sort.md offset=116 limit=74`  |
-| 9   | SkySortHarnessFilters     | testing     | 190–205 | `Read file_path=./sort.md offset=190 limit=16`  |
-| 10  | SkySortItemHarness        | testing     | 206–251 | `Read file_path=./sort.md offset=206 limit=46`  |
-| 11  | SkySortItemHarnessFilters | testing     | 252–267 | `Read file_path=./sort.md offset=252 limit=16`  |
-| 12  | Code Examples             | examples    | 268–488 | `Read file_path=./sort.md offset=268 limit=221` |
+| 9   | SkySortHarnessFilters     | testing     | 190–207 | `Read file_path=./sort.md offset=190 limit=18`  |
+| 10  | SkySortItemHarness        | testing     | 208–253 | `Read file_path=./sort.md offset=208 limit=46`  |
+| 11  | SkySortItemHarnessFilters | testing     | 254–271 | `Read file_path=./sort.md offset=254 limit=18`  |
+| 12  | Code Examples             | examples    | 272–492 | `Read file_path=./sort.md offset=272 limit=221` |

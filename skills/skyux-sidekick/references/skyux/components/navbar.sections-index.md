@@ -19,7 +19,7 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 3   | SkyNavbarComponent          | development | 26–33   | `Read file_path=./navbar.md offset=26 limit=8`    |
 | 4   | SkyNavbarItemComponent      | development | 34–51   | `Read file_path=./navbar.md offset=34 limit=18`   |
 | 5   | SkyNavbarHarness            | testing     | 52–101  | `Read file_path=./navbar.md offset=52 limit=50`   |
-| 6   | SkyNavbarHarnessFilters     | testing     | 102–117 | `Read file_path=./navbar.md offset=102 limit=16`  |
-| 7   | SkyNavbarItemHarness        | testing     | 118–219 | `Read file_path=./navbar.md offset=118 limit=102` |
-| 8   | SkyNavbarItemHarnessFilters | testing     | 220–235 | `Read file_path=./navbar.md offset=220 limit=16`  |
-| 9   | Code Examples               | examples    | 236–344 | `Read file_path=./navbar.md offset=236 limit=109` |
+| 6   | SkyNavbarHarnessFilters     | testing     | 102–119 | `Read file_path=./navbar.md offset=102 limit=18`  |
+| 7   | SkyNavbarItemHarness        | testing     | 120–221 | `Read file_path=./navbar.md offset=120 limit=102` |
+| 8   | SkyNavbarItemHarnessFilters | testing     | 222–239 | `Read file_path=./navbar.md offset=222 limit=18`  |
+| 9   | Code Examples               | examples    | 240–348 | `Read file_path=./navbar.md offset=240 limit=109` |

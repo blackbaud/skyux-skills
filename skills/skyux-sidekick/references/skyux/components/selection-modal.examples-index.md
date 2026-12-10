@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                     | Lines     | Read invocation                                             |
 | --- | ------------------------------------------- | --------- | ----------------------------------------------------------- |
-| 1   | Selection modal with basic setup            | 821–1076  | `Read file_path=./selection-modal.md offset=821 limit=256`  |
-| 2   | Selection modal with add item functionality | 1077–1456 | `Read file_path=./selection-modal.md offset=1077 limit=380` |
+| 1   | Selection modal with basic setup            | 839–1094  | `Read file_path=./selection-modal.md offset=839 limit=256`  |
+| 2   | Selection modal with add item functionality | 1095–1474 | `Read file_path=./selection-modal.md offset=1095 limit=380` |

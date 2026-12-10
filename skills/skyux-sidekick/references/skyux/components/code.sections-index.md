@@ -21,5 +21,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | Installation          | development | 58–67   | `Read file_path=./code.md offset=58 limit=10`  |
 | 6   | SkyCode               | development | 68–77   | `Read file_path=./code.md offset=68 limit=10`  |
 | 7   | SkyCodeHarness        | testing     | 78–107  | `Read file_path=./code.md offset=78 limit=30`  |
-| 8   | SkyCodeHarnessFilters | testing     | 108–123 | `Read file_path=./code.md offset=108 limit=16` |
-| 9   | Code Examples         | examples    | 124–189 | `Read file_path=./code.md offset=124 limit=66` |
+| 8   | SkyCodeHarnessFilters | testing     | 108–125 | `Read file_path=./code.md offset=108 limit=18` |
+| 9   | Code Examples         | examples    | 126–191 | `Read file_path=./code.md offset=126 limit=66` |

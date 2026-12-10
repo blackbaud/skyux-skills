@@ -130,6 +130,8 @@ Type: Interface
 
 Specifies configuration options for the buttons to display with the inline form.
 
+SkyInlineFormConfig - TypeScript
+
     interface SkyInlineFormConfig {
       buttonLayout: SkyInlineFormButtonLayout;
       buttons?: SkyInlineFormButtonConfig[];
@@ -150,6 +152,8 @@ Configuration options for the inline form's buttons when `buttonLayout` is set t
 Type: Interface
 
 Specifies configuration options for the inline form's buttons when `buttonLayout` is set to `Custom`.
+
+SkyInlineFormButtonConfig - TypeScript
 
     interface SkyInlineFormButtonConfig {
       action: string;
@@ -179,6 +183,8 @@ The label for the button.
 ## SkyInlineFormButtonLayout
 
 Type: Enumeration
+
+SkyInlineFormButtonLayout - TypeScript
 
     enum SkyInlineFormButtonLayout {
       Custom = 0,
@@ -213,6 +219,8 @@ Displays Save, Delete, and Cancel buttons.
 ## SkyInlineFormCloseArgs
 
 Type: Interface
+
+SkyInlineFormCloseArgs - TypeScript
 
     interface SkyInlineFormCloseArgs {
       reason: string;
@@ -370,6 +378,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyInlineFormHarness` instances.
 
+SkyInlineFormHarnessFilters - TypeScript
+
     interface SkyInlineFormHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -439,6 +449,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyInlineFormButtonH
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyInlineFormButtonHarness` instances.
+
+SkyInlineFormButtonHarnessFilters - TypeScript
 
     interface SkyInlineFormButtonHarnessFilters {
       dataSkyId?: string | RegExp;

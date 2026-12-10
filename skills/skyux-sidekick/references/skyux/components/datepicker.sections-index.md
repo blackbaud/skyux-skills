@@ -24,16 +24,16 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 8   | SkyDatepickerModule                 | development | 178–183   | `Read file_path=./datepicker.md offset=178 limit=6`    |
 | 9   | SkyDatepickerComponent              | development | 184–205   | `Read file_path=./datepicker.md offset=184 limit=22`   |
 | 10  | SkyDatepickerInputDirective         | development | 206–265   | `Read file_path=./datepicker.md offset=206 limit=60`   |
-| 11  | SkyDatepickerCalendarChange         | development | 266–291   | `Read file_path=./datepicker.md offset=266 limit=26`   |
-| 12  | SkyDatepickerConfigService          | development | 292–323   | `Read file_path=./datepicker.md offset=292 limit=32`   |
-| 13  | SkyDatepickerCustomDate             | development | 324–354   | `Read file_path=./datepicker.md offset=324 limit=31`   |
-| 14  | SkyFuzzyDatepickerInputDirective    | development | 355–412   | `Read file_path=./datepicker.md offset=355 limit=58`   |
-| 15  | SkyFuzzyDate                        | development | 413–438   | `Read file_path=./datepicker.md offset=413 limit=26`   |
-| 16  | SkyDatepickerHarness                | testing     | 439–494   | `Read file_path=./datepicker.md offset=439 limit=56`   |
-| 17  | SkyDatepickerFilters                | testing     | 495–510   | `Read file_path=./datepicker.md offset=495 limit=16`   |
-| 18  | SkyDatepickerInputHarness           | testing     | 511–580   | `Read file_path=./datepicker.md offset=511 limit=70`   |
-| 19  | SkyFuzzyDatepickerInputHarness      | testing     | 581–650   | `Read file_path=./datepicker.md offset=581 limit=70`   |
-| 20  | SkyDatepickerCalendarHarness        | testing     | 651–720   | `Read file_path=./datepicker.md offset=651 limit=70`   |
-| 21  | SkyDatepickerCalendarHarnessFilters | testing     | 721–728   | `Read file_path=./datepicker.md offset=721 limit=8`    |
-| 22  | SkyInputBoxHarness                  | testing     | 729–1032  | `Read file_path=./datepicker.md offset=729 limit=304`  |
-| 23  | Code Examples                       | examples    | 1033–1445 | `Read file_path=./datepicker.md offset=1033 limit=413` |
+| 11  | SkyDatepickerCalendarChange         | development | 266–293   | `Read file_path=./datepicker.md offset=266 limit=28`   |
+| 12  | SkyDatepickerConfigService          | development | 294–325   | `Read file_path=./datepicker.md offset=294 limit=32`   |
+| 13  | SkyDatepickerCustomDate             | development | 326–358   | `Read file_path=./datepicker.md offset=326 limit=33`   |
+| 14  | SkyFuzzyDatepickerInputDirective    | development | 359–416   | `Read file_path=./datepicker.md offset=359 limit=58`   |
+| 15  | SkyFuzzyDate                        | development | 417–444   | `Read file_path=./datepicker.md offset=417 limit=28`   |
+| 16  | SkyDatepickerHarness                | testing     | 445–500   | `Read file_path=./datepicker.md offset=445 limit=56`   |
+| 17  | SkyDatepickerFilters                | testing     | 501–518   | `Read file_path=./datepicker.md offset=501 limit=18`   |
+| 18  | SkyDatepickerInputHarness           | testing     | 519–588   | `Read file_path=./datepicker.md offset=519 limit=70`   |
+| 19  | SkyFuzzyDatepickerInputHarness      | testing     | 589–658   | `Read file_path=./datepicker.md offset=589 limit=70`   |
+| 20  | SkyDatepickerCalendarHarness        | testing     | 659–728   | `Read file_path=./datepicker.md offset=659 limit=70`   |
+| 21  | SkyDatepickerCalendarHarnessFilters | testing     | 729–738   | `Read file_path=./datepicker.md offset=729 limit=10`   |
+| 22  | SkyInputBoxHarness                  | testing     | 739–1042  | `Read file_path=./datepicker.md offset=739 limit=304`  |
+| 23  | Code Examples                       | examples    | 1043–1455 | `Read file_path=./datepicker.md offset=1043 limit=413` |

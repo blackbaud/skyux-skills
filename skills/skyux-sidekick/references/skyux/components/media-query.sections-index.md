@@ -16,9 +16,9 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | --- | ------------------------------ | ----------- | ------- | ------------------------------------------------------ |
 | 1   | Installation                   | development | 14–23   | `Read file_path=./media-query.md offset=14 limit=10`   |
 | 2   | SkyMediaQueryService           | development | 24–83   | `Read file_path=./media-query.md offset=24 limit=60`   |
-| 3   | SkyMediaBreakpoints            | development | 84–116  | `Read file_path=./media-query.md offset=84 limit=33`   |
-| 4   | SkyMediaQueryListener          | development | 117–126 | `Read file_path=./media-query.md offset=117 limit=10`  |
-| 5   | SkyBreakpoint                  | development | 127–136 | `Read file_path=./media-query.md offset=127 limit=10`  |
-| 6   | provideSkyMediaQueryTesting    | development | 137–144 | `Read file_path=./media-query.md offset=137 limit=8`   |
-| 7   | SkyMediaQueryTestingController | testing     | 145–164 | `Read file_path=./media-query.md offset=145 limit=20`  |
-| 8   | Code Examples                  | examples    | 165–421 | `Read file_path=./media-query.md offset=165 limit=257` |
+| 3   | SkyMediaBreakpoints            | development | 84–118  | `Read file_path=./media-query.md offset=84 limit=35`   |
+| 4   | SkyMediaQueryListener          | development | 119–130 | `Read file_path=./media-query.md offset=119 limit=12`  |
+| 5   | SkyBreakpoint                  | development | 131–142 | `Read file_path=./media-query.md offset=131 limit=12`  |
+| 6   | provideSkyMediaQueryTesting    | development | 143–152 | `Read file_path=./media-query.md offset=143 limit=10`  |
+| 7   | SkyMediaQueryTestingController | testing     | 153–172 | `Read file_path=./media-query.md offset=153 limit=20`  |
+| 8   | Code Examples                  | examples    | 173–429 | `Read file_path=./media-query.md offset=173 limit=257` |

@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                      | Lines   | Read invocation                                        |
 | --- | ---------------------------- | ------- | ------------------------------------------------------ |
-| 1   | Field group with basic setup | 337–522 | `Read file_path=./field-group.md offset=337 limit=186` |
-| 2   | Field group with help key    | 523–710 | `Read file_path=./field-group.md offset=523 limit=188` |
+| 1   | Field group with basic setup | 343–528 | `Read file_path=./field-group.md offset=343 limit=186` |
+| 2   | Field group with help key    | 529–716 | `Read file_path=./field-group.md offset=529 limit=188` |

@@ -222,6 +222,8 @@ Type: Type alias
 
 The type of error to display.
 
+SkyErrorType - TypeScript
+
     type SkyErrorType = "broken" | "construction" | "notfound" | "security"
 
 ## SkyErrorModalService
@@ -361,6 +363,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyErrorHarness` tha
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyErrorHarness` instances.
+
+SkyErrorHarnessFilters - TypeScript
 
     interface SkyErrorHarnessFilters {
       dataSkyId?: string | RegExp;

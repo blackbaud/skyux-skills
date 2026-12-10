@@ -25,13 +25,13 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 9   | SkyVerticalTabsetComponent           | development | 144–189  | `Read file_path=./vertical-tabs.md offset=144 limit=46`  |
 | 10  | SkyVerticalTabComponent              | development | 190–245  | `Read file_path=./vertical-tabs.md offset=190 limit=56`  |
 | 11  | SkyVerticalTabsetGroupComponent      | development | 246–269  | `Read file_path=./vertical-tabs.md offset=246 limit=24`  |
-| 12  | SkyVerticalTabLayoutType             | development | 270–279  | `Read file_path=./vertical-tabs.md offset=270 limit=10`  |
-| 13  | SkyVerticalTabsetHarness             | testing     | 280–421  | `Read file_path=./vertical-tabs.md offset=280 limit=142` |
-| 14  | SkyVerticalTabsetHarnessFilters      | testing     | 422–437  | `Read file_path=./vertical-tabs.md offset=422 limit=16`  |
-| 15  | SkyVerticalTabsetGroupHarness        | testing     | 438–527  | `Read file_path=./vertical-tabs.md offset=438 limit=90`  |
-| 16  | SkyVerticalTabsetGroupHarnessFilters | testing     | 528–548  | `Read file_path=./vertical-tabs.md offset=528 limit=21`  |
-| 17  | SkyVerticalTabButtonHarness          | testing     | 549–618  | `Read file_path=./vertical-tabs.md offset=549 limit=70`  |
-| 18  | SkyVerticalTabButtonHarnessFilters   | testing     | 619–639  | `Read file_path=./vertical-tabs.md offset=619 limit=21`  |
-| 19  | SkyVerticalTabContentHarness         | testing     | 640–741  | `Read file_path=./vertical-tabs.md offset=640 limit=102` |
-| 20  | SkyVerticalTabContentHarnessFilters  | testing     | 742–757  | `Read file_path=./vertical-tabs.md offset=742 limit=16`  |
-| 21  | Code Examples                        | examples    | 758–1276 | `Read file_path=./vertical-tabs.md offset=758 limit=519` |
+| 12  | SkyVerticalTabLayoutType             | development | 270–281  | `Read file_path=./vertical-tabs.md offset=270 limit=12`  |
+| 13  | SkyVerticalTabsetHarness             | testing     | 282–423  | `Read file_path=./vertical-tabs.md offset=282 limit=142` |
+| 14  | SkyVerticalTabsetHarnessFilters      | testing     | 424–441  | `Read file_path=./vertical-tabs.md offset=424 limit=18`  |
+| 15  | SkyVerticalTabsetGroupHarness        | testing     | 442–531  | `Read file_path=./vertical-tabs.md offset=442 limit=90`  |
+| 16  | SkyVerticalTabsetGroupHarnessFilters | testing     | 532–554  | `Read file_path=./vertical-tabs.md offset=532 limit=23`  |
+| 17  | SkyVerticalTabButtonHarness          | testing     | 555–624  | `Read file_path=./vertical-tabs.md offset=555 limit=70`  |
+| 18  | SkyVerticalTabButtonHarnessFilters   | testing     | 625–647  | `Read file_path=./vertical-tabs.md offset=625 limit=23`  |
+| 19  | SkyVerticalTabContentHarness         | testing     | 648–749  | `Read file_path=./vertical-tabs.md offset=648 limit=102` |
+| 20  | SkyVerticalTabContentHarnessFilters  | testing     | 750–767  | `Read file_path=./vertical-tabs.md offset=750 limit=18`  |
+| 21  | Code Examples                        | examples    | 768–1286 | `Read file_path=./vertical-tabs.md offset=768 limit=519` |

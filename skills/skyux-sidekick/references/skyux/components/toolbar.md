@@ -440,6 +440,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyToolbarHarness` instances.
 
+SkyToolbarHarnessFilters - TypeScript
+
     interface SkyToolbarHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -513,6 +515,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyToolbarSectionHar
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyToolbarSectionHarness` instances.
+
+SkyToolbarSectionHarnessFilters - TypeScript
 
     interface SkyToolbarSectionHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -623,6 +627,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyToolbarItemHarnes
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyToolbarItemHarness` instances.
+
+SkyToolbarItemHarnessFilters - TypeScript
 
     interface SkyToolbarItemHarnessFilters {
       dataSkyId?: string | RegExp;

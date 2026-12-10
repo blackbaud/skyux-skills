@@ -23,5 +23,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 7   | SkyEmailValidationModule    | development | 72–77   | `Read file_path=./email-validation.md offset=72 limit=6`   |
 | 8   | SkyEmailValidationDirective | development | 78–85   | `Read file_path=./email-validation.md offset=78 limit=8`   |
 | 9   | SkyValidators               | development | 86–115  | `Read file_path=./email-validation.md offset=86 limit=30`  |
-| 10  | skyEmail                    | development | 116–127 | `Read file_path=./email-validation.md offset=116 limit=12` |
-| 11  | Code Examples               | examples    | 128–221 | `Read file_path=./email-validation.md offset=128 limit=94` |
+| 10  | skyEmail                    | development | 116–129 | `Read file_path=./email-validation.md offset=116 limit=14` |
+| 11  | Code Examples               | examples    | 130–223 | `Read file_path=./email-validation.md offset=130 limit=94` |

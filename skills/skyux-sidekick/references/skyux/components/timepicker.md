@@ -202,11 +202,15 @@ Default: `"hh"`
 
 Type: Type alias
 
+SkyTimepickerTimeFormatType - TypeScript
+
     type SkyTimepickerTimeFormatType = "hh" | "HH"
 
 ## SkyTimepickerTimeOutput
 
 Type: Interface
+
+SkyTimepickerTimeOutput - TypeScript
 
     interface SkyTimepickerTimeOutput {
       customFormat: string;
@@ -311,6 +315,8 @@ These filters only work for standalone timepickers. For timepickers wrapped insi
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyTimepickerHarness` instances.
+
+SkyTimepickerFilters - TypeScript
 
     interface SkyTimepickerFilters {
       dataSkyId?: string | RegExp;

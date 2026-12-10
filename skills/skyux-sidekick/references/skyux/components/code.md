@@ -111,6 +111,8 @@ Type: Interface Preview
 
 A set of criteria that can be used to filter a list of `SkyCodeHarness` instances.
 
+SkyCodeHarnessFilters - TypeScript
+
     interface SkyCodeHarnessFilters {
       dataSkyId?: string | RegExp;
     }

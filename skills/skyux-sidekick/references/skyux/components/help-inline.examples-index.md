@@ -12,6 +12,6 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                              | Lines   | Read invocation                                       |
 | --- | ------------------------------------ | ------- | ----------------------------------------------------- |
-| 1   | Help inline button with popover      | 381–463 | `Read file_path=./help-inline.md offset=381 limit=83` |
-| 2   | Help inline with help key            | 464–543 | `Read file_path=./help-inline.md offset=464 limit=80` |
-| 3   | Help inline button with action click | 544–622 | `Read file_path=./help-inline.md offset=544 limit=79` |
+| 1   | Help inline button with popover      | 389–471 | `Read file_path=./help-inline.md offset=389 limit=83` |
+| 2   | Help inline with help key            | 472–551 | `Read file_path=./help-inline.md offset=472 limit=80` |
+| 3   | Help inline button with action click | 552–630 | `Read file_path=./help-inline.md offset=552 limit=79` |

@@ -23,15 +23,15 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 7   | Installation                                | development | 126–135  | `Read file_path=./selection-modal.md offset=126 limit=10`  |
 | 8   | SkySelectionModalService                    | development | 136–157  | `Read file_path=./selection-modal.md offset=136 limit=22`  |
 | 9   | SkySelectionModalInstance                   | development | 158–169  | `Read file_path=./selection-modal.md offset=158 limit=12`  |
-| 10  | SkyLookupSelectModeType                     | development | 170–175  | `Read file_path=./selection-modal.md offset=170 limit=6`   |
-| 11  | SkySelectionModalAddCallbackArgs            | development | 176–191  | `Read file_path=./selection-modal.md offset=176 limit=16`  |
-| 12  | SkySelectionModalAddClickEventArgs          | development | 192–207  | `Read file_path=./selection-modal.md offset=192 limit=16`  |
-| 13  | SkySelectionModalCloseArgs                  | development | 208–228  | `Read file_path=./selection-modal.md offset=208 limit=21`  |
-| 14  | SkySelectionModalOpenArgs                   | development | 229–301  | `Read file_path=./selection-modal.md offset=229 limit=73`  |
-| 15  | SkySelectionModalResult                     | development | 302–322  | `Read file_path=./selection-modal.md offset=302 limit=21`  |
-| 16  | SkySelectionModalSearchArgs                 | development | 323–348  | `Read file_path=./selection-modal.md offset=323 limit=26`  |
-| 17  | SkySelectionModalSearchResult               | development | 349–381  | `Read file_path=./selection-modal.md offset=349 limit=33`  |
-| 18  | SkySelectionModalHarness                    | testing     | 382–563  | `Read file_path=./selection-modal.md offset=382 limit=182` |
-| 19  | SkySelectionModalSearchResultHarness        | testing     | 564–797  | `Read file_path=./selection-modal.md offset=564 limit=234` |
-| 20  | SkySelectionModalSearchResultHarnessFilters | testing     | 798–818  | `Read file_path=./selection-modal.md offset=798 limit=21`  |
-| 21  | Code Examples                               | examples    | 819–1456 | `Read file_path=./selection-modal.md offset=819 limit=638` |
+| 10  | SkyLookupSelectModeType                     | development | 170–177  | `Read file_path=./selection-modal.md offset=170 limit=8`   |
+| 11  | SkySelectionModalAddCallbackArgs            | development | 178–195  | `Read file_path=./selection-modal.md offset=178 limit=18`  |
+| 12  | SkySelectionModalAddClickEventArgs          | development | 196–213  | `Read file_path=./selection-modal.md offset=196 limit=18`  |
+| 13  | SkySelectionModalCloseArgs                  | development | 214–236  | `Read file_path=./selection-modal.md offset=214 limit=23`  |
+| 14  | SkySelectionModalOpenArgs                   | development | 237–311  | `Read file_path=./selection-modal.md offset=237 limit=75`  |
+| 15  | SkySelectionModalResult                     | development | 312–334  | `Read file_path=./selection-modal.md offset=312 limit=23`  |
+| 16  | SkySelectionModalSearchArgs                 | development | 335–362  | `Read file_path=./selection-modal.md offset=335 limit=28`  |
+| 17  | SkySelectionModalSearchResult               | development | 363–397  | `Read file_path=./selection-modal.md offset=363 limit=35`  |
+| 18  | SkySelectionModalHarness                    | testing     | 398–579  | `Read file_path=./selection-modal.md offset=398 limit=182` |
+| 19  | SkySelectionModalSearchResultHarness        | testing     | 580–813  | `Read file_path=./selection-modal.md offset=580 limit=234` |
+| 20  | SkySelectionModalSearchResultHarnessFilters | testing     | 814–836  | `Read file_path=./selection-modal.md offset=814 limit=23`  |
+| 21  | Code Examples                               | examples    | 837–1474 | `Read file_path=./selection-modal.md offset=837 limit=638` |

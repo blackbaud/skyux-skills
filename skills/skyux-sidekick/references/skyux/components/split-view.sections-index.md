@@ -28,13 +28,13 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 12  | SkySplitViewWorkspaceComponent        | development | 212–225  | `Read file_path=./split-view.md offset=212 limit=14`   |
 | 13  | SkySplitViewWorkspaceContentComponent | development | 226–233  | `Read file_path=./split-view.md offset=226 limit=8`    |
 | 14  | SkySplitViewWorkspaceFooterComponent  | development | 234–241  | `Read file_path=./split-view.md offset=234 limit=8`    |
-| 15  | SkySplitViewDockType                  | development | 242–247  | `Read file_path=./split-view.md offset=242 limit=6`    |
-| 16  | SkySplitViewMessage                   | development | 248–261  | `Read file_path=./split-view.md offset=248 limit=14`   |
-| 17  | SkySplitViewMessageType               | development | 262–277  | `Read file_path=./split-view.md offset=262 limit=16`   |
-| 18  | SkySplitViewHarness                   | testing     | 278–355  | `Read file_path=./split-view.md offset=278 limit=78`   |
-| 19  | SkySplitViewHarnessFilters            | testing     | 356–371  | `Read file_path=./split-view.md offset=356 limit=16`   |
-| 20  | SkySplitViewDrawerHarness             | testing     | 372–461  | `Read file_path=./split-view.md offset=372 limit=90`   |
-| 21  | SkySplitViewWorkspaceHarness          | testing     | 462–567  | `Read file_path=./split-view.md offset=462 limit=106`  |
-| 22  | SkySplitViewWorkspaceContentHarness   | testing     | 568–649  | `Read file_path=./split-view.md offset=568 limit=82`   |
-| 23  | SkySplitViewWorkspaceFooterHarness    | testing     | 650–731  | `Read file_path=./split-view.md offset=650 limit=82`   |
-| 24  | Code Examples                         | examples    | 732–2143 | `Read file_path=./split-view.md offset=732 limit=1412` |
+| 15  | SkySplitViewDockType                  | development | 242–249  | `Read file_path=./split-view.md offset=242 limit=8`    |
+| 16  | SkySplitViewMessage                   | development | 250–265  | `Read file_path=./split-view.md offset=250 limit=16`   |
+| 17  | SkySplitViewMessageType               | development | 266–283  | `Read file_path=./split-view.md offset=266 limit=18`   |
+| 18  | SkySplitViewHarness                   | testing     | 284–361  | `Read file_path=./split-view.md offset=284 limit=78`   |
+| 19  | SkySplitViewHarnessFilters            | testing     | 362–379  | `Read file_path=./split-view.md offset=362 limit=18`   |
+| 20  | SkySplitViewDrawerHarness             | testing     | 380–469  | `Read file_path=./split-view.md offset=380 limit=90`   |
+| 21  | SkySplitViewWorkspaceHarness          | testing     | 470–575  | `Read file_path=./split-view.md offset=470 limit=106`  |
+| 22  | SkySplitViewWorkspaceContentHarness   | testing     | 576–657  | `Read file_path=./split-view.md offset=576 limit=82`   |
+| 23  | SkySplitViewWorkspaceFooterHarness    | testing     | 658–739  | `Read file_path=./split-view.md offset=658 limit=82`   |
+| 24  | Code Examples                         | examples    | 740–2151 | `Read file_path=./split-view.md offset=740 limit=1412` |

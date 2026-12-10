@@ -171,6 +171,8 @@ An event that the selection modal instance emits when it closes. It emits a `Sky
 
 Type: Type alias
 
+SkyLookupSelectModeType - TypeScript
+
     type SkyLookupSelectModeType = "single" | "multiple"
 
 ## SkySelectionModalAddCallbackArgs
@@ -178,6 +180,8 @@ Type: Type alias
 Type: Interface
 
 Specifies the information for the callback used when adding a new item to a selection modal instance.
+
+SkySelectionModalAddCallbackArgs - TypeScript
 
     interface SkySelectionModalAddCallbackArgs {
       item: any;
@@ -195,6 +199,8 @@ Type: Interface
 
 Specifies a callback function for the consumer to use to notify the selection modal that a new item has been added.
 
+SkySelectionModalAddClickEventArgs - TypeScript
+
     interface SkySelectionModalAddClickEventArgs {
       itemAdded: (args: SkySelectionModalAddCallbackArgs) => void;
     }
@@ -210,6 +216,8 @@ A callback function for the consumer to use to notify the selection modal that a
 Type: Interface
 
 The result from the selection modal.
+
+SkySelectionModalCloseArgs - TypeScript
 
     interface SkySelectionModalCloseArgs {
       reason: "cancel" | "close" | "save";
@@ -231,6 +239,8 @@ A collection of items the user selected. This property is only set when the `res
 Type: Interface
 
 Parameters for the selection modal.
+
+SkySelectionModalOpenArgs - TypeScript
 
     interface SkySelectionModalOpenArgs {
       addClick?: (args: SkySelectionModalAddClickEventArgs) => void;
@@ -305,6 +315,8 @@ Type: Interface
 
 The result from the selection modal.
 
+SkySelectionModalResult - TypeScript
+
     interface SkySelectionModalResult {
       result: "cancel" | "save";
       selectedItems?: unknown[];
@@ -325,6 +337,8 @@ A collection of items the user selected. This property is only set when the `res
 Type: Interface
 
 Arguments passed when an asynchronous search is executed from the selection modal service.
+
+SkySelectionModalSearchArgs - TypeScript
 
     interface SkySelectionModalSearchArgs {
       continuationData?: unknown;
@@ -351,6 +365,8 @@ The search text entered by the user.
 Type: Interface
 
 The result of searching for items to display in a selection modal.
+
+SkySelectionModalSearchResult - TypeScript
 
     interface SkySelectionModalSearchResult {
       continuationData?: unknown;
@@ -800,6 +816,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyRepeaterItemHarne
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkySelectionModalSearchResultHarness` instances.
+
+SkySelectionModalSearchResultHarnessFilters - TypeScript
 
     interface SkySelectionModalSearchResultHarnessFilters {
       contentText?: string | RegExp;

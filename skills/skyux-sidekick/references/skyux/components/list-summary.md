@@ -296,6 +296,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyListSummaryHarness](./list-summary.md#class_sky-list-summary-harness) instances.
 
+SkyListSummaryHarnessFilters - TypeScript
+
     interface SkyListSummaryHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -381,6 +383,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyListSummaryItemHa
 Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyListSummaryItemHarness](./list-summary.md#class_sky-list-summary-item-harness) instances.
+
+SkyListSummaryItemHarnessFilters - TypeScript
 
     interface SkyListSummaryItemHarnessFilters {
       dataSkyId?: string | RegExp;

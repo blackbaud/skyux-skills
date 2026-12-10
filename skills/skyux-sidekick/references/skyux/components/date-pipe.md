@@ -33,6 +33,8 @@ Formats date values according to locale rules.
 
 ### Example
 
+SkyDatePipe example - HTML
+
     {{ myDate | skyDate }}
 
 ### Methods
@@ -69,6 +71,8 @@ Formats date values using two or more date tokens that represent the day, month,
 
 ### Example
 
+SkyFuzzyDatePipe example - HTML
+
     {{ myFuzzyDate | skyFuzzyDate:'MMM Y' }}
 
 ### Methods
@@ -98,6 +102,8 @@ Specifies the locale code to use in the transform.
 ## SkyFuzzyDate
 
 Type: Interface
+
+SkyFuzzyDate - TypeScript
 
     interface SkyFuzzyDate {
       day?: number;

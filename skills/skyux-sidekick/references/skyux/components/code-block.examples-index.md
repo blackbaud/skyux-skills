@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                     | Lines   | Read invocation                                      |
 | --- | --------------------------- | ------- | ---------------------------------------------------- |
-| 1   | Code block with a file name | 229–306 | `Read file_path=./code-block.md offset=229 limit=78` |
+| 1   | Code block with a file name | 241–318 | `Read file_path=./code-block.md offset=241 limit=78` |

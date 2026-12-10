@@ -21,8 +21,8 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | Installation                | development | 202–211 | `Read file_path=./label.md offset=202 limit=10`  |
 | 6   | SkyLabelModule              | development | 212–217 | `Read file_path=./label.md offset=212 limit=6`   |
 | 7   | SkyLabelComponent           | development | 218–239 | `Read file_path=./label.md offset=218 limit=22`  |
-| 8   | SkyLabelType                | development | 240–245 | `Read file_path=./label.md offset=240 limit=6`   |
-| 9   | SkyIndicatorDescriptionType | development | 246–253 | `Read file_path=./label.md offset=246 limit=8`   |
-| 10  | SkyLabelHarness             | testing     | 254–307 | `Read file_path=./label.md offset=254 limit=54`  |
-| 11  | SkyLabelHarnessFilters      | testing     | 308–323 | `Read file_path=./label.md offset=308 limit=16`  |
-| 12  | Code Examples               | examples    | 324–475 | `Read file_path=./label.md offset=324 limit=152` |
+| 8   | SkyLabelType                | development | 240–247 | `Read file_path=./label.md offset=240 limit=8`   |
+| 9   | SkyIndicatorDescriptionType | development | 248–257 | `Read file_path=./label.md offset=248 limit=10`  |
+| 10  | SkyLabelHarness             | testing     | 258–311 | `Read file_path=./label.md offset=258 limit=54`  |
+| 11  | SkyLabelHarnessFilters      | testing     | 312–329 | `Read file_path=./label.md offset=312 limit=18`  |
+| 12  | Code Examples               | examples    | 330–481 | `Read file_path=./label.md offset=330 limit=152` |

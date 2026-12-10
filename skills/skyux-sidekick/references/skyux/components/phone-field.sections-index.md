@@ -24,9 +24,9 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 8   | SkyPhoneFieldModule             | development | 148–153 | `Read file_path=./phone-field.md offset=148 limit=6`   |
 | 9   | SkyPhoneFieldComponent          | development | 154–193 | `Read file_path=./phone-field.md offset=154 limit=40`  |
 | 10  | SkyPhoneFieldInputDirective     | development | 194–215 | `Read file_path=./phone-field.md offset=194 limit=22`  |
-| 11  | SkyPhoneFieldCountry            | development | 216–244 | `Read file_path=./phone-field.md offset=216 limit=29`  |
-| 12  | SkyPhoneFieldNumberReturnFormat | development | 245–254 | `Read file_path=./phone-field.md offset=245 limit=10`  |
-| 13  | SkyPhoneFieldHarness            | testing     | 255–330 | `Read file_path=./phone-field.md offset=255 limit=76`  |
-| 14  | SkyPhoneFieldHarnessFilters     | testing     | 331–346 | `Read file_path=./phone-field.md offset=331 limit=16`  |
-| 15  | SkyPhoneFieldInputHarness       | testing     | 347–416 | `Read file_path=./phone-field.md offset=347 limit=70`  |
-| 16  | Code Examples                   | examples    | 417–586 | `Read file_path=./phone-field.md offset=417 limit=170` |
+| 11  | SkyPhoneFieldCountry            | development | 216–246 | `Read file_path=./phone-field.md offset=216 limit=31`  |
+| 12  | SkyPhoneFieldNumberReturnFormat | development | 247–258 | `Read file_path=./phone-field.md offset=247 limit=12`  |
+| 13  | SkyPhoneFieldHarness            | testing     | 259–334 | `Read file_path=./phone-field.md offset=259 limit=76`  |
+| 14  | SkyPhoneFieldHarnessFilters     | testing     | 335–352 | `Read file_path=./phone-field.md offset=335 limit=18`  |
+| 15  | SkyPhoneFieldInputHarness       | testing     | 353–422 | `Read file_path=./phone-field.md offset=353 limit=70`  |
+| 16  | Code Examples                   | examples    | 423–592 | `Read file_path=./phone-field.md offset=423 limit=170` |

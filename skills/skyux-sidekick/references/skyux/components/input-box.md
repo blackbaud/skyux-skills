@@ -308,6 +308,8 @@ Type: Type alias Preview
 
 The display style of the button.
 
+SkyInputBoxButtonStyle - TypeScript
+
     type SkyInputBoxButtonStyle = "default" | "inset"
 
 SKY UX test harnesses are built upon Angular CDK component harnesses. For more information see the [Angular CDK component harness documentation](https://material.angular.io/cdk/test-harnesses/overview).
@@ -411,6 +413,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyInputBoxButtonHar
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyInputBoxButtonHarness` instances.
+
+SkyInputBoxButtonHarnessFilters - TypeScript
 
     interface SkyInputBoxButtonHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -732,6 +736,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of [SkyInputBoxHarness](./input-box.md#class_sky-input-box-harness) instances.
 
+SkyInputBoxHarnessFilters - TypeScript
+
     interface SkyInputBoxHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -783,6 +789,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFormErrorHarness`
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFormErrorHarness` instances.
+
+SkyFormErrorHarnessFilters - TypeScript
 
     interface SkyFormErrorHarnessFilters {
       dataSkyId?: string | RegExp;

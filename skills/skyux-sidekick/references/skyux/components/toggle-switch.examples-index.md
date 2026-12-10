@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                        | Lines   | Read invocation                                          |
 | --- | ------------------------------ | ------- | -------------------------------------------------------- |
-| 1   | Toggle switch with basic setup | 306–410 | `Read file_path=./toggle-switch.md offset=306 limit=105` |
-| 2   | Toggle switch with help key    | 411–518 | `Read file_path=./toggle-switch.md offset=411 limit=108` |
+| 1   | Toggle switch with basic setup | 310–414 | `Read file_path=./toggle-switch.md offset=310 limit=105` |
+| 2   | Toggle switch with help key    | 415–522 | `Read file_path=./toggle-switch.md offset=415 limit=108` |

@@ -27,7 +27,7 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 11  | SkyKeyInfoComponent      | development | 157–182 | `Read file_path=./key-info.md offset=157 limit=26`  |
 | 12  | SkyKeyInfoLabelComponent | development | 183–190 | `Read file_path=./key-info.md offset=183 limit=8`   |
 | 13  | SkyKeyInfoValueComponent | development | 191–198 | `Read file_path=./key-info.md offset=191 limit=8`   |
-| 14  | SkyKeyInfoLayoutType     | development | 199–206 | `Read file_path=./key-info.md offset=199 limit=8`   |
-| 15  | SkyKeyInfoHarness        | testing     | 207–276 | `Read file_path=./key-info.md offset=207 limit=70`  |
-| 16  | SkyKeyInfoHarnessFilters | testing     | 277–292 | `Read file_path=./key-info.md offset=277 limit=16`  |
-| 17  | Code Examples            | examples    | 293–518 | `Read file_path=./key-info.md offset=293 limit=226` |
+| 14  | SkyKeyInfoLayoutType     | development | 199–208 | `Read file_path=./key-info.md offset=199 limit=10`  |
+| 15  | SkyKeyInfoHarness        | testing     | 209–278 | `Read file_path=./key-info.md offset=209 limit=70`  |
+| 16  | SkyKeyInfoHarnessFilters | testing     | 279–296 | `Read file_path=./key-info.md offset=279 limit=18`  |
+| 17  | Code Examples            | examples    | 297–522 | `Read file_path=./key-info.md offset=297 limit=226` |

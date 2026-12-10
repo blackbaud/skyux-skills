@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                | Lines   | Read invocation                                    |
 | --- | -------------------------------------- | ------- | -------------------------------------------------- |
-| 1   | Popover with basic setup               | 511–614 | `Read file_path=./popover.md offset=511 limit=104` |
-| 2   | Popover with programmatic interactions | 615–676 | `Read file_path=./popover.md offset=615 limit=62`  |
+| 1   | Popover with basic setup               | 535–638 | `Read file_path=./popover.md offset=535 limit=104` |
+| 2   | Popover with programmatic interactions | 639–700 | `Read file_path=./popover.md offset=639 limit=62`  |

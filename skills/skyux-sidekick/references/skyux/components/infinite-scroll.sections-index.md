@@ -18,5 +18,5 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 2   | SkyInfiniteScrollModule         | development | 20–25   | `Read file_path=./infinite-scroll.md offset=20 limit=6`    |
 | 3   | SkyInfiniteScrollComponent      | development | 26–53   | `Read file_path=./infinite-scroll.md offset=26 limit=28`   |
 | 4   | SkyInfiniteScrollHarness        | testing     | 54–99   | `Read file_path=./infinite-scroll.md offset=54 limit=46`   |
-| 5   | SkyInfiniteScrollHarnessFilters | testing     | 100–115 | `Read file_path=./infinite-scroll.md offset=100 limit=16`  |
-| 6   | Code Examples                   | examples    | 116–258 | `Read file_path=./infinite-scroll.md offset=116 limit=143` |
+| 5   | SkyInfiniteScrollHarnessFilters | testing     | 100–117 | `Read file_path=./infinite-scroll.md offset=100 limit=18`  |
+| 6   | Code Examples                   | examples    | 118–260 | `Read file_path=./infinite-scroll.md offset=118 limit=143` |

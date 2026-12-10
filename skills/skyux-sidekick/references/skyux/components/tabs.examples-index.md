@@ -10,9 +10,9 @@ example_count: 4
 
 Read only the slice you need. Each entry below gives the exact `Read` arguments to load one example from `tabs.md`.
 
-| #   | Example                                            | Lines    | Read invocation                                 |
-| --- | -------------------------------------------------- | -------- | ----------------------------------------------- |
-| 1   | Tabs with basic setup                              | 731–802  | `Read file_path=./tabs.md offset=731 limit=72`  |
-| 2   | Tabs with add and close buttons                    | 803–901  | `Read file_path=./tabs.md offset=803 limit=99`  |
-| 3   | Tabs bound to an array                             | 902–988  | `Read file_path=./tabs.md offset=902 limit=87`  |
-| 4   | Tabs bound to an array, with add and close buttons | 989–1105 | `Read file_path=./tabs.md offset=989 limit=117` |
+| #   | Example                                            | Lines     | Read invocation                                  |
+| --- | -------------------------------------------------- | --------- | ------------------------------------------------ |
+| 1   | Tabs with basic setup                              | 747–818   | `Read file_path=./tabs.md offset=747 limit=72`   |
+| 2   | Tabs with add and close buttons                    | 819–917   | `Read file_path=./tabs.md offset=819 limit=99`   |
+| 3   | Tabs bound to an array                             | 918–1004  | `Read file_path=./tabs.md offset=918 limit=87`   |
+| 4   | Tabs bound to an array, with add and close buttons | 1005–1121 | `Read file_path=./tabs.md offset=1005 limit=117` |

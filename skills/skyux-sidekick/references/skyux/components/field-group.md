@@ -212,11 +212,15 @@ Default: `false`
 
 Type: Type alias
 
+SkyFieldGroupHeadingLevel - TypeScript
+
     type SkyFieldGroupHeadingLevel = 3 | 4
 
 ## SkyFieldGroupHeadingStyle
 
 Type: Type alias
+
+SkyFieldGroupHeadingStyle - TypeScript
 
     type SkyFieldGroupHeadingStyle = 3 | 4
 
@@ -321,6 +325,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyFieldGroupHarness
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyFieldGroupHarness` instances.
+
+SkyFieldGroupHarnessFilters - TypeScript
 
     interface SkyFieldGroupHarnessFilters {
       dataSkyId?: string | RegExp;

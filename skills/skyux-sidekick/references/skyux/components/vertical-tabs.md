@@ -273,6 +273,8 @@ Type: Type alias
 
 The layout to apply to a vertical tab's content. Layouts apply spacing that corresponds with the top-level component type used within the tab, or constrain the tab contents to the available viewport in the case of `fit`.
 
+SkyVerticalTabLayoutType - TypeScript
+
     type SkyVerticalTabLayoutType = "none" | "blocks" | "fit" | "list"
 
 SKY UX test harnesses are built upon Angular CDK component harnesses. For more information see the [Angular CDK component harness documentation](https://material.angular.io/cdk/test-harnesses/overview).
@@ -425,6 +427,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyVerticalTabsetHarness` instances.
 
+SkyVerticalTabsetHarnessFilters - TypeScript
+
     interface SkyVerticalTabsetHarnessFilters {
       dataSkyId?: string | RegExp;
     }
@@ -531,6 +535,8 @@ Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyVerticalTabsetGroupHarness` instances.
 
+SkyVerticalTabsetGroupHarnessFilters - TypeScript
+
     interface SkyVerticalTabsetGroupHarnessFilters {
       dataSkyId?: string | RegExp;
       groupHeading?: string;
@@ -621,6 +627,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyVerticalTabButton
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyVerticalTabButtonHarness` instances.
+
+SkyVerticalTabButtonHarnessFilters - TypeScript
 
     interface SkyVerticalTabButtonHarnessFilters {
       dataSkyId?: string | RegExp;
@@ -744,6 +752,8 @@ Gets a `HarnessPredicate` that can be used to search for a `SkyVerticalTabConten
 Type: Interface
 
 A set of criteria that can be used to filter a list of `SkyVerticalTabContentHarness` instances.
+
+SkyVerticalTabContentHarnessFilters - TypeScript
 
     interface SkyVerticalTabContentHarnessFilters {
       dataSkyId?: string | RegExp;
