@@ -11,7 +11,7 @@ The progress indicator wizard component is deprecated in favor of the [tabs wiza
 
 SKY UX created a migration script to help you migrate to the tabs wizard. From a project that uses the progress indicator wizard, run the following command:
 
-Bash
+Migration command - Bash
 
     npx ng g @skyux/packages:convert-progress-indicator-wizard-to-tab-wizard
 

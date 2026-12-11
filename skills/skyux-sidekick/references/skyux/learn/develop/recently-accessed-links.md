@@ -15,7 +15,7 @@ Some applications may want to display a list of recently accessed links to help 
 
 To implement recently accessed links, you must provide an implementation of `SkyRecentlyAccessedService`.
 
-TypeScript
+Root module configuration - TypeScript
 
     import {
       SkyRecentlyAccessedService
@@ -37,7 +37,7 @@ TypeScript
 
 Next, you implement a service to push and retrieve recently accessed links:
 
-TypeScript
+Recently accessed service implementation - TypeScript
 
     import {
       Injectable
@@ -84,6 +84,8 @@ TypeScript
 ## Implementation
 
 With the service in place, a small amount of code is needed to display the list of recently accessed links:
+
+Recently accessed link list markup - HTML
 
     <sky-link-list-recently-accessed
       [recentLinks]="{ requestedRoutes: [{ app:'example', route: '/opportunities' }] }"

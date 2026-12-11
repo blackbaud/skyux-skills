@@ -11,7 +11,7 @@ The Stache action buttons component is deprecated in favor of the [action button
 
 SKY UX didn't create a migration script because of differences between the Stache and SKY UX action buttons. Instead, SKY UX created the following AI prompt to manually migrate your code. An AI tool will speed up the migration, but be sure to review the output carefully because AI responses may not be 100 percent complete and accurate.
 
-Markdown
+AI migration prompt - Markdown
 
     Scan the .html files in this repository, find the files that use the
     `stache-action-buttons` element, and use the instructions at

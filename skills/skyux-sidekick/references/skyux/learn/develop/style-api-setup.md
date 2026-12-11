@@ -15,13 +15,15 @@ If you are using SKY UX components directly, the style API is already available 
 
 If you aren't using Angular, you can still consume the SKY UX style API by installing the `@blackbaud/skyux-design-tokens` package via NPM and including the `base_blackbaud_public-api.css` file in your project. You can follow the typical pattern for your framework, or you can import it directly into your stylesheet, like below:
 
-CSS
+Stylesheet import - CSS
 
     @import '@blackbaud/skyux-design-tokens/bundles/base_blackbaud_public-api.css';
 
 ## Using the CDN
 
 The stylesheet is also available via a CDN. The current major version is 6; the URL will return the latest minor and patch version.
+
+CDN stylesheet link - HTML
 
     <!DOCTYPE html>
     <html lang="en">

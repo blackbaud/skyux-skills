@@ -15,7 +15,7 @@ Many applications provide a set of help topics that open in a common window or c
 
 To implement global help, you must provide an implementation of `SkyHelpService` in your SPA's root module.
 
-TypeScript
+Root module configuration - TypeScript
 
     import {
       SkyHelpService
@@ -39,7 +39,7 @@ Next, you implement a service to display global help for a given help key. The h
 
 The following example builds a URL with the help key as the path and opens that URL in a new browser window.
 
-TypeScript
+Help service implementation - TypeScript
 
     import {
       Injectable
@@ -61,6 +61,8 @@ TypeScript
 With the above configuration, SKY UX components in your application that have the `helpKey` input will open the help topic you specify using your help service.
 
 The following example specifies the help key `my-help-topic.html` on a [SKY UX input box.](../../components/input-box.md) A help button displays next to the input box's label and opens `https://example.com/help/my-help-topic.html` in a new window when clicked.
+
+Input box with a help key - HTML
 
     <sky-input-box
       helpKey="my-help-topic.html"

@@ -15,13 +15,13 @@ The `eslint-config-skyux` package requires `angular-eslint`. Follow the [`angula
 
 To install the `eslint-config-skyux` package, run the following command in the context of your Angular CLI project.
 
-Bash
+ESLint config installation command - Bash
 
     ng add eslint-config-skyux
 
 Open your `eslint.config.mjs` file in the root of your project and replace its contents with the following code.
 
-eslint.config.mjs JavaScript
+eslint.config.mjs - JavaScript
 
     import skyux from 'eslint-config-skyux';
     import tseslint from 'typescript-eslint';
@@ -63,7 +63,7 @@ eslint.config.mjs JavaScript
 
 To lint your project, run the following command. The `--fix` option automatically fixes some errors in your code, but this option can't fix all errors.
 
-Bash
+Lint command - Bash
 
     ng lint --fix
 
@@ -82,13 +82,13 @@ The `eslint-config-skyux` recommended config includes:
 
 To install the `stylelint-config-skyux` package, run the following command in the context of your Angular CLI project.
 
-Bash
+Stylelint config installation command - Bash
 
     ng add stylelint-config-skyux
 
 Then create a `stylelint.config.mjs` file in the root of your project and add the following code.
 
-stylelint.config.mjs JavaScript
+stylelint.config.mjs - JavaScript
 
     export default {
       extends: ['stylelint-config-skyux'],
@@ -98,7 +98,7 @@ stylelint.config.mjs JavaScript
 
 To lint your stylesheets, run the following command. The `--fix` option automatically fixes some errors, but this option can't fix all errors.
 
-Bash
+Stylelint command - Bash
 
     npx stylelint "src/**/*.scss" --fix
 
@@ -115,7 +115,7 @@ These ESLint and Stylelint rules ensure that you don't use deprecated, private, 
 
 To use the ESLint rules, include the following in your `eslint.config.mjs` file:
 
-JavaScript
+eslint.config.mjs - JavaScript
 
     {
       files: ['**/*.ts'],
@@ -134,7 +134,7 @@ JavaScript
 
 To use the Stylelint rules, include the following in your `stylelint.config.mjs` file:
 
-JavaScript
+stylelint.config.mjs - JavaScript
 
     rules: {
         'skyux-stylelint/no-invalid-sky-custom-properties': true,

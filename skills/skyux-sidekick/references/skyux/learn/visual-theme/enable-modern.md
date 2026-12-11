@@ -11,7 +11,7 @@ Standalone SKY UX SPAs define their visual themes. In general, standalone SPA au
 
 Add `provideInitialTheme('modern')` to `providers` in the `ApplicationConfig`:
 
-main.ts TypeScript
+main.ts - TypeScript
 
     import { bootstrapApplication } from '@angular/platform-browser';
     import { provideInitialTheme } from '@skyux/theme';

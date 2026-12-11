@@ -13,7 +13,7 @@ We strongly recommend migrating to standalone components because they provide cl
 
 SKY UX created a migration script to help you migrate to standalone components. From an up-to-date SKY UX 13+ project that uses components and directives with `standalone: false`, run the following command:
 
-Bash
+Migration command - Bash
 
     npx ng g @skyux/packages:standalone-migration
 
@@ -25,6 +25,6 @@ After you run the migration script, perform the following actions in your projec
 - Consider whether to convert the SPA to lazy-loaded routes using standalone components. For information, see the [Angular documentation on lazy loading migration](https://angular.dev/reference/migrations/route-lazy-loading).
 - The migration script updates `NgModule` files but leaves them in place so that you can reference them in tests or export them from libraries. If you no longer need them, remove them using the following command:
 
-  Bash
+  Prune NgModules command - Bash
 
       npx ng g @angular/core:standalone-migration --mode=prune-ng-modules

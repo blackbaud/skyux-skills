@@ -15,7 +15,7 @@ Karma is no longer maintained by its authors, and Angular has moved to Vitest as
 
 SKY UX created a migration script to replace the `@skyux-sdk/testing` matchers with the `@skyux-sdk/vitest` matchers. From a project that uses the Jasmine matchers, run the following command:
 
-Bash
+Migration command - Bash
 
     ng generate @skyux/packages:migrate-karma-to-vitest
 

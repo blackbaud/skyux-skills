@@ -11,7 +11,7 @@ The page summary component is deprecated in favor of the [page](../../../compone
 
 SKY UX created a migration script to help you migrate to the page header component. From a project that uses the page summary component, run the following command:
 
-Bash
+Migration command - Bash
 
     npx ng g @skyux/packages:convert-page-summary-to-page-header
 

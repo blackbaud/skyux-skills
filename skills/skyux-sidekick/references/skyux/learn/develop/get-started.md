@@ -40,7 +40,7 @@ SKY UX is made up of multiple NPM packages, so to use any particular component, 
 
 The `@skyux/packages` NPM package holds Angular CLI schematics that make installing and updating SKY UX component libraries easier. To install common SKY UX libraries for your project, run the following Angular CLI command:
 
-Bash
+Install common SKY UX libraries command - Bash
 
     ng add @skyux/packages --skip-confirmation
 
@@ -48,9 +48,10 @@ Bash
 
 Open your project's `angular.json` file, locate the `projects/<your-project-name>/architect/build/options/styles` property, and confirm that the SKY UX stylesheets are listed first in the array:
 
-JSON
+angular.json - JSON
 
-    "styles": ["@skyux/theme/css/sky.css", "@skyux/theme/css/themes/modern/styles.css", "src/styles.scss"]
+    "styles": ["@skyux/theme/css/sky.css",
+    "@skyux/theme/css/themes/modern/styles.css", "src/styles.scss"]
 
 ## Using SKY UX
 
@@ -58,13 +59,13 @@ JSON
 
 In this guide, we use the SKY UX alert component, which is part of the `@skyux/indicators` library. Install the library with the following command:
 
-Bash
+Install indicators library command - Bash
 
     npm i @skyux/indicators --save-exact
 
 After installing the indicators package, add `SkyAlertModule` to the `imports` array in your application's `AppModule`.
 
-TypeScript
+Import SkyAlertModule into AppModule - TypeScript
 
     import { CommonModule } from '@angular/common';
     import { NgModule } from '@angular/core';
@@ -85,13 +86,15 @@ If you are using a lazy-loaded feature module, import `SkyAlertModule` into your
 
 Pick a component in your application and add the following markup to its template. (If you created an application for this guide, remove the markup from `app.component.html` except for `<router-outlet></router-outlet>` and replace it with this markup.)
 
+Alert markup - HTML
+
     <sky-alert alertType="info" class="sky-theme-margin-bottom-l">Hello world!</sky-alert>
 
 ### Serve your application
 
 Finally, launch your application to verify the alert is displayed on your component:
 
-Bash
+Serve command - Bash
 
     ng serve --open
 
@@ -107,6 +110,6 @@ To use other SKY UX components, see the [components documentation.](../../compon
 
 Keeping up with updates to individual SKY UX libraries can be tedious. To help with this, you can update all SKY UX packages that are installed in your application by running the following command:
 
-Bash
+Update command - Bash
 
     ng update @skyux/packages

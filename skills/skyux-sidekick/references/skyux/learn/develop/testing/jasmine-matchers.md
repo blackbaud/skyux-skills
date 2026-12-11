@@ -11,7 +11,7 @@ The `@skyux-sdk/testing` package provides matchers for Karma and Jasmine unit te
 
 To add the `@skyux-sdk/testing` package to your project, run the following command:
 
-Bash
+Install command - Bash
 
     ng add @skyux-sdk/testing
 

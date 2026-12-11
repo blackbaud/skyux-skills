@@ -11,7 +11,7 @@ The grid component is deprecated in favor of the [data grid](../../../components
 
 SKY UX created a migration script to help you migrate to the data grid component. From a project that uses the grid component, run the following schematic to convert most existing `<sky-grid>` markup to `<sky-data-grid>`:
 
-Bash
+Migration command - Bash
 
     ng generate @skyux/packages:convert-grid-to-data-grid
 

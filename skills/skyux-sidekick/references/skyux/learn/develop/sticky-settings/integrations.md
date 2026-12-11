@@ -7,7 +7,7 @@ Reference: https://developer.blackbaud.com/skyux/learn/develop/sticky-settings/i
 
 To save user configuration settings in custom components, use the `SkyUIConfigService` as illustrated in the following code sample. The `key` that you provide to the `UIConfigService` must be unique within your SPA.
 
-TypeScript
+Custom component with sticky settings - TypeScript
 
     import {
       OnInit
@@ -40,6 +40,6 @@ TypeScript
       }
       private acceptedValue = {
         "value": false
-      }  ;
+      };
       private acceptedKey = 'agreement-accepted';
     }

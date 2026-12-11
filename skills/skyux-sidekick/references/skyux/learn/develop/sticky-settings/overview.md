@@ -9,14 +9,14 @@ Sticky settings save user preferences across sessions in data managers, flyouts,
 
 To implement sticky settings, you must provide a class for `SkyUIConfigService` in your SPA's root module.
 
-TypeScript
+Root module provider - TypeScript
 
     import {
       AppUIConfigService
-    }   from './shared/services/app-ui-config.service';
+    } from './shared/services/app-ui-config.service';
     import {
       SkyUIConfigService
-    }   from '@skyux/core';
+    } from '@skyux/core';
     @NgModule({
       providers: [
         {
@@ -28,7 +28,7 @@ TypeScript
 
 Next, you implement a service to retrieve stored settings. The following example provides `AppUIConfigService` to utilize the [ngx-webstorage-service](https://github.com/dscheerens/ngx-webstorage-service). You could just as easily implement the service to call your backend if you store settings across devices.
 
-TypeScript
+app-ui-config.service.ts - TypeScript
 
     import {
       Injectable

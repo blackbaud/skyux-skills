@@ -11,7 +11,7 @@ The definition list component is deprecated in favor of the [description list](.
 
 SKY UX created a migration script to help you migrate to the description list component. From a project that uses the definition list component, run the following command:
 
-Bash
+Migration command - Bash
 
     npx ng g @skyux/packages:convert-definition-list-to-description-list
 

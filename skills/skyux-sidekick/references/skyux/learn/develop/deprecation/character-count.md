@@ -11,7 +11,7 @@ The character count component is deprecated in favor of the [input box](../../..
 
 SKY UX didn't create a migration script because the character count component requires consumers to wire up their own indicator and error message, and those implementations vary. Instead, SKY UX created the following AI prompt to manually migrate your code. An AI tool will speed up the migration, but be sure to review the output carefully because AI responses may not be 100 percent complete and accurate.
 
-Markdown
+AI migration prompt - Markdown
 
     Scan the .html and .ts files in this repository, find the files that use the
     `skyCharacterCounter` directive or the `sky-character-counter-indicator`

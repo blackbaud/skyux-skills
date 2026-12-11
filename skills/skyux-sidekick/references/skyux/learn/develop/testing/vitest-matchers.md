@@ -13,7 +13,7 @@ The `@skyux-sdk/vitest` package provides matchers for Vitest unit tests.
 
 To add the `@skyux-sdk/vitest` package to your project, run the following command:
 
-Bash
+Install command - Bash
 
     ng add @skyux-sdk/vitest
 
@@ -23,7 +23,7 @@ This adds the package and its `axe-core` peer dependency to your `devDependencie
 
 Add the setup file to your project's `test` target. The builder resolves each entry in `setupFiles` from the workspace root.
 
-angular.json JSON
+angular.json - JSON
 
     {
       "projects": {
@@ -44,7 +44,7 @@ angular.json JSON
 
 Add `@skyux-sdk/vitest/globals` to the `types` in your `tsconfig.spec.json` alongside `vitest/globals`.
 
-tsconfig.spec.json JSON
+tsconfig.spec.json - JSON
 
     {
       "extends": "./tsconfig.json",
@@ -58,7 +58,7 @@ tsconfig.spec.json JSON
 
 After setup, the matchers are available on Vitest's global `expect` without any additional imports.
 
-my-component.spec.ts TypeScript
+my-component.spec.ts - TypeScript
 
     it('should render an accessible button', async () => {
       const fixture = TestBed.createComponent(MyComponent);

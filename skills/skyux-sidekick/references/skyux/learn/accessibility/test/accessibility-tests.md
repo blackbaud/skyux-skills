@@ -15,6 +15,8 @@ The first step to run accessibility checks in SKY UX unit tests is to import the
 
 To install the testing library, open the command prompt, `cd` into your SPA's directory, and run:
 
+Install command - Bash
+
     npm install @skyux-sdk/testing --save-dev --save-exact
 
 By default, the `SkyA11yAnalyzerConfig` interface specifies [configuration settings for `toBeAccessible` to indicate which accessibility checks to run](https://github.com/blackbaud/skyux/blob/main/libs/sdk/testing/src/lib/a11y/a11y-analyzer.ts). To overwrite the default accessibility checks, you can modify [a parameter for the `toBeAccessible` matcher](./accessibility-tests.md#overwrite-accessibility-checks).
@@ -22,6 +24,8 @@ By default, the `SkyA11yAnalyzerConfig` interface specifies [configuration setti
 ## Import the `expectAsync` function
 
 After you import the testing library, the next step to run accessibility checks in unit tests is to import the extended Jasmine `expectAsync` function into `.spec.ts` files. At the top of the spec files for the components to test, import the function from the testing library:
+
+Import the expectAsync function - TypeScript
 
     import {
       expectAsync
@@ -33,6 +37,8 @@ After you import the `expectAsync` function, you can use it to run accessibility
 
 After you import the `expectAsync` function into spec files, the next step is to wrap the `expectAsync` function around the elements to test for accessibility.
 
+Accessibility test assertion - TypeScript
+
     it('should pass accessibility', async () => {
       await expectAsync(element).toBeAccessible();
     }));
@@ -42,6 +48,8 @@ After you import the `expectAsync` function into spec files, the next step is to
 You can specify an optional parameter within the `toBeAccessible` matcher to overwrite [the default accessibility checks that `SkyA11yAnalyzerConfig` specifies](https://github.com/blackbaud/skyux/blob/main/libs/sdk/testing/src/lib/a11y/a11y-analyzer.ts).
 
 You adjust configuration settings to turn off accessibility checks. [The `SkyA11yAnalyzerConfig` interface](https://github.com/blackbaud/skyux/blob/main/libs/sdk/testing/src/lib/a11y/a11y-analyzer-config.ts) specifies configuration settings, and it turns all checks on by default. To turn off accessibility checks, them to `false`:
+
+Overwrite accessibility checks - TypeScript
 
     it('should pass accessibility', async () => {
       await expectAsync(element).toBeAccessible({
@@ -54,6 +62,8 @@ You adjust configuration settings to turn off accessibility checks. [The `SkyA11
 ## Review accessibility failures
 
 When you include accessibility rules in your unit tests, you may run into errors that uncover accessibility issues. Here is an example of an error message that appears in the command log when you run `ng test`:
+
+Accessibility failure error message - Plain text
 
     info: Starting accessibility checks for https://host.nxt.blackbaud.com/builder-allytest/...
     info: Accessibility checks finished with 1 violation.

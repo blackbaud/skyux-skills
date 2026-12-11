@@ -61,7 +61,7 @@ When placing spot illustrations within components or other page elements, follow
 
 ### Background color
 
-Spot illustrations are duotone and use Blackbaud's color palette. To ensure clarity, only use them on light backgrounds.
+Spot illustrations are duotone and use Blackbaud's color palette. To ensure clarity, only use spot illustrations on the SKY UX page background (`sky-theme-color-background-page`) and the base container background (`sky-theme-color-background-container-default`).
 
 ### Alignment
 

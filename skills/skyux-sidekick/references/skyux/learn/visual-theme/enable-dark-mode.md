@@ -11,7 +11,7 @@ Dark mode is only available in SPAs that enable modern theme. In general, standa
 
 To enable modern theme and support dark mode in a standalone SPA, add `provideInitialTheme('modern', {mode: 'dark'},)` to `providers` in the `ApplicationConfig`:
 
-main.ts TypeScript
+main.ts - TypeScript
 
     import { bootstrapApplication } from '@angular/platform-browser';
     import { provideInitialTheme } from '@skyux/theme';

@@ -20,7 +20,7 @@ Both resources draw from the content on this documentation site, including compo
 
 The `skyux-sidekick` skill applies to Angular and SKY UX frontend work such as building pages, adding components, fixing bugs, writing tests, and migrating to new versions. To install the skill, run the following command in the context of your project.
 
-Bash
+Skill install command - Bash
 
     npx skills add https://github.com/blackbaud/skyux-skills --skill skyux-sidekick
 
@@ -32,7 +32,7 @@ After you install the skill, your agent loads it automatically when a task invol
 
 Then ask your agent to use the SKY UX library on Context7 by including the library ID `/blackbaud/skyux-skills` in your prompt.
 
-Markdown
+Context7 agent prompt - Markdown
 
     Add a SKY UX data grid to the customers page. use library /blackbaud/skyux-skills
 
