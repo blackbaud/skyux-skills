@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                | Lines   | Read invocation                               |
 | --- | -------------------------------------- | ------- | --------------------------------------------- |
-| 1   | Box with header, content, and controls | 362–445 | `Read file_path=./box.md offset=362 limit=84` |
-| 2   | Box with help key                      | 446–541 | `Read file_path=./box.md offset=446 limit=96` |
+| 1   | Box with header, content, and controls | 362–444 | `Read file_path=./box.md offset=362 limit=83` |
+| 2   | Box with help key                      | 445–539 | `Read file_path=./box.md offset=445 limit=95` |

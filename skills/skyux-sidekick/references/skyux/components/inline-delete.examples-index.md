@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                            | Lines   | Read invocation                                          |
 | --- | ---------------------------------- | ------- | -------------------------------------------------------- |
-| 1   | Inline delete with repeater        | 175–321 | `Read file_path=./inline-delete.md offset=175 limit=147` |
-| 2   | Inline delete with custom elements | 322–451 | `Read file_path=./inline-delete.md offset=322 limit=130` |
+| 1   | Inline delete with repeater        | 175–369 | `Read file_path=./inline-delete.md offset=175 limit=195` |
+| 2   | Inline delete with custom elements | 370–529 | `Read file_path=./inline-delete.md offset=370 limit=160` |

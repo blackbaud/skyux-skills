@@ -20,4 +20,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 4   | SkyTextExpandHarness        | testing     | 70–131  | `Read file_path=./text-expand.md offset=70 limit=62`   |
 | 5   | SkyTextExpandHarnessFilters | testing     | 132–149 | `Read file_path=./text-expand.md offset=132 limit=18`  |
 | 6   | SkyTextExpandModalHarness   | testing     | 150–183 | `Read file_path=./text-expand.md offset=150 limit=34`  |
-| 7   | Code Examples               | examples    | 184–393 | `Read file_path=./text-expand.md offset=184 limit=210` |
+| 7   | Code Examples               | examples    | 184–433 | `Read file_path=./text-expand.md offset=184 limit=250` |

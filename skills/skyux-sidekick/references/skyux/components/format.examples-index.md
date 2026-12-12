@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                    | Lines  | Read invocation                                 |
 | --- | -------------------------- | ------ | ----------------------------------------------- |
-| 1   | Format service basic usage | 62–111 | `Read file_path=./format.md offset=62 limit=50` |
+| 1   | Format service basic usage | 62–136 | `Read file_path=./format.md offset=62 limit=75` |

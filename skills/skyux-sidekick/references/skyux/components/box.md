@@ -364,7 +364,7 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyBoxModule } from '@skyux/layout';
 import { SkyDropdownModule } from '@skyux/popovers';
 
@@ -374,7 +374,6 @@ import { SkyDropdownModule } from '@skyux/popovers';
 @Component({
   selector: 'app-layout-box-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyBoxModule, SkyDropdownModule],
 })
 export class LayoutBoxBasicExampleComponent {}
@@ -448,7 +447,7 @@ describe('Basic box', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyBoxModule } from '@skyux/layout';
 import { SkyDropdownModule } from '@skyux/popovers';
 
@@ -458,7 +457,6 @@ import { SkyDropdownModule } from '@skyux/popovers';
 @Component({
   selector: 'app-layout-box-help-key-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyBoxModule, SkyDropdownModule],
 })
 export class LayoutBoxHelpKeyExampleComponent {}

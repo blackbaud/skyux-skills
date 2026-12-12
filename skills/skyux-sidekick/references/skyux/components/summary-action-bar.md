@@ -747,7 +747,7 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkySummaryActionBarModule } from '@skyux/action-bars';
 import { SkyKeyInfoModule } from '@skyux/indicators';
 
@@ -758,19 +758,18 @@ import { SkyKeyInfoModule } from '@skyux/indicators';
 @Component({
   selector: 'app-action-bars-summary-action-bar-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyKeyInfoModule, SkySummaryActionBarModule],
 })
 export class ActionBarsSummaryActionBarBasicExampleComponent {
-  public onPrimaryActionClick(): void {
+  protected onPrimaryActionClick(): void {
     alert('Primary action button clicked.');
   }
 
-  public onSecondaryActionClick(): void {
+  protected onSecondaryActionClick(): void {
     alert('Secondary action button clicked.');
   }
 
-  public onSecondaryAction2Click(): void {
+  protected onSecondaryAction2Click(): void {
     alert('Secondary action 2 button clicked.');
   }
 }
@@ -817,7 +816,7 @@ export class ActionBarsSummaryActionBarBasicExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkySummaryActionBarHarness } from '@skyux/action-bars/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
 import { SkyKeyInfoHarness } from '@skyux/indicators/testing';
@@ -827,14 +826,13 @@ import { ActionBarsSummaryActionBarBasicExampleComponent } from './example.compo
 describe('Basic summary action bar example', () => {
   async function setupTest(): Promise<{
     harness: SkySummaryActionBarHarness;
-    fixture: ComponentFixture<ActionBarsSummaryActionBarBasicExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(ActionBarsSummaryActionBarBasicExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
     const harness = await loader.getHarness(SkySummaryActionBarHarness.with({ dataSkyId: 'donation-summary' }));
 
-    return { harness, fixture };
+    return { harness };
   }
 
   beforeEach(() => {
@@ -845,34 +843,33 @@ describe('Basic summary action bar example', () => {
   });
 
   it('should set up primary actions', async () => {
-    const { harness, fixture } = await setupTest();
+    const { harness } = await setupTest();
 
     const primaryActionHarness = await harness.getPrimaryAction();
     await expectAsync(primaryActionHarness.getText()).toBeResolvedTo('Primary action');
 
-    const spy = spyOn(fixture.componentInstance, 'onPrimaryActionClick');
+    const alertSpy = spyOn(window, 'alert');
     await primaryActionHarness.click();
-    expect(spy).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Primary action button clicked.');
   });
 
   it('should set up secondary actions', async () => {
-    const { harness, fixture } = await setupTest();
+    const { harness } = await setupTest();
 
     const secondaryActions = await harness.getSecondaryActions();
     const actions = await secondaryActions.getActions();
     expect(actions.length).toBe(2);
 
-    const spy1 = spyOn(fixture.componentInstance, 'onSecondaryActionClick');
-    const spy2 = spyOn(fixture.componentInstance, 'onSecondaryAction2Click');
+    const alertSpy = spyOn(window, 'alert');
 
     await actions[1].click();
-    expect(spy2).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Secondary action 2 button clicked.');
 
     const secondaryAction = await secondaryActions.getAction({
       dataSkyId: 'secondary-action',
     });
     await secondaryAction.click();
-    expect(spy1).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Secondary action button clicked.');
   });
 
   it('should set up the summary', async () => {
@@ -890,9 +887,9 @@ describe('Basic summary action bar example', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkySummaryActionBarError, SkySummaryActionBarModule } from '@skyux/action-bars';
 import { SkyKeyInfoModule } from '@skyux/indicators';
 
@@ -910,7 +907,6 @@ interface donationSummary {
 @Component({
   selector: 'app-action-bars-summary-action-bar-error-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyKeyInfoModule, SkySummaryActionBarModule, ReactiveFormsModule],
 })
 export class ActionBarsSummaryActionBarErrorExampleComponent {
@@ -928,7 +924,7 @@ export class ActionBarsSummaryActionBarErrorExampleComponent {
       label: 'Given all time',
     },
   ]);
-  protected exampleForm = inject(FormBuilder).group({
+  protected readonly exampleForm = new FormGroup({
     donationSummary: this.donationSummary,
   });
 
@@ -1068,7 +1064,7 @@ describe('Error summary action bar example', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyModalService } from '@skyux/modals';
 
@@ -1079,7 +1075,6 @@ import { ModalComponent } from './modal.component';
  */
 @Component({
   selector: 'app-action-bars-summary-action-bar-modal-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './example.component.html',
   imports: [SkyButton],
 })
@@ -1098,6 +1093,60 @@ export class ActionBarsSummaryActionBarModalExampleComponent {
 
 ```html
 <sky-button buttonStyle="primary" ariaHasPopup="dialog" labelText="Open modal" (buttonClick)="openModal()" />
+```
+
+#### example.component.spec.ts
+
+```typescript
+import { HarnessLoader } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { TestBed } from '@angular/core/testing';
+import { SkySummaryActionBarHarness } from '@skyux/action-bars/testing';
+import { provideNoopSkyAnimations } from '@skyux/core';
+import { SkyButtonHarness } from '@skyux/forms/testing';
+import { SkyModalHarness } from '@skyux/modals/testing';
+
+import { ActionBarsSummaryActionBarModalExampleComponent } from './example.component';
+
+describe('Modal with summary action bar example', () => {
+  async function setupTest(): Promise<{
+    openButton: SkyButtonHarness;
+    rootLoader: HarnessLoader;
+  }> {
+    await TestBed.configureTestingModule({
+      imports: [ActionBarsSummaryActionBarModalExampleComponent],
+      providers: [provideNoopSkyAnimations()],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(ActionBarsSummaryActionBarModalExampleComponent);
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    const rootLoader = TestbedHarnessEnvironment.documentRootLoader(fixture);
+
+    const openButton = await loader.getHarness(SkyButtonHarness);
+
+    return { openButton, rootLoader };
+  }
+
+  it('should open the modal with a summary action bar', async () => {
+    const { openButton, rootLoader } = await setupTest();
+
+    await expectAsync(rootLoader.getHarnessOrNull(SkyModalHarness)).toBeResolvedTo(null);
+
+    await openButton.click();
+
+    const modal = await rootLoader.getHarness(SkyModalHarness);
+    await expectAsync(modal.getHeadingText()).toBeResolvedTo('Modal with summary action bar');
+    await expectAsync(modal.getSize()).toBeResolvedTo('large');
+
+    const summaryActionBar = await rootLoader.getHarness(
+      SkySummaryActionBarHarness.with({ dataSkyId: 'donation-summary' }),
+    );
+
+    await (await summaryActionBar.getCancel()).click();
+
+    await expectAsync(rootLoader.getHarnessOrNull(SkyModalHarness)).toBeResolvedTo(null);
+  });
+});
 ```
 
 #### modal.component.html
@@ -1150,7 +1199,7 @@ export class ActionBarsSummaryActionBarModalExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkySummaryActionBarHarness } from '@skyux/action-bars/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
 import { SkyKeyInfoHarness } from '@skyux/indicators/testing';
@@ -1161,14 +1210,13 @@ import { ModalComponent } from './modal.component';
 describe('Modal summary action bar example', () => {
   async function setupTest(): Promise<{
     harness: SkySummaryActionBarHarness;
-    fixture: ComponentFixture<ModalComponent>;
   }> {
     const fixture = TestBed.createComponent(ModalComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
     const harness = await loader.getHarness(SkySummaryActionBarHarness.with({ dataSkyId: 'donation-summary' }));
 
-    return { harness, fixture };
+    return { harness };
   }
 
   beforeEach(() => {
@@ -1179,34 +1227,33 @@ describe('Modal summary action bar example', () => {
   });
 
   it('should set up primary actions', async () => {
-    const { harness, fixture } = await setupTest();
+    const { harness } = await setupTest();
 
     const primaryActionHarness = await harness.getPrimaryAction();
     await expectAsync(primaryActionHarness.getText()).toBeResolvedTo('Primary action');
 
-    const spy = spyOn(fixture.componentInstance, 'save');
+    const saveSpy = spyOn(TestBed.inject(SkyModalInstance), 'save');
     await primaryActionHarness.click();
-    expect(spy).toHaveBeenCalled();
+    expect(saveSpy).toHaveBeenCalled();
   });
 
   it('should set up secondary actions', async () => {
-    const { harness, fixture } = await setupTest();
+    const { harness } = await setupTest();
 
     const secondaryActions = await harness.getSecondaryActions();
     const actions = await secondaryActions.getActions();
     expect(actions.length).toBe(2);
 
-    const spy1 = spyOn(fixture.componentInstance, 'onSecondaryActionClick');
-    const spy2 = spyOn(fixture.componentInstance, 'onSecondaryAction2Click');
+    const alertSpy = spyOn(window, 'alert');
 
     await actions[1].click();
-    expect(spy2).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Secondary action 2 button clicked.');
 
     const secondaryAction = await secondaryActions.getAction({
       dataSkyId: 'secondary-action',
     });
     await secondaryAction.click();
-    expect(spy1).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Secondary action button clicked.');
   });
 
   it('should set up the summary', async () => {
@@ -1222,7 +1269,7 @@ describe('Modal summary action bar example', () => {
 #### modal.component.ts
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SkySummaryActionBarModule } from '@skyux/action-bars';
 import { SkyKeyInfoModule } from '@skyux/indicators';
 import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
@@ -1230,17 +1277,16 @@ import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
 @Component({
   selector: 'app-modal',
   templateUrl: './modal.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyKeyInfoModule, SkyModalModule, SkySummaryActionBarModule],
 })
 export class ModalComponent {
   readonly #modalInstance = inject(SkyModalInstance);
 
-  public onSecondaryActionClick(): void {
+  protected onSecondaryActionClick(): void {
     alert('Secondary action button clicked.');
   }
 
-  public onSecondaryAction2Click(): void {
+  protected onSecondaryAction2Click(): void {
     alert('Secondary action 2 button clicked.');
   }
 
@@ -1248,7 +1294,7 @@ export class ModalComponent {
     this.#modalInstance.cancel();
   }
 
-  public save(): void {
+  protected save(): void {
     this.#modalInstance.save();
   }
 }
@@ -1259,7 +1305,7 @@ export class ModalComponent {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkySummaryActionBarModule } from '@skyux/action-bars';
 import { SkyKeyInfoModule } from '@skyux/indicators';
 import { SkyTabsModule } from '@skyux/tabs';
@@ -1271,19 +1317,18 @@ import { SkyTabsModule } from '@skyux/tabs';
 @Component({
   selector: 'app-action-bars-summary-action-bar-tab-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyKeyInfoModule, SkySummaryActionBarModule, SkyTabsModule],
 })
 export class ActionBarsSummaryActionBarTabExampleComponent {
-  public onPrimaryActionClick(): void {
+  protected onPrimaryActionClick(): void {
     alert('Primary action button clicked.');
   }
 
-  public onSecondaryActionClick(): void {
+  protected onSecondaryActionClick(): void {
     alert('Secondary action button clicked.');
   }
 
-  public onSecondaryAction2Click(): void {
+  protected onSecondaryAction2Click(): void {
     alert('Secondary action 2 button clicked.');
   }
 }
@@ -1339,7 +1384,7 @@ export class ActionBarsSummaryActionBarTabExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SkySummaryActionBarHarness } from '@skyux/action-bars/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
@@ -1350,14 +1395,13 @@ import { ActionBarsSummaryActionBarTabExampleComponent } from './example.compone
 describe('Basic summary action bar example', () => {
   async function setupTest(): Promise<{
     harness: SkySummaryActionBarHarness;
-    fixture: ComponentFixture<ActionBarsSummaryActionBarTabExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(ActionBarsSummaryActionBarTabExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
     const harness = await loader.getHarness(SkySummaryActionBarHarness.with({ dataSkyId: 'donation-summary' }));
 
-    return { harness, fixture };
+    return { harness };
   }
 
   beforeEach(() => {
@@ -1368,34 +1412,33 @@ describe('Basic summary action bar example', () => {
   });
 
   it('should set up primary actions', async () => {
-    const { harness, fixture } = await setupTest();
+    const { harness } = await setupTest();
 
     const primaryActionHarness = await harness.getPrimaryAction();
     await expectAsync(primaryActionHarness.getText()).toBeResolvedTo('Primary action');
 
-    const spy = spyOn(fixture.componentInstance, 'onPrimaryActionClick');
+    const alertSpy = spyOn(window, 'alert');
     await primaryActionHarness.click();
-    expect(spy).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Primary action button clicked.');
   });
 
   it('should set up secondary actions', async () => {
-    const { harness, fixture } = await setupTest();
+    const { harness } = await setupTest();
 
     const secondaryActions = await harness.getSecondaryActions();
     const actions = await secondaryActions.getActions();
     expect(actions.length).toBe(2);
 
-    const spy1 = spyOn(fixture.componentInstance, 'onSecondaryActionClick');
-    const spy2 = spyOn(fixture.componentInstance, 'onSecondaryAction2Click');
+    const alertSpy = spyOn(window, 'alert');
 
     await actions[1].click();
-    expect(spy2).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Secondary action 2 button clicked.');
 
     const secondaryAction = await secondaryActions.getAction({
       dataSkyId: 'secondary-action',
     });
     await secondaryAction.click();
-    expect(spy1).toHaveBeenCalled();
+    expect(alertSpy).toHaveBeenCalledWith('Secondary action button clicked.');
   });
 
   it('should set up the summary', async () => {

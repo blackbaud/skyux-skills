@@ -21,4 +21,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 5   | SkyTextExpandRepeaterHarness        | testing     | 62–115  | `Read file_path=./text-expand-repeater.md offset=62 limit=54`  |
 | 6   | SkyTextExpandRepeaterHarnessFilters | testing     | 116–133 | `Read file_path=./text-expand-repeater.md offset=116 limit=18` |
 | 7   | SkyTextExpandRepeaterItemHarness    | testing     | 134–215 | `Read file_path=./text-expand-repeater.md offset=134 limit=82` |
-| 8   | Code Examples                       | examples    | 216–302 | `Read file_path=./text-expand-repeater.md offset=216 limit=87` |
+| 8   | Code Examples                       | examples    | 216–301 | `Read file_path=./text-expand-repeater.md offset=216 limit=86` |

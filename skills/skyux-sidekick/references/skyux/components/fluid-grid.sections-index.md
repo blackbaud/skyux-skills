@@ -31,4 +31,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 15  | SkyRowHarnessFilters       | testing     | 354–371 | `Read file_path=./fluid-grid.md offset=354 limit=18`  |
 | 16  | SkyColumnHarness           | testing     | 372–425 | `Read file_path=./fluid-grid.md offset=372 limit=54`  |
 | 17  | SkyColumnHarnessFilters    | testing     | 426–443 | `Read file_path=./fluid-grid.md offset=426 limit=18`  |
-| 18  | Code Examples              | examples    | 444–763 | `Read file_path=./fluid-grid.md offset=444 limit=320` |
+| 18  | Code Examples              | examples    | 444–749 | `Read file_path=./fluid-grid.md offset=444 limit=306` |

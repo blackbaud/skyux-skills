@@ -12,4 +12,4 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                               | Lines   | Read invocation                                                |
 | --- | ------------------------------------- | ------- | -------------------------------------------------------------- |
-| 1   | Text expand repeater with basic setup | 218–302 | `Read file_path=./text-expand-repeater.md offset=218 limit=85` |
+| 1   | Text expand repeater with basic setup | 218–301 | `Read file_path=./text-expand-repeater.md offset=218 limit=84` |

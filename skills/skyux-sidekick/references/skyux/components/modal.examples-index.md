@@ -12,8 +12,8 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                                        | Lines     | Read invocation                                   |
 | --- | ---------------------------------------------- | --------- | ------------------------------------------------- |
-| 1   | Modal with basic setup, tested with controller | 663–875   | `Read file_path=./modal.md offset=663 limit=213`  |
-| 2   | Modal with basic setup, tested with harness    | 876–1177  | `Read file_path=./modal.md offset=876 limit=302`  |
-| 3   | Modal with a help key                          | 1178–1468 | `Read file_path=./modal.md offset=1178 limit=291` |
-| 4   | Modal with form errors                         | 1469–1793 | `Read file_path=./modal.md offset=1469 limit=325` |
-| 5   | Modal with banner                              | 1794–1868 | `Read file_path=./modal.md offset=1794 limit=75`  |
+| 1   | Modal with basic setup, tested with controller | 663–953   | `Read file_path=./modal.md offset=663 limit=291`  |
+| 2   | Modal with basic setup, tested with harness    | 954–1249  | `Read file_path=./modal.md offset=954 limit=296`  |
+| 3   | Modal with a help key                          | 1250–1534 | `Read file_path=./modal.md offset=1250 limit=285` |
+| 4   | Modal with form errors                         | 1535–1853 | `Read file_path=./modal.md offset=1535 limit=319` |
+| 5   | Modal with banner                              | 1854–2032 | `Read file_path=./modal.md offset=1854 limit=179` |

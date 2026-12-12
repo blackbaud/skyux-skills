@@ -12,5 +12,5 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                         | Lines   | Read invocation                                    |
 | --- | ------------------------------- | ------- | -------------------------------------------------- |
-| 1   | Confirm, tested with controller | 515–608 | `Read file_path=./confirm.md offset=515 limit=94`  |
-| 2   | Confirm, tested with harness    | 609–832 | `Read file_path=./confirm.md offset=609 limit=224` |
+| 1   | Confirm, tested with controller | 515–609 | `Read file_path=./confirm.md offset=515 limit=95`  |
+| 2   | Confirm, tested with harness    | 610–832 | `Read file_path=./confirm.md offset=610 limit=223` |

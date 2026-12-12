@@ -10,7 +10,7 @@ example_count: 2
 
 Read only the slice you need. Each entry below gives the exact `Read` arguments to load one example from `action-button.md`.
 
-| #   | Example                       | Lines   | Read invocation                                         |
-| --- | ----------------------------- | ------- | ------------------------------------------------------- |
-| 1   | Basic action buttons          | 373–418 | `Read file_path=./action-button.md offset=373 limit=46` |
-| 2   | Action button with permalinks | 419–471 | `Read file_path=./action-button.md offset=419 limit=53` |
+| #   | Example                       | Lines   | Read invocation                                          |
+| --- | ----------------------------- | ------- | -------------------------------------------------------- |
+| 1   | Basic action buttons          | 373–487 | `Read file_path=./action-button.md offset=373 limit=115` |
+| 2   | Action button with permalinks | 488–594 | `Read file_path=./action-button.md offset=488 limit=107` |

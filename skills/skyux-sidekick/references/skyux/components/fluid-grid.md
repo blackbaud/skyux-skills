@@ -448,8 +448,8 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SkyFluidGridGutterSizeType, SkyFluidGridModule } from '@skyux/layout';
+import { Component } from '@angular/core';
+import { SkyFluidGridModule } from '@skyux/layout';
 
 /**
  * @title Fluid grid with basic setup
@@ -465,19 +465,16 @@ import { SkyFluidGridGutterSizeType, SkyFluidGridModule } from '@skyux/layout';
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyFluidGridModule],
 })
-export class LayoutFluidGridBasicExampleComponent {
-  public gutterSize: SkyFluidGridGutterSizeType | undefined;
-}
+export class LayoutFluidGridBasicExampleComponent {}
 ```
 
 #### example.component.html
 
 ```html
 <div class="highlight-columns sky-theme-color-classify-1-soft">
-  <sky-fluid-grid data-sky-id="fluid-grid" [gutterSize]="gutterSize">
+  <sky-fluid-grid data-sky-id="fluid-grid" gutterSize="large">
     <sky-row data-sky-id="test-row">
       <sky-column data-sky-id="test-column" screenSmall="1"> screenSmall="1" </sky-column>
       <sky-column screenSmall="1"> screenSmall="1" </sky-column>
@@ -614,22 +611,12 @@ describe('Basic fluid grid', () => {
     await expectAsync(fluidGridHarness.hasMargin()).toBeResolvedTo(false);
   });
 
-  it('should get the gutter size', async () => {
+  it('should use the large gutter size', async () => {
     const { fluidGridHarness, fixture } = await setupTest();
 
     fixture.detectChanges();
 
     await expectAsync(fluidGridHarness.getGutterSize()).toBeResolvedTo('large');
-
-    fixture.componentInstance.gutterSize = 'medium';
-    fixture.detectChanges();
-
-    await expectAsync(fluidGridHarness.getGutterSize()).toBeResolvedTo('medium');
-
-    fixture.componentInstance.gutterSize = 'small';
-    fixture.detectChanges();
-
-    await expectAsync(fluidGridHarness.getGutterSize()).toBeResolvedTo('small');
   });
 
   it('should get the correct row harness', async () => {
@@ -682,7 +669,7 @@ describe('Basic fluid grid', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyFluidGridModule } from '@skyux/layout';
 
 /**
@@ -699,7 +686,6 @@ import { SkyFluidGridModule } from '@skyux/layout';
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyFluidGridModule],
 })
 export class LayoutFluidGridInsetExampleComponent {}

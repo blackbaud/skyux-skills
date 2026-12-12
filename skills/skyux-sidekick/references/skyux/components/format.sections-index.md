@@ -18,4 +18,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 2   | SkyFormatModule    | development | 20–25  | `Read file_path=./format.md offset=20 limit=6`  |
 | 3   | SkyFormatComponent | development | 26–41  | `Read file_path=./format.md offset=26 limit=16` |
 | 4   | SkyAppFormat       | development | 42–59  | `Read file_path=./format.md offset=42 limit=18` |
-| 5   | Code Examples      | examples    | 60–111 | `Read file_path=./format.md offset=60 limit=52` |
+| 5   | Code Examples      | examples    | 60–136 | `Read file_path=./format.md offset=60 limit=77` |

@@ -22,4 +22,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 6   | SkyNavbarHarnessFilters     | testing     | 102–119 | `Read file_path=./navbar.md offset=102 limit=18`  |
 | 7   | SkyNavbarItemHarness        | testing     | 120–221 | `Read file_path=./navbar.md offset=120 limit=102` |
 | 8   | SkyNavbarItemHarnessFilters | testing     | 222–239 | `Read file_path=./navbar.md offset=222 limit=18`  |
-| 9   | Code Examples               | examples    | 240–348 | `Read file_path=./navbar.md offset=240 limit=109` |
+| 9   | Code Examples               | examples    | 240–346 | `Read file_path=./navbar.md offset=240 limit=107` |

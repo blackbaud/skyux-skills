@@ -28,4 +28,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 12  | SkyBoxHeadingStyle      | development | 230–239 | `Read file_path=./box.md offset=230 limit=10`  |
 | 13  | SkyBoxHarness           | testing     | 240–341 | `Read file_path=./box.md offset=240 limit=102` |
 | 14  | SkyBoxHarnessFilters    | testing     | 342–359 | `Read file_path=./box.md offset=342 limit=18`  |
-| 15  | Code Examples           | examples    | 360–541 | `Read file_path=./box.md offset=360 limit=182` |
+| 15  | Code Examples           | examples    | 360–539 | `Read file_path=./box.md offset=360 limit=180` |

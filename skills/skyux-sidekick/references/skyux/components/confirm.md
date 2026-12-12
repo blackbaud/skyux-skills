@@ -517,7 +517,7 @@ Closes the confirm dialog with the "ok" action.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyConfirmService } from '@skyux/modals';
 
@@ -526,7 +526,6 @@ import { SkyConfirmService } from '@skyux/modals';
  */
 @Component({
   selector: 'app-modals-confirm-basic-with-controller-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton],
   template: `<sky-button ariaHasPopup="dialog" labelText="Open confirm" (buttonClick)="launchConfirm()" />`,
 })
@@ -535,7 +534,7 @@ export class ModalsConfirmBasicWithControllerExampleComponent {
 
   readonly #confirmSvc = inject(SkyConfirmService);
 
-  public launchConfirm(): void {
+  protected launchConfirm(): void {
     const dialog = this.#confirmSvc.open({
       message: 'Are you sure?',
     });
@@ -550,20 +549,24 @@ export class ModalsConfirmBasicWithControllerExampleComponent {
 #### example.component.spec.ts
 
 ```typescript
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SkyButtonHarness } from '@skyux/forms/testing';
 import { SkyConfirmTestingController, SkyConfirmTestingModule } from '@skyux/modals/testing';
 
 import { ModalsConfirmBasicWithControllerExampleComponent } from './example.component';
 
 describe('Testing with SkyConfirmTestingController', () => {
-  function setupTest(): {
+  async function setupTest(): Promise<{
     confirmController: SkyConfirmTestingController;
     fixture: ComponentFixture<ModalsConfirmBasicWithControllerExampleComponent>;
-  } {
+    openButton: SkyButtonHarness;
+  }> {
     const confirmController = TestBed.inject(SkyConfirmTestingController);
     const fixture = TestBed.createComponent(ModalsConfirmBasicWithControllerExampleComponent);
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(SkyButtonHarness);
 
-    return { confirmController, fixture };
+    return { confirmController, fixture, openButton };
   }
 
   beforeEach(() => {
@@ -572,11 +575,10 @@ describe('Testing with SkyConfirmTestingController', () => {
     });
   });
 
-  it('should click "OK" on a confirmation dialog', () => {
-    const { confirmController, fixture } = setupTest();
+  it('should click "OK" on a confirmation dialog', async () => {
+    const { confirmController, fixture, openButton } = await setupTest();
 
-    fixture.componentInstance.launchConfirm();
-    fixture.detectChanges();
+    await openButton.click();
 
     confirmController.expectOpen({
       message: 'Are you sure?',
@@ -588,11 +590,10 @@ describe('Testing with SkyConfirmTestingController', () => {
     expect(fixture.componentInstance.selectedAction).toEqual('ok');
   });
 
-  it('should cancel the confirmation dialog', () => {
-    const { confirmController, fixture } = setupTest();
+  it('should cancel the confirmation dialog', async () => {
+    const { confirmController, fixture, openButton } = await setupTest();
 
-    fixture.componentInstance.launchConfirm();
-    fixture.detectChanges();
+    await openButton.click();
 
     confirmController.expectOpen({
       message: 'Are you sure?',
@@ -611,7 +612,7 @@ describe('Testing with SkyConfirmTestingController', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyConfirmButtonConfig, SkyConfirmInstance, SkyConfirmService, SkyConfirmType } from '@skyux/modals';
 
@@ -620,13 +621,12 @@ import { SkyConfirmButtonConfig, SkyConfirmInstance, SkyConfirmService, SkyConfi
  */
 @Component({
   selector: 'app-modals-confirm-basic-with-harness-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './example.component.html',
   imports: [SkyButton],
 })
 export class ModalsConfirmBasicWithHarnessExampleComponent {
-  protected selectedAction: string | undefined;
-  protected selectedText: string | undefined;
+  protected readonly selectedAction = signal<string | undefined>(undefined);
+  protected readonly selectedText = signal<string | undefined>(undefined);
 
   readonly #confirmSvc = inject(SkyConfirmService);
 
@@ -636,8 +636,8 @@ export class ModalsConfirmBasicWithHarnessExampleComponent {
     });
 
     dialog.closed.subscribe((result) => {
-      this.selectedText = undefined;
-      this.selectedAction = result.action;
+      this.selectedText.set(undefined);
+      this.selectedAction.set(result.action);
     });
   }
 
@@ -655,11 +655,11 @@ export class ModalsConfirmBasicWithHarnessExampleComponent {
     });
 
     dialog.closed.subscribe((result) => {
-      this.selectedAction = result.action;
+      this.selectedAction.set(result.action);
 
       for (const button of buttons) {
         if (button.action === result.action) {
-          this.selectedText = button.text;
+          this.selectedText.set(button.text);
           break;
         }
       }
@@ -680,11 +680,11 @@ export class ModalsConfirmBasicWithHarnessExampleComponent {
     });
 
     dialog.closed.subscribe((result) => {
-      this.selectedAction = result.action;
+      this.selectedAction.set(result.action);
 
       for (const button of buttons) {
         if (button.action === result.action) {
-          this.selectedText = button.text;
+          this.selectedText.set(button.text);
           break;
         }
       }
@@ -705,11 +705,11 @@ export class ModalsConfirmBasicWithHarnessExampleComponent {
     });
 
     dialog.closed.subscribe((result) => {
-      this.selectedAction = result.action;
+      this.selectedAction.set(result.action);
 
       for (const button of buttons) {
         if (button.action === result.action) {
-          this.selectedText = button.text;
+          this.selectedText.set(button.text);
           break;
         }
       }
@@ -751,12 +751,12 @@ export class ModalsConfirmBasicWithHarnessExampleComponent {
   (buttonClick)="openDeleteConfirm()"
 />
 
-@if (selectedAction) { @if (selectedText) {
+@if (selectedAction()) { @if (selectedText()) {
 <p class="displayed-text">
-  You selected the "{{ selectedText }}" button, which has an action of "{{ selectedAction }}."
+  You selected the "{{ selectedText() }}" button, which has an action of "{{ selectedAction() }}."
 </p>
 } @else {
-<p class="displayed-text">You selected the "{{ selectedAction }}" action.</p>
+<p class="displayed-text">You selected the "{{ selectedAction() }}" action.</p>
 } }
 ```
 

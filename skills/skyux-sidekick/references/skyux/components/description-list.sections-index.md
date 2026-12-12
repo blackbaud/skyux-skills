@@ -31,4 +31,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 15  | SkyDescriptionListHarness              | testing     | 242–279 | `Read file_path=./description-list.md offset=242 limit=38`  |
 | 16  | SkyDescriptionListHarnessFilters       | testing     | 280–297 | `Read file_path=./description-list.md offset=280 limit=18`  |
 | 17  | SkyDescriptionListContentHarness       | testing     | 298–347 | `Read file_path=./description-list.md offset=298 limit=50`  |
-| 18  | Code Examples                          | examples    | 348–857 | `Read file_path=./description-list.md offset=348 limit=510` |
+| 18  | Code Examples                          | examples    | 348–852 | `Read file_path=./description-list.md offset=348 limit=505` |

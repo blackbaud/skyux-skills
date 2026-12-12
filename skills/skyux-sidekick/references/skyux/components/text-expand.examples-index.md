@@ -12,6 +12,6 @@ Read only the slice you need. Each entry below gives the exact `Read` arguments 
 
 | #   | Example                      | Lines   | Read invocation                                       |
 | --- | ---------------------------- | ------- | ----------------------------------------------------- |
-| 1   | Text expand with inline text | 186–273 | `Read file_path=./text-expand.md offset=186 limit=88` |
-| 2   | Text expand with a modal     | 274–364 | `Read file_path=./text-expand.md offset=274 limit=91` |
-| 3   | Text expand with new lines   | 365–393 | `Read file_path=./text-expand.md offset=365 limit=29` |
+| 1   | Text expand with inline text | 186–272 | `Read file_path=./text-expand.md offset=186 limit=87` |
+| 2   | Text expand with a modal     | 273–362 | `Read file_path=./text-expand.md offset=273 limit=90` |
+| 3   | Text expand with new lines   | 363–433 | `Read file_path=./text-expand.md offset=363 limit=71` |

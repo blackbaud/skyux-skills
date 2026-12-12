@@ -152,7 +152,7 @@ Clicks the back to top button.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { SkyBackToTopModule } from '@skyux/layout';
 import { SkyInfiniteScrollModule, SkyRepeaterModule } from '@skyux/lists';
 
@@ -165,15 +165,14 @@ import { Person } from './person';
 @Component({
   selector: 'app-layout-back-to-top-infinite-scroll-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyBackToTopModule, SkyInfiniteScrollModule, SkyRepeaterModule],
 })
-export class LayoutBackToTopInfiniteScrollExampleComponent implements OnInit {
-  public hasMore = true;
+export class LayoutBackToTopInfiniteScrollExampleComponent {
+  protected readonly hasMore = signal(true);
 
-  public personList: Person[] = [];
+  protected readonly personList = signal<Person[]>([]);
 
-  public personDataSet = [
+  protected readonly personDataSet = [
     {
       name: 'Barbara Durr',
       address: '7436 Fieldstone Court',
@@ -280,19 +279,19 @@ export class LayoutBackToTopInfiniteScrollExampleComponent implements OnInit {
     },
   ];
 
-  public ngOnInit(): void {
+  constructor() {
     void this.#addData(0, 10);
   }
 
-  public onScrollEnd(): void {
-    void this.#addData(this.personList.length, 10);
+  protected onScrollEnd(): void {
+    void this.#addData(this.personList().length, 10);
   }
 
   async #addData(start: number, rowSize: number): Promise<void> {
-    if (this.hasMore) {
+    if (this.hasMore()) {
       const result = await this.mockRemote(start, rowSize);
-      this.personList = this.personList.concat(result.data);
-      this.hasMore = result.hasMore;
+      this.personList.update((list) => list.concat(result.data));
+      this.hasMore.set(result.hasMore);
     }
   }
 
@@ -312,7 +311,7 @@ export class LayoutBackToTopInfiniteScrollExampleComponent implements OnInit {
       setTimeout(() => {
         resolve({
           data,
-          hasMore: this.personList.length < this.personDataSet.length,
+          hasMore: this.personList().length < this.personDataSet.length,
         });
       }, 1000);
     });
@@ -325,14 +324,14 @@ export class LayoutBackToTopInfiniteScrollExampleComponent implements OnInit {
 ```html
 <div class="target"></div>
 <sky-repeater skyBackToTop>
-  @for (person of personList; track person) {
+  @for (person of personList(); track person.name) {
   <sky-repeater-item>
     <sky-repeater-item-title> {{ person.name }} </sky-repeater-item-title>
     <sky-repeater-item-content> {{ person.address }} </sky-repeater-item-content>
   </sky-repeater-item>
   }
 </sky-repeater>
-<sky-infinite-scroll [enabled]="hasMore" (scrollEnd)="onScrollEnd()" />
+<sky-infinite-scroll [enabled]="hasMore()" (scrollEnd)="onScrollEnd()" />
 ```
 
 #### example.component.spec.ts
@@ -342,7 +341,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { TestBed } from '@angular/core/testing';
 import { SkyAppTestUtility } from '@skyux/core/testing';
 import { SkyBackToTopHarness } from '@skyux/layout/testing';
-import { SkyInfiniteScrollHarness } from '@skyux/lists/testing';
+import { SkyInfiniteScrollHarness, SkyRepeaterHarness } from '@skyux/lists/testing';
 
 import { LayoutBackToTopInfiniteScrollExampleComponent } from './example.component';
 
@@ -372,11 +371,19 @@ describe('Back to top repeater with infinite scroll example', () => {
     await expectAsync(loader.getHarness(SkyBackToTopHarness)).toBeRejected();
 
     const infiniteScrollHarness = await loader.getHarness(SkyInfiniteScrollHarness);
+    const repeaterHarness = await loader.getHarness(SkyRepeaterHarness);
+
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect((await repeaterHarness.getRepeaterItems()).length).toBe(10);
 
     await infiniteScrollHarness.loadMore();
 
     fixture.detectChanges();
     await fixture.whenStable();
+
+    expect((await repeaterHarness.getRepeaterItems()).length).toBe(20);
 
     window.scrollTo(0, document.body.scrollHeight);
     SkyAppTestUtility.fireDomEvent(window, 'scroll');
@@ -410,7 +417,7 @@ export interface Person {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyBackToTopModule } from '@skyux/layout';
 import { SkyRepeaterModule } from '@skyux/lists';
 
@@ -421,11 +428,10 @@ import { SkyRepeaterModule } from '@skyux/lists';
 @Component({
   selector: 'app-layout-back-to-top-repeater-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyBackToTopModule, SkyRepeaterModule],
 })
 export class LayoutBackToTopRepeaterExampleComponent {
-  public personList = [
+  protected readonly personList = [
     {
       name: 'Barbara Durr',
       address: '7436 Fieldstone Court',

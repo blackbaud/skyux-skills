@@ -23,4 +23,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 7   | SkyInlineDeleteComponent      | development | 83–108  | `Read file_path=./inline-delete.md offset=83 limit=26`   |
 | 8   | SkyInlineDeleteHarness        | testing     | 109–154 | `Read file_path=./inline-delete.md offset=109 limit=46`  |
 | 9   | SkyInlineDeleteHarnessFilters | testing     | 155–172 | `Read file_path=./inline-delete.md offset=155 limit=18`  |
-| 10  | Code Examples                 | examples    | 173–451 | `Read file_path=./inline-delete.md offset=173 limit=279` |
+| 10  | Code Examples                 | examples    | 173–529 | `Read file_path=./inline-delete.md offset=173 limit=357` |

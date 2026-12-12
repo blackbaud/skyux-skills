@@ -729,7 +729,7 @@ Returns a child test element or null if not found.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyToolbarModule } from '@skyux/layout';
 
@@ -739,11 +739,10 @@ import { SkyToolbarModule } from '@skyux/layout';
 @Component({
   selector: 'app-layout-toolbar-basic-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton, SkyToolbarModule],
 })
 export class LayoutToolbarBasicExampleComponent {
-  public onButtonClicked(buttonText: string): void {
+  protected onButtonClicked(buttonText: string): void {
     alert(buttonText + ' clicked!');
   }
 }
@@ -786,7 +785,7 @@ export class LayoutToolbarBasicExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyButtonHarness } from '@skyux/forms/testing';
 import { SkyToolbarHarness } from '@skyux/layout/testing';
 
@@ -799,7 +798,6 @@ describe('Basic toolbar example', () => {
     } = {},
   ): Promise<{
     toolbarHarness: SkyToolbarHarness;
-    fixture: ComponentFixture<LayoutToolbarBasicExampleComponent>;
   }> {
     await TestBed.configureTestingModule({
       imports: [LayoutToolbarBasicExampleComponent],
@@ -816,11 +814,11 @@ describe('Basic toolbar example', () => {
         )
       : await loader.getHarness(SkyToolbarHarness);
 
-    return { toolbarHarness, fixture };
+    return { toolbarHarness };
   }
 
   it('should set up the toolbar', async () => {
-    const { toolbarHarness, fixture } = await setupTest();
+    const { toolbarHarness } = await setupTest();
 
     const toolbarItem1 = await toolbarHarness.getItem({
       dataSkyId: 'toolbar-item-1',
@@ -830,10 +828,12 @@ describe('Basic toolbar example', () => {
     const viewActionsHarness = await toolbarHarness.getViewActions();
     const expandButton = await viewActionsHarness.queryHarness(SkyButtonHarness.with({ dataSkyId: 'expand-button' }));
 
-    const clickSpy = spyOn(fixture.componentInstance, 'onButtonClicked');
+    const alertSpy = spyOn(window, 'alert');
     await toolbarButton.click();
+    expect(alertSpy).toHaveBeenCalledWith('Button 1 clicked!');
+
     await expandButton.click();
-    expect(clickSpy).toHaveBeenCalledTimes(2);
+    expect(alertSpy).toHaveBeenCalledWith('Expand clicked!');
   });
 });
 ```
@@ -843,7 +843,7 @@ describe('Basic toolbar example', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyToolbarModule } from '@skyux/layout';
 
@@ -853,11 +853,10 @@ import { SkyToolbarModule } from '@skyux/layout';
 @Component({
   selector: 'app-layout-toolbar-sectioned-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton, SkyToolbarModule],
 })
 export class LayoutToolbarSectionedExampleComponent {
-  public onButtonClicked(buttonText: string): void {
+  protected onButtonClicked(buttonText: string): void {
     alert(buttonText + ' clicked!');
   }
 }
@@ -910,7 +909,7 @@ export class LayoutToolbarSectionedExampleComponent {
 
 ```typescript
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { SkyButtonHarness } from '@skyux/forms/testing';
 import { SkyToolbarHarness } from '@skyux/layout/testing';
 
@@ -923,7 +922,6 @@ describe('Sectioned toolbar example', () => {
     } = {},
   ): Promise<{
     toolbarHarness: SkyToolbarHarness;
-    fixture: ComponentFixture<LayoutToolbarSectionedExampleComponent>;
   }> {
     await TestBed.configureTestingModule({
       imports: [LayoutToolbarSectionedExampleComponent],
@@ -940,11 +938,11 @@ describe('Sectioned toolbar example', () => {
         )
       : await loader.getHarness(SkyToolbarHarness);
 
-    return { toolbarHarness, fixture };
+    return { toolbarHarness };
   }
 
   it('should set up the toolbar', async () => {
-    const { toolbarHarness, fixture } = await setupTest();
+    const { toolbarHarness } = await setupTest();
 
     const toolbarSectionHarness = await toolbarHarness.getSection({
       dataSkyId: 'top-section',
@@ -958,10 +956,12 @@ describe('Sectioned toolbar example', () => {
     const viewActionsHarness = await toolbarSectionHarness.getViewActions();
     const expandButton = await viewActionsHarness.queryHarness(SkyButtonHarness.with({ dataSkyId: 'expand-button' }));
 
-    const clickSpy = spyOn(fixture.componentInstance, 'onButtonClicked');
+    const alertSpy = spyOn(window, 'alert');
     await toolbarButton.click();
+    expect(alertSpy).toHaveBeenCalledWith('Button 1 clicked!');
+
     await expandButton.click();
-    expect(clickSpy).toHaveBeenCalledTimes(2);
+    expect(alertSpy).toHaveBeenCalledWith('Expand clicked!');
   });
 });
 ```

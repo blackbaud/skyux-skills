@@ -24,4 +24,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 8   | SkyBackToTopMessage     | development | 92–109  | `Read file_path=./back-to-top.md offset=92 limit=18`   |
 | 9   | SkyBackToTopMessageType | development | 110–129 | `Read file_path=./back-to-top.md offset=110 limit=20`  |
 | 10  | SkyBackToTopHarness     | testing     | 130–147 | `Read file_path=./back-to-top.md offset=130 limit=18`  |
-| 11  | Code Examples           | examples    | 148–603 | `Read file_path=./back-to-top.md offset=148 limit=456` |
+| 11  | Code Examples           | examples    | 148–609 | `Read file_path=./back-to-top.md offset=148 limit=462` |

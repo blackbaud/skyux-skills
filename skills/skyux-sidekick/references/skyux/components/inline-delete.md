@@ -177,7 +177,7 @@ Only find instances whose `data-sky-id` attribute matches the given value.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyInlineDeleteModule } from '@skyux/layout';
 import { SkyRepeaterModule } from '@skyux/lists';
@@ -195,7 +195,6 @@ interface InlineRepeaterDemoItem {
 @Component({
   selector: 'app-layout-inline-delete-repeater-example',
   templateUrl: './example.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton, SkyDropdownModule, SkyInlineDeleteModule, SkyRepeaterModule],
 })
 export class LayoutInlineDeleteRepeaterExampleComponent {
@@ -217,32 +216,32 @@ export class LayoutInlineDeleteRepeaterExampleComponent {
     },
   ];
 
-  public repeaterDemoItems = this.originalRepeaterDemoItems;
-  protected repeaterDemoShownInlineDeletes: string[] = [];
+  protected readonly repeaterDemoItems = signal(this.originalRepeaterDemoItems);
+  protected readonly repeaterDemoShownInlineDeletes = signal<string[]>([]);
 
-  public showInlineDelete(title: string): void {
-    this.repeaterDemoShownInlineDeletes.push(title);
+  protected showInlineDelete(title: string): void {
+    this.repeaterDemoShownInlineDeletes.update((titles) => [...titles, title]);
   }
 
   protected deleteItem(title: string): void {
-    this.repeaterDemoItems = this.repeaterDemoItems.filter(
-      (exampleItem: InlineRepeaterDemoItem) => exampleItem.title !== title,
+    this.repeaterDemoItems.update((items) =>
+      items.filter((exampleItem: InlineRepeaterDemoItem) => exampleItem.title !== title),
     );
 
-    this.repeaterDemoShownInlineDeletes = this.repeaterDemoShownInlineDeletes.filter(
-      (exampleItem: string) => exampleItem !== title,
+    this.repeaterDemoShownInlineDeletes.update((titles) =>
+      titles.filter((exampleItem: string) => exampleItem !== title),
     );
   }
 
   protected cancelDeletion(title: string): void {
-    this.repeaterDemoShownInlineDeletes = this.repeaterDemoShownInlineDeletes.filter(
-      (exampleItem: string) => exampleItem !== title,
+    this.repeaterDemoShownInlineDeletes.update((titles) =>
+      titles.filter((exampleItem: string) => exampleItem !== title),
     );
   }
 
   protected onResetClick(): void {
-    this.repeaterDemoItems = this.originalRepeaterDemoItems;
-    this.repeaterDemoShownInlineDeletes = [];
+    this.repeaterDemoItems.set(this.originalRepeaterDemoItems);
+    this.repeaterDemoShownInlineDeletes.set([]);
   }
 }
 ```
@@ -251,7 +250,7 @@ export class LayoutInlineDeleteRepeaterExampleComponent {
 
 ```html
 <sky-repeater>
-  @for (item of repeaterDemoItems; track item) {
+  @for (item of repeaterDemoItems(); track item.title) {
   <sky-repeater-item>
     <sky-repeater-item-context-menu>
       <sky-dropdown buttonType="context-menu">
@@ -267,30 +266,38 @@ export class LayoutInlineDeleteRepeaterExampleComponent {
       <div>{{ item.cost }}</div>
     </sky-repeater-item-title>
     <sky-repeater-item-content> {{ item.description }} </sky-repeater-item-content>
-    @if (repeaterDemoShownInlineDeletes.indexOf(item.title) >= 0) {
+    @if (repeaterDemoShownInlineDeletes().indexOf(item.title) >= 0) {
     <sky-inline-delete (cancelTriggered)="cancelDeletion(item.title)" (deleteTriggered)="deleteItem(item.title)" />
     }
   </sky-repeater-item>
   }
 </sky-repeater>
 
-<sky-button buttonStyle="primary" labelText="Reset Repeater" (buttonClick)="onResetClick()" />
+<sky-button
+  buttonStyle="primary"
+  data-sky-id="reset-button"
+  labelText="Reset Repeater"
+  (buttonClick)="onResetClick()"
+/>
 ```
 
 #### example.component.spec.ts
 
 ```typescript
+import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
+import { SkyButtonHarness } from '@skyux/forms/testing';
 import { SkyInlineDeleteHarness } from '@skyux/layout/testing';
+import { SkyRepeaterHarness, SkyRepeaterItemHarness } from '@skyux/lists/testing';
 
 import { LayoutInlineDeleteRepeaterExampleComponent } from './example.component';
 
 describe('Custom component inline delete example', () => {
-  async function setupTest(options: { itemTitle: string }): Promise<{
-    deleteHarness: SkyInlineDeleteHarness;
-    fixture: ComponentFixture<LayoutInlineDeleteRepeaterExampleComponent>;
+  async function setupTest(): Promise<{
+    loader: HarnessLoader;
+    repeaterHarness: SkyRepeaterHarness;
   }> {
     TestBed.configureTestingModule({
       imports: [LayoutInlineDeleteRepeaterExampleComponent],
@@ -299,22 +306,63 @@ describe('Custom component inline delete example', () => {
     const fixture = TestBed.createComponent(LayoutInlineDeleteRepeaterExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
 
-    fixture.componentInstance.showInlineDelete(options.itemTitle);
-    fixture.detectChanges();
+    const repeaterHarness = await loader.getHarness(SkyRepeaterHarness);
 
-    const deleteHarness = await loader.getHarness(SkyInlineDeleteHarness);
-
-    return { deleteHarness, fixture };
+    return { loader, repeaterHarness };
   }
 
-  it('should setup inline delete for repeater item', async () => {
-    const { deleteHarness, fixture } = await setupTest({
-      itemTitle: 'Individual',
+  async function showInlineDelete(item: SkyRepeaterItemHarness): Promise<SkyInlineDeleteHarness> {
+    const dropdown = await item.getContextMenuDropdown();
+    await dropdown.clickDropdownButton();
+
+    const menu = await dropdown.getDropdownMenu();
+    const [deleteMenuItem] = await menu.getItems();
+    await deleteMenuItem.click();
+
+    return await item.queryHarness(SkyInlineDeleteHarness);
+  }
+
+  it('should delete the repeater item', async () => {
+    const { repeaterHarness } = await setupTest();
+
+    const [item] = await repeaterHarness.getRepeaterItems({
+      titleText: /^Individual/,
     });
+    const deleteHarness = await showInlineDelete(item);
 
     await deleteHarness.clickDeleteButton();
 
-    expect(fixture.componentInstance.repeaterDemoItems.length).toBe(2);
+    expect((await repeaterHarness.getRepeaterItems()).length).toBe(2);
+    expect((await repeaterHarness.getRepeaterItems({ titleText: /^Individual/ })).length).toBe(0);
+  });
+
+  it('should keep the repeater item when the deletion is canceled', async () => {
+    const { repeaterHarness } = await setupTest();
+
+    const [item] = await repeaterHarness.getRepeaterItems({
+      titleText: /^Foursome/,
+    });
+    const deleteHarness = await showInlineDelete(item);
+
+    await deleteHarness.clickCancelButton();
+
+    expect((await repeaterHarness.getRepeaterItems()).length).toBe(3);
+    await expectAsync(item.queryHarnessOrNull(SkyInlineDeleteHarness)).toBeResolvedTo(null);
+  });
+
+  it('should restore deleted repeater items when reset', async () => {
+    const { loader, repeaterHarness } = await setupTest();
+
+    const [item] = await repeaterHarness.getRepeaterItems({
+      titleText: /^Individual/,
+    });
+    await (await showInlineDelete(item)).clickDeleteButton();
+
+    const resetButton = await loader.getHarness(SkyButtonHarness.with({ dataSkyId: 'reset-button' }));
+    await resetButton.click();
+
+    expect((await repeaterHarness.getRepeaterItems()).length).toBe(3);
+    expect((await repeaterHarness.getRepeaterItems({ titleText: /^Individual/ })).length).toBe(1);
   });
 });
 ```
@@ -324,7 +372,7 @@ describe('Custom component inline delete example', () => {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyInlineDeleteModule } from '@skyux/layout';
 
@@ -335,32 +383,31 @@ import { SkyInlineDeleteModule } from '@skyux/layout';
   selector: 'app-layout-inline-delete-custom-example',
   templateUrl: './example.component.html',
   styleUrls: ['./example.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton, SkyInlineDeleteModule],
 })
 export class LayoutInlineDeleteCustomExampleComponent {
-  public deleting = false;
-  protected pending = false;
+  protected readonly deleting = signal(false);
+  protected readonly pending = signal(false);
 
   protected deleteItem(): void {
-    this.deleting = true;
+    this.deleting.set(true);
   }
 
   protected onCancelTriggered(): void {
-    this.deleting = false;
+    this.deleting.set(false);
   }
 
   protected onDeleteTriggered(): void {
     setTimeout(() => {
-      this.pending = false;
-      this.deleting = false;
+      this.pending.set(false);
+      this.deleting.set(false);
 
       alert(
         'Custom element deletion was triggered. In a real scenario the item would be removed. Item was not removed just for example purposes.',
       );
     }, 3000);
 
-    this.pending = true;
+    this.pending.set(true);
   }
 }
 ```
@@ -375,16 +422,17 @@ export class LayoutInlineDeleteCustomExampleComponent {
       buttonStyle="danger"
       block
       class="inline-delete-trigger"
+      data-sky-id="delete-trigger"
       iconName="delete"
       labelHidden
       labelText="Delete"
       (buttonClick)="deleteItem()"
     />
   </div>
-  @if (deleting) {
+  @if (deleting()) {
   <sky-inline-delete
     data-sky-id="inline-delete-custom"
-    [pending]="pending"
+    [pending]="pending()"
     (cancelTriggered)="onCancelTriggered()"
     (deleteTriggered)="onDeleteTriggered()"
   />
@@ -415,9 +463,11 @@ export class LayoutInlineDeleteCustomExampleComponent {
 #### example.component.spec.ts
 
 ```typescript
+import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopSkyAnimations } from '@skyux/core';
+import { SkyButtonHarness } from '@skyux/forms/testing';
 import { SkyInlineDeleteHarness } from '@skyux/layout/testing';
 
 import { LayoutInlineDeleteCustomExampleComponent } from './example.component';
@@ -426,6 +476,7 @@ describe('Custom component inline delete example', () => {
   async function setupTest(): Promise<{
     deleteHarness: SkyInlineDeleteHarness;
     fixture: ComponentFixture<LayoutInlineDeleteCustomExampleComponent>;
+    loader: HarnessLoader;
   }> {
     TestBed.configureTestingModule({
       imports: [LayoutInlineDeleteCustomExampleComponent],
@@ -433,11 +484,13 @@ describe('Custom component inline delete example', () => {
     });
     const fixture = TestBed.createComponent(LayoutInlineDeleteCustomExampleComponent);
     const loader = TestbedHarnessEnvironment.loader(fixture);
-    fixture.componentInstance.deleting = true;
-    fixture.detectChanges();
+
+    const deleteTrigger = await loader.getHarness(SkyButtonHarness.with({ dataSkyId: 'delete-trigger' }));
+    await deleteTrigger.click();
+
     const deleteHarness = await loader.getHarness(SkyInlineDeleteHarness.with({ dataSkyId: 'inline-delete-custom' }));
 
-    return { deleteHarness, fixture };
+    return { deleteHarness, fixture, loader };
   }
 
   it('should mark delete as pending when the delete button is clicked', async () => {
@@ -445,6 +498,31 @@ describe('Custom component inline delete example', () => {
 
     await deleteHarness.clickDeleteButton();
     await expectAsync(deleteHarness.isPending()).toBeResolvedTo(true);
+  });
+
+  it('should hide the inline delete when the deletion finishes', async () => {
+    const { deleteHarness, fixture, loader } = await setupTest();
+    const alertSpy = spyOn(window, 'alert');
+
+    jasmine.clock().install();
+    try {
+      await deleteHarness.clickDeleteButton();
+      jasmine.clock().tick(3000);
+    } finally {
+      jasmine.clock().uninstall();
+    }
+    await fixture.whenStable();
+
+    expect(alertSpy).toHaveBeenCalled();
+    await expectAsync(loader.getHarnessOrNull(SkyInlineDeleteHarness)).toBeResolvedTo(null);
+  });
+
+  it('should hide the inline delete when the deletion is canceled', async () => {
+    const { deleteHarness, loader } = await setupTest();
+
+    await deleteHarness.clickCancelButton();
+
+    await expectAsync(loader.getHarnessOrNull(SkyInlineDeleteHarness)).toBeResolvedTo(null);
   });
 });
 ```

@@ -665,10 +665,10 @@ Throws if the given criteria does not match the topmost open modal.
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { SkyHelpService } from '@skyux/core';
 import { SkyButton } from '@skyux/forms';
-import { SkyModalError, SkyModalInstance, SkyModalService } from '@skyux/modals';
+import { SkyModalInstance, SkyModalService } from '@skyux/modals';
 
 import { MyHelpService } from './help.service';
 import { ModalContext } from './modal-context';
@@ -679,30 +679,27 @@ import { ModalComponent } from './modal.component';
  */
 @Component({
   selector: 'app-modals-modal-basic-with-controller-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SkyButton],
   template: `<sky-button ariaHasPopup="dialog" labelText="Open modal" (buttonClick)="openModal()" />`,
 })
-export class ModalsModalBasicWithControllerExampleComponent implements OnDestroy {
-  public hasErrors = false;
-
-  protected errors: SkyModalError[] = [];
-
+export class ModalsModalBasicWithControllerExampleComponent {
   readonly #instances: SkyModalInstance[] = [];
   readonly #modalSvc = inject(SkyModalService);
 
-  public ngOnDestroy(): void {
-    this.#instances.forEach((i) => {
-      i.close();
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      this.#instances.forEach((i) => {
+        i.close();
+      });
     });
   }
 
-  public openModal(): void {
+  protected openModal(): void {
     const instance = this.#modalSvc.open(ModalComponent, {
       providers: [
         {
           provide: ModalContext,
-          useValue: { value1: 'Hello!' },
+          useValue: { data: { value1: 'Hello!' } },
         },
         // NOTE: The help service is normally provided at the application root, but
         // it is added here purely for demonstration purposes.
@@ -714,18 +711,6 @@ export class ModalsModalBasicWithControllerExampleComponent implements OnDestroy
       ],
     });
 
-    instance.beforeClose.subscribe((handler) => {
-      if (this.hasErrors && handler.closeArgs.reason !== 'cancel') {
-        this.errors = [
-          {
-            message: 'Something bad happened.',
-          },
-        ];
-      } else {
-        handler.closeModal();
-      }
-    });
-
     this.#instances.push(instance);
   }
 }
@@ -734,21 +719,25 @@ export class ModalsModalBasicWithControllerExampleComponent implements OnDestroy
 #### example.component.spec.ts
 
 ```typescript
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { TestBed } from '@angular/core/testing';
+import { provideNoopSkyAnimations } from '@skyux/core';
+import { SkyButtonHarness, SkyInputBoxHarness } from '@skyux/forms/testing';
 import { SkyModalTestingController, SkyModalTestingModule } from '@skyux/modals/testing';
 
 import { ModalsModalBasicWithControllerExampleComponent } from './example.component';
 import { ModalComponent } from './modal.component';
 
 describe('Modal example using testing controller', () => {
-  function setupTest(): {
-    fixture: ComponentFixture<ModalsModalBasicWithControllerExampleComponent>;
+  async function setupTest(): Promise<{
     modalController: SkyModalTestingController;
-  } {
+    openButton: SkyButtonHarness;
+  }> {
     const fixture = TestBed.createComponent(ModalsModalBasicWithControllerExampleComponent);
     const modalController = TestBed.inject(SkyModalTestingController);
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(SkyButtonHarness);
 
-    return { fixture, modalController };
+    return { modalController, openButton };
   }
 
   beforeEach(() => {
@@ -757,11 +746,10 @@ describe('Modal example using testing controller', () => {
     });
   });
 
-  it('should expect a modal to be open, close it, and expect none', () => {
-    const { fixture, modalController } = setupTest();
+  it('should expect a modal to be open, close it, and expect none', async () => {
+    const { modalController, openButton } = await setupTest();
 
-    fixture.componentInstance.openModal();
-    fixture.detectChanges();
+    await openButton.click();
 
     modalController.expectCount(1);
     modalController.expectOpen(ModalComponent);
@@ -770,6 +758,27 @@ describe('Modal example using testing controller', () => {
       reason: 'save',
     });
     modalController.expectNone();
+  });
+});
+
+describe('Modal example using the modal service', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [ModalsModalBasicWithControllerExampleComponent],
+      providers: [provideNoopSkyAnimations()],
+    });
+  });
+
+  it('should open the modal with the value from its context', async () => {
+    const fixture = TestBed.createComponent(ModalsModalBasicWithControllerExampleComponent);
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(SkyButtonHarness);
+
+    await openButton.click();
+
+    const inputBoxHarness = await TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(SkyInputBoxHarness);
+    const input = await inputBoxHarness.querySelector('input');
+
+    await expectAsync(input.getProperty('value')).toBeResolvedTo('Hello!');
   });
 });
 ```
@@ -820,19 +829,89 @@ export class ModalContext {
 }
 ```
 
+#### modal.component.spec.ts
+
+```typescript
+import { HarnessLoader } from '@angular/cdk/testing';
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { TestBed } from '@angular/core/testing';
+import { provideNoopSkyAnimations } from '@skyux/core';
+import { SkyButtonHarness, SkyInputBoxHarness } from '@skyux/forms/testing';
+import { SkyModalInstance } from '@skyux/modals';
+
+import { ModalContext } from './modal-context';
+import { ModalComponent } from './modal.component';
+
+describe('Modal component opened by the testing controller example', () => {
+  function setupTest(): {
+    loader: HarnessLoader;
+    modalInstance: SkyModalInstance;
+  } {
+    const fixture = TestBed.createComponent(ModalComponent);
+
+    return {
+      loader: TestbedHarnessEnvironment.loader(fixture),
+      modalInstance: TestBed.inject(SkyModalInstance),
+    };
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [ModalComponent],
+      providers: [
+        SkyModalInstance,
+        {
+          provide: ModalContext,
+          useValue: { data: { value1: 'Hello!' } },
+        },
+        provideNoopSkyAnimations(),
+      ],
+    });
+  });
+
+  it('should show the value passed in the modal context', async () => {
+    const { loader } = setupTest();
+
+    const inputBoxHarness = await loader.getHarness(SkyInputBoxHarness);
+    const input = await inputBoxHarness.querySelector('input');
+
+    await expectAsync(input.getProperty('value')).toBeResolvedTo('Hello!');
+  });
+
+  it('should save the modal when the save button is clicked', async () => {
+    const { loader, modalInstance } = setupTest();
+    const saveSpy = spyOn(modalInstance, 'save');
+
+    const saveButton = await loader.getHarness(SkyButtonHarness.with({ dataSkyId: 'modal-save-button' }));
+    await saveButton.click();
+
+    expect(saveSpy).toHaveBeenCalledWith({});
+  });
+
+  it('should cancel the modal when the cancel button is clicked', async () => {
+    const { loader, modalInstance } = setupTest();
+    const cancelSpy = spyOn(modalInstance, 'cancel');
+
+    const cancelButton = await loader.getHarness(SkyButtonHarness.with({ dataSkyId: 'modal-cancel-button' }));
+    await cancelButton.click();
+
+    expect(cancelSpy).toHaveBeenCalled();
+  });
+});
+```
+
 #### modal.component.ts
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SkyButton, SkyInputBoxModule } from '@skyux/forms';
 import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
 
 import { ModalContext } from './modal-context';
 
 @Component({
-  imports: [FormsModule, ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyModalModule],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyModalModule],
   template: `
     <form [formGroup]="exampleForm" (submit)="saveForm()">
       <sky-modal headingText="Modal title" helpKey="help.html">
@@ -842,26 +921,25 @@ import { ModalContext } from './modal-context';
           </sky-input-box>
         </sky-modal-content>
         <sky-modal-footer>
-          <sky-button buttonStyle="primary" buttonType="submit" labelText="Save" />
-          <sky-button buttonStyle="link" labelText="Cancel" (buttonClick)="cancelForm()" />
+          <sky-button buttonStyle="primary" buttonType="submit" data-sky-id="modal-save-button" labelText="Save" />
+          <sky-button
+            buttonStyle="link"
+            data-sky-id="modal-cancel-button"
+            labelText="Cancel"
+            (buttonClick)="cancelForm()"
+          />
         </sky-modal-footer>
       </sky-modal>
     </form>
   `,
 })
 export class ModalComponent {
-  protected exampleForm: FormGroup<{
-    value1: FormControl<string | null | undefined>;
-  }>;
-
   readonly #context = inject(ModalContext);
   readonly #instance = inject(SkyModalInstance);
 
-  constructor() {
-    this.exampleForm = inject(FormBuilder).group({
-      value1: new FormControl(this.#context.data?.value1),
-    });
-  }
+  protected readonly exampleForm = new FormGroup({
+    value1: new FormControl(this.#context.data?.value1),
+  });
 
   protected cancelForm(): void {
     this.#instance.cancel();
@@ -906,7 +984,7 @@ export class ModalsModalBasicWithHarnessExampleComponent {
   readonly #modalSvc = inject(SkyModalService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  public onOpenModalClick(): void {
+  protected onOpenModalClick(): void {
     // Display a blocking wait while data is loaded from the data service.
     this.#waitSvc
       .blockingWrap(this.#dataSvc.load())
@@ -1034,8 +1112,8 @@ describe('Basic modal', () => {
     fixture: ComponentFixture<ModalsModalBasicWithHarnessExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(ModalsModalBasicWithHarnessExampleComponent);
-    fixture.componentInstance.onOpenModalClick();
-    fixture.detectChanges();
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(SkyButtonHarness);
+    await openButton.click();
 
     const loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
     const modalHarness = await loader.getHarness(
@@ -1145,20 +1223,14 @@ import { ModalDemoDataService } from './data.service';
   imports: [ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyModalModule],
 })
 export class ModalComponent {
-  protected exampleForm: FormGroup<{
-    value1: FormControl<string | null | undefined>;
-  }>;
-
   readonly #context = inject(ModalDemoContext);
   readonly #dataSvc = inject(ModalDemoDataService);
   readonly #instance = inject(SkyModalInstance);
   readonly #waitSvc = inject(SkyWaitService);
 
-  constructor() {
-    this.exampleForm = new FormGroup({
-      value1: new FormControl(this.#context.data.value1),
-    });
-  }
+  protected readonly exampleForm = new FormGroup({
+    value1: new FormControl(this.#context.data.value1),
+  });
 
   protected saveForm(): void {
     // Use the data service to save the data.
@@ -1208,7 +1280,7 @@ export class ModalsModalBasicWithHarnessHelpKeyExampleComponent {
   readonly #modalSvc = inject(SkyModalService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  public onOpenModalClick(): void {
+  protected onOpenModalClick(): void {
     // Display a blocking wait while data is loaded from the data service.
     this.#waitSvc
       .blockingWrap(this.#dataSvc.load())
@@ -1338,8 +1410,8 @@ describe('Modal with a help key example', () => {
     helpController: SkyHelpTestingController;
   }> {
     const fixture = TestBed.createComponent(ModalsModalBasicWithHarnessHelpKeyExampleComponent);
-    fixture.componentInstance.onOpenModalClick();
-    fixture.detectChanges();
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(SkyButtonHarness);
+    await openButton.click();
 
     const loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
     const modalHarness = await loader.getHarness(
@@ -1436,20 +1508,14 @@ import { ModalDemoDataService } from './data.service';
   imports: [ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyModalModule],
 })
 export class ModalComponent {
-  protected exampleForm: FormGroup<{
-    value1: FormControl<string | null | undefined>;
-  }>;
-
   readonly #context = inject(ModalDemoContext);
   readonly #dataSvc = inject(ModalDemoDataService);
   readonly #instance = inject(SkyModalInstance);
   readonly #waitSvc = inject(SkyWaitService);
 
-  constructor() {
-    this.exampleForm = new FormGroup({
-      value1: new FormControl(this.#context.data.value1),
-    });
-  }
+  protected readonly exampleForm = new FormGroup({
+    value1: new FormControl(this.#context.data.value1),
+  });
 
   protected saveForm(): void {
     // Use the data service to save the data.
@@ -1499,7 +1565,7 @@ export class ModalsModalWithErrorExampleComponent {
   readonly #modalSvc = inject(SkyModalService);
   readonly #waitSvc = inject(SkyWaitService);
 
-  public onOpenModalClick(): void {
+  protected onOpenModalClick(): void {
     // Display a blocking wait while data is loaded from the data service.
     this.#waitSvc
       .blockingWrap(this.#dataSvc.load())
@@ -1630,8 +1696,8 @@ describe('Modal with form errors example', () => {
     fixture: ComponentFixture<ModalsModalWithErrorExampleComponent>;
   }> {
     const fixture = TestBed.createComponent(ModalsModalWithErrorExampleComponent);
-    fixture.componentInstance.onOpenModalClick();
-    fixture.detectChanges();
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(SkyButtonHarness);
+    await openButton.click();
 
     const loader = TestbedHarnessEnvironment.documentRootLoader(fixture);
     const modalHarness = await loader.getHarness(
@@ -1751,10 +1817,6 @@ import { ModalDemoDataService } from './data.service';
   imports: [ReactiveFormsModule, SkyButton, SkyInputBoxModule, SkyModalModule],
 })
 export class ModalComponent {
-  protected exampleForm: FormGroup<{
-    value1: FormControl<string | null | undefined>;
-  }>;
-
   readonly #context = inject(ModalDemoContext);
   readonly #dataSvc = inject(ModalDemoDataService);
   readonly #instance = inject(SkyModalInstance);
@@ -1762,11 +1824,9 @@ export class ModalComponent {
 
   protected readonly errors = signal<SkyModalError[]>([]);
 
-  constructor() {
-    this.exampleForm = new FormGroup({
-      value1: new FormControl(this.#context.data.value1),
-    });
-  }
+  protected readonly exampleForm = new FormGroup({
+    value1: new FormControl(this.#context.data.value1),
+  });
 
   protected saveForm(): void {
     // Use the data service to save the data.
@@ -1796,7 +1856,7 @@ export class ModalComponent {
 #### example.component.ts (primary file)
 
 ```typescript
-import { ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyModalInstance, SkyModalService } from '@skyux/modals';
 
@@ -1806,22 +1866,23 @@ import { ModalComponent } from './modal.component';
  * @title Modal with banner
  */
 @Component({
-  selector: 'app-modals-modal-basic-with-controller-example',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  selector: 'app-modals-modal-with-banner-example',
   imports: [SkyButton],
   template: `<sky-button ariaHasPopup="dialog" labelText="Open modal example" (buttonClick)="openModal()" />`,
 })
-export class ModalsModalBasicWithBannerExampleComponent implements OnDestroy {
+export class ModalsModalBasicWithBannerExampleComponent {
   readonly #instances: SkyModalInstance[] = [];
   readonly #modalSvc = inject(SkyModalService);
 
-  public ngOnDestroy(): void {
-    this.#instances.forEach((i) => {
-      i.close();
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      this.#instances.forEach((i) => {
+        i.close();
+      });
     });
   }
 
-  public openModal(): void {
+  protected openModal(): void {
     const instance = this.#modalSvc.open(ModalComponent);
 
     this.#instances.push(instance);
@@ -1829,19 +1890,117 @@ export class ModalsModalBasicWithBannerExampleComponent implements OnDestroy {
 }
 ```
 
+#### example.component.spec.ts
+
+```typescript
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideNoopSkyAnimations } from '@skyux/core';
+import { SkyButtonHarness } from '@skyux/forms/testing';
+import { SkyModalHarness } from '@skyux/modals/testing';
+
+import { ModalsModalBasicWithBannerExampleComponent } from './example.component';
+
+describe('Modal with banner', () => {
+  async function setupTest(): Promise<{
+    fixture: ComponentFixture<ModalsModalBasicWithBannerExampleComponent>;
+    openButton: SkyButtonHarness;
+  }> {
+    const fixture = TestBed.createComponent(ModalsModalBasicWithBannerExampleComponent);
+
+    const openButton = await TestbedHarnessEnvironment.loader(fixture).getHarness(SkyButtonHarness);
+
+    return { fixture, openButton };
+  }
+
+  async function getModals(
+    fixture: ComponentFixture<ModalsModalBasicWithBannerExampleComponent>,
+  ): Promise<SkyModalHarness[]> {
+    return await TestbedHarnessEnvironment.documentRootLoader(fixture).getAllHarnesses(
+      SkyModalHarness.with({ dataSkyId: 'modal-with-banner-example' }),
+    );
+  }
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [ModalsModalBasicWithBannerExampleComponent],
+      providers: [provideNoopSkyAnimations()],
+    });
+  });
+
+  it('should mark the open button as opening a dialog', async () => {
+    const { openButton } = await setupTest();
+
+    await expectAsync(openButton.getAriaHasPopup()).toBeResolvedTo('dialog');
+  });
+
+  it('should open a modal with a banner image', async () => {
+    const { fixture, openButton } = await setupTest();
+
+    await openButton.click();
+
+    const [modalHarness] = await getModals(fixture);
+
+    await expectAsync(modalHarness.getHeadingText()).toBeResolvedTo('New feature: Modal with banner support');
+
+    const banner = await modalHarness.getBanner();
+
+    expect(banner).not.toBeNull();
+    expect(await banner?.getImageSrc()).toMatch(/^data:image\/svg\+xml;base64,/);
+
+    await expectAsync((await modalHarness.host()).text()).toBeResolvedTo(
+      jasmine.stringContaining('Modals can now display a banner that extends the full width'),
+    );
+  });
+
+  it('should close the modal when the close button is clicked', async () => {
+    const { fixture, openButton } = await setupTest();
+
+    await openButton.click();
+
+    const closeButton = await TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(
+      SkyButtonHarness.with({ dataSkyId: 'modal-close-button' }),
+    );
+
+    await closeButton.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    await expectAsync(getModals(fixture)).toBeResolvedTo([]);
+  });
+
+  it('should close any open modal when the example is destroyed', async () => {
+    const { fixture, openButton } = await setupTest();
+
+    await openButton.click();
+
+    expect((await getModals(fixture)).length).toBe(1);
+
+    fixture.destroy();
+    await fixture.whenStable();
+
+    // Harness loaders can't be used after their fixture is destroyed.
+    expect(document.querySelector('sky-modal')).toBeNull();
+  });
+});
+```
+
 #### modal.component.ts
 
 ```typescript
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SkyButton } from '@skyux/forms';
 import { SkyIconModule } from '@skyux/icon';
 import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
 
 @Component({
   imports: [SkyButton, SkyIconModule, SkyModalModule],
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <sky-modal headingHidden headingText="New feature: Modal with banner support">
+    <sky-modal
+      data-sky-id="modal-with-banner-example"
+      headingHidden
+      headingText="New feature: Modal with banner support"
+    >
       <sky-modal-banner
         imageSrc="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM4MCIgdmlld0JveD0iMCAwIDYwMCAzODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzgwIiBmaWxsPSIjRENGNkY1Ii8+CjxyZWN0IHg9IjQyIiB5PSI0NiIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIGZpbGw9IiNERUJERkEiLz4KPHJlY3QgeD0iMjMwIiB5PSIxOTQiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTQwIiByeD0iNzAiIGZpbGw9IiM2MEQ1RDIiLz4KPHBhdGggZD0iTTQ3OCA3OEw1NDcuMjgyIDE5OEg0MDguNzE4TDQ3OCA3OFoiIGZpbGw9IiM2NkUyRkYiLz4KPC9zdmc+Cg=="
       />
@@ -1852,7 +2011,12 @@ import { SkyModalInstance, SkyModalModule } from '@skyux/modals';
         </div>
       </sky-modal-content>
       <sky-modal-footer>
-        <sky-button buttonStyle="primary" labelText="Close" (buttonClick)="closeForm()" />
+        <sky-button
+          buttonStyle="primary"
+          data-sky-id="modal-close-button"
+          labelText="Close"
+          (buttonClick)="closeForm()"
+        />
       </sky-modal-footer>
     </sky-modal>
   `,

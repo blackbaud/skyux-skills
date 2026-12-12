@@ -37,4 +37,4 @@ Read only the section you need. Each entry below gives the exact `Read` argument
 | 21  | SkyModalHarnessFilters         | testing     | 581–598  | `Read file_path=./modal.md offset=581 limit=18`   |
 | 22  | SkyModalTestingModule          | testing     | 599–606  | `Read file_path=./modal.md offset=599 limit=8`    |
 | 23  | SkyModalTestingController      | testing     | 607–660  | `Read file_path=./modal.md offset=607 limit=54`   |
-| 24  | Code Examples                  | examples    | 661–1868 | `Read file_path=./modal.md offset=661 limit=1208` |
+| 24  | Code Examples                  | examples    | 661–2032 | `Read file_path=./modal.md offset=661 limit=1372` |
